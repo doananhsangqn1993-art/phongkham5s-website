@@ -396,7 +396,6 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 <div class="header-actions">
 <a class="header-tel" href="{TEL_HREF}">{ICON_PHONE}{html.escape(TEL_SHOW)}</a>
 <a class="btn btn-zalo btn-sm" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}<span>Zalo</span></a>
-<a class="btn btn-primary btn-sm" href="{r}dat-lich.html">Đặt lịch khám</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Mở menu</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
 </div>
 </div>

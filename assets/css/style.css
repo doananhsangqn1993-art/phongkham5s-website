@@ -131,9 +131,6 @@ svg { flex-shrink: 0; }
 .menu-cta { display: grid; gap: 10px; }
 .menu-cta .btn-soft { color: #fff; border-color: rgba(255,255,255,.3); }
 
-@media (max-width: 1080px) {
-  .header-tel { display: none; }
-}
 @media (max-width: 900px) {
   :root { --header-h: 64px; }
   .main-nav { display: none; }
@@ -698,9 +695,13 @@ a.quiz-aside:hover { color: var(--pine); background: var(--lamp-2); }
 @media (max-width: 700px) { .areas { grid-template-columns: 1fr; } .contact-list div { grid-template-columns: 1fr; gap: 4px; } }
 .b-check a { color: var(--pine); font-weight: 500; }
 
-/* Đầu trang: 6 mục menu, không cho chữ xuống dòng */
-.main-nav a { white-space: nowrap; }
+/* Đầu trang: logo, 6 mục menu, số điện thoại và Zalo. Không chữ nào được xuống dòng. */
 .logo { flex-shrink: 0; }
-@media (max-width: 1320px) { .header-tel { display: none; } }
-@media (max-width: 1100px) { .main-nav a { padding: 8px 8px; font-size: 14px; } .header-in { gap: 12px; } }
-@media (max-width: 1000px) { .main-nav { display: none; } .menu-btn { display: inline-flex; } .header-actions { margin-left: auto; } }
+.logo-name { max-width: none; }
+.main-nav { flex-wrap: nowrap; }
+.main-nav a, .header-actions .btn, .header-tel { white-space: nowrap; }
+.header-actions { flex-shrink: 0; }
+@media (max-width: 1240px) { .main-nav a { padding: 8px 9px; } }
+@media (max-width: 1120px) { .header-tel { display: none; } }
+@media (max-width: 960px) { .main-nav { display: none; } .menu-btn { display: inline-flex; } .header-actions { margin-left: auto; } }
+@media (max-width: 900px) { .logo-name { max-width: 170px; } }
