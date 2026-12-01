@@ -8,6 +8,8 @@
   "google_calendar_url": "",
   "phut_moi_luot": 30,
   "ten_mien": "https://tietnieu5s.com",
+  "_ga4": "Mã đo lường Google Analytics 4, dạng G-XXXXXXXXXX. Để trống thì website không gắn công cụ đo lường nào.",
+  "ga4_id": "",
   "gio_kham": [
     [
       "Thứ hai đến thứ sáu",

@@ -1,0 +1,3 @@
+# Hostinger: block source folder and docs from public access
+RedirectMatch 404 ^/(_nguon|_rieng|\.git)(/|$)
+RedirectMatch 404 ^/(README\.md|\.gitignore)$

@@ -9,6 +9,7 @@ import json
 import pathlib
 import re
 import sys
+from urllib.parse import quote
 
 try:  # Cửa sổ lệnh Windows mặc định không in được tiếng Việt
     sys.stdout.reconfigure(encoding="utf-8")
@@ -42,6 +43,11 @@ def inline(s):
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"\[([^\]\n]{1,90})\]", r'<span class="ph">[\1]</span>', s)
     return s
+
+
+def txt(s):
+    """Chữ thuần, đã thay thông tin thật, dùng cho dữ liệu có cấu trúc."""
+    return re.sub(r"\*\*", "", rep(clean(s))).strip()
 
 
 def plain(s):
@@ -314,7 +320,27 @@ def seo_table(md):
                 SEO[clean(c[0])] = (clean(c[1]), clean(c[2]))
 
 
-def page(path, title, desc, body, active="", bar=True, body_cls=""):
+def ld_json(objs):
+    """Dữ liệu có cấu trúc cho Google (schema.org)."""
+    if not objs:
+        return ""
+    if isinstance(objs, dict):
+        objs = [objs]
+    return "".join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+                   for o in objs)
+
+
+def analytics_head():
+    """Google Analytics 4. Chỉ gắn khi đã điền ga4_id trong thong-tin.json."""
+    gid = CFG.get("ga4_id", "").strip()
+    if not re.fullmatch(r"G-[A-Z0-9]+", gid):
+        return ""
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>\n'
+            "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+            f"gtag('js',new Date());gtag('config','{gid}');</script>")
+
+
+def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None):
     depth = path.count("/")
     r = "../" * depth
     dom0 = CFG.get("ten_mien", "").strip().rstrip("/")
@@ -322,6 +348,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls=""):
         r = dom0 + "/"
     nav = [("Chuyên khoa", f"{r}index.html#chuyen-khoa", "chuyen-khoa"),
            ("Gói khám", f"{r}goi-kham.html", "goi-kham"),
+           ("Tự kiểm tra", f"{r}tu-kiem-tra/", "tu-kiem-tra"),
            ("Bác sĩ", f"{r}bac-si.html", "bac-si"),
            ("Hỏi đáp", f"{r}hoi-dap.html", "hoi-dap"),
            ("Liên hệ", f"{r}lien-he.html", "lien-he")]
@@ -360,6 +387,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/css/style.css">
+{ld_json(schema)}{analytics_head()}
 </head>
 <body class="{body_cls}">
 <a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
@@ -401,7 +429,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls=""):
 </div>
 <div class="f-col">
 <p class="f-head">Phòng khám</p>
-<a href="{r}goi-kham.html">Gói khám</a><a href="{r}bac-si.html">Bác sĩ</a><a href="{r}hoi-dap.html">Hỏi đáp</a><a href="{r}lien-he.html">Liên hệ</a>
+<a href="{r}goi-kham.html">Gói khám</a><a href="{r}tu-kiem-tra/">Tự kiểm tra</a><a href="{r}bac-si.html">Bác sĩ</a><a href="{r}hoi-dap.html">Hỏi đáp</a><a href="{r}lien-he.html">Liên hệ</a><a href="{r}khu-vuc.html">Khu vực phục vụ</a><a href="{r}chinh-sach-bao-mat.html">Chính sách bảo mật</a>
 </div>
 <div class="f-col f-legal">
 <p>Giấy phép hoạt động số {inline(LICENSE)} do Sở Y tế {inline("[tỉnh/thành]")} cấp.</p>
@@ -476,6 +504,9 @@ def article_pages(md, key, info, overview):
                  f'{buttons(a["btns"] or ["Đặt lịch khám"], r, info["dv"])}</div>')
         if a["pkg"]:
             aside += pkg_card(a["pkg"], r)
+        qz = QUIZ_FOR_ARTICLE.get(f"{key}/{a['slug']}")
+        if qz:
+            aside += quiz_aside(qz, r)
         body_html = f"""
 <div class="wrap">
 <nav class="crumbs" aria-label="Vị trí trang"><a href="../index.html">Trang chủ</a><span aria-hidden="true">/</span><a href="./">{info["name"]}</a></nav>
@@ -723,6 +754,7 @@ def home(chung):
 </div>
 </section>
 
+{quiz_band_home()}
 <section class="sec">
 <div class="wrap">
 <div class="row-head"><h2 class="h2">Khám ở đây khác gì</h2><p>Năm điều phòng khám cam kết với mỗi người bệnh.</p></div>
@@ -736,7 +768,7 @@ def home(chung):
 <div class="wrap">
 <div class="row-head"><h2 class="h2">Gói khám, giá trọn gói</h2><p>Chưa biết nên làm xét nghiệm gì thì chọn một gói. Mỗi gói ghi rõ từng mục và tổng chi phí.</p></div>
 <div class="cards3">{"".join(pk_cards)}</div>
-<p class="pk-note">Không bắt buộc mua gói. Khám lẻ, phí khám {inline("[số tiền]")}. <a class="link-strong" href="goi-kham.html">Xem các mục trong từng gói</a></p>
+<p class="pk-note"><b>Chỉ muốn gặp bác sĩ trước?</b> Không bắt buộc mua gói. Khám lẻ {inline("[số tiền]")}, bác sĩ khám và tư vấn, chỉ làm xét nghiệm khi thật sự cần. <a class="link-strong" href="goi-kham.html">Xem các mục trong từng gói</a></p>
 </div>
 </section>
 
@@ -773,7 +805,7 @@ def home(chung):
 </div>
 </section>
 """
-    page("index.html", rep(seo[0]), rep(seo[1]), body, body_cls="home")
+    page("index.html", rep(seo[0]), rep(seo[1]), body, body_cls="home", schema=clinic_schema())
 
 
 # ---------------------------------------------------------------- gói khám
@@ -875,7 +907,7 @@ def bac_si(chung):
 </section>
 <section class="wrap prose-page"><div class="prose">{"".join(parts)}</div></section>
 """
-    page("bac-si.html", rep(seo[0]), rep(seo[1]), body, active="bac-si")
+    page("bac-si.html", rep(seo[0]), rep(seo[1]), body, active="bac-si", schema=physician_schema(name, role))
 
 
 # ---------------------------------------------------------------- hỏi đáp
@@ -904,8 +936,10 @@ def hoi_dap(chung):
     faq_sec = section(chung, "Câu hỏi thường gặp", 3)
     fb = blocks(faq_sec)
     faqs = []
+    pairs = []
     for i in range(0, len(fb) - 1, 2):
         q = fb[i].strip("*")
+        pairs.append((txt(q), txt(fb[i + 1])))
         faqs.append(f'<details class="faq"><summary>{inline(q)}</summary><p>{inline(fb[i + 1])}</p></details>')
     chips = '<button type="button" class="chip is-on" data-filter="">Tất cả</button>' + "".join(
         f'<button type="button" class="chip" data-filter="{k}">{v["name"]}</button>' for k, v in PHAN_KHU.items())
@@ -913,18 +947,19 @@ def hoi_dap(chung):
     body = f"""
 <section class="wrap page-hero">
 <h1 class="display-2">Hỏi đáp cùng bác sĩ</h1>
-<p class="page-intro">Câu trả lời ngắn cho những điều người bệnh hay hỏi. Nếu chưa thấy câu của mình, bạn nhắn Zalo hoặc gọi {inline(TEL_SHOW)}, không cần xưng tên.</p>
+<p class="page-intro">Câu trả lời ngắn cho những điều người bệnh hay hỏi. Nếu chưa thấy câu của mình, bạn <a class="link-strong" href="#hoi-an-danh">gửi câu hỏi ẩn danh</a> hoặc nhắn Zalo {inline(TEL_SHOW)}, không cần xưng tên.</p>
 </section>
 <section class="wrap qa-wrap">
 <div class="chips" role="group" aria-label="Lọc theo chuyên khoa">{chips}</div>
 <div class="qa-list" data-qa>{"".join(items)}</div>
 </section>
+{ask_form()}
 <section class="wrap block faq-block">
 <div class="faq-side"><h2 class="h2">Về việc đặt lịch và chi phí</h2></div>
 <div class="faq-list" data-accordion>{"".join(faqs)}</div>
 </section>
 """
-    page("hoi-dap.html", rep(seo[0]), rep(seo[1]), body, active="hoi-dap")
+    page("hoi-dap.html", rep(seo[0]), rep(seo[1]), body, active="hoi-dap", schema=faq_schema(pairs))
 
 
 # ---------------------------------------------------------------- liên hệ
@@ -933,8 +968,10 @@ def lien_he(chung):
     iframe = CFG.get("ban_do_iframe", "").strip()
     addr = rep("[địa chỉ]")
     maps = "https://www.google.com/maps/search/?api=1&query=" + re.sub(r"\s+", "+", addr)
-    map_html = (f'<div class="map">{iframe}</div>' if iframe else
-                f'<div class="map photo-empty"><span>[Bản đồ Google Maps]<br><small>dán mã nhúng vào thong-tin.json, mục ban_do_iframe</small></span></div>')
+    if not iframe:
+        iframe = (f'<iframe src="https://www.google.com/maps?q={quote(addr)}&amp;hl=vi&amp;z=16&amp;output=embed" '
+                  f'title="Bản đồ đường đến {html.escape(CLINIC)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>')
+    map_html = f'<div class="map">{iframe}</div>'
     body = f"""
 <section class="wrap contact">
 <div class="contact-text">
@@ -945,13 +982,14 @@ def lien_he(chung):
 <div><dt>Điện thoại và Zalo</dt><dd><a href="{TEL_HREF}">{inline(TEL_SHOW)}</a></dd></div>
 </dl>
 <div class="btn-row"><a class="btn btn-primary" href="{html.escape(maps)}" target="_blank" rel="noopener">Chỉ đường</a><a class="btn btn-soft" href="{TEL_HREF}">Gọi ngay</a></div>
+<p class="muted">Ở Bình Tân, Quận 6, Quận 8 hay Bình Chánh? <a class="link-strong" href="khu-vuc.html">Xem khu vực phục vụ</a></p>
 <p class="note">Tư vấn qua Zalo để hướng dẫn bạn đi khám đúng chuyên khoa. Bác sĩ không chẩn đoán hay kê đơn qua tin nhắn. Nếu bạn đang đau dữ dội, sốt cao hoặc không tiểu được, hãy đến cấp cứu ngay.</p>
 </div>
 {map_html}
 </section>
 """
     page("lien-he.html", f"Liên hệ, chỉ đường", f"Địa chỉ, giờ khám và số điện thoại của {CLINIC}.", body,
-         active="lien-he")
+         active="lien-he", schema=clinic_schema())
 
 
 # ---------------------------------------------------------------- đặt lịch
@@ -994,6 +1032,8 @@ def dat_lich():
 <p class="err" id="err-phone" hidden>Nhập số điện thoại để phòng khám gọi xác nhận.</p>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="b-check"><input type="checkbox" name="tin_nhan_kin" value="co" checked>Tin nhắn xác nhận không ghi tên bệnh hay dịch vụ</label>
+<label class="b-check"><input type="checkbox" name="dong_y" value="co" required>Tôi đồng ý để phòng khám dùng tên gọi và số điện thoại này để liên hệ về lịch khám. <a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a></label>
+<p class="err" id="err-consent" hidden>Bạn đánh dấu đồng ý để phòng khám được gọi xác nhận lịch.</p>
 </fieldset>
 <div class="b-foot">
 <p class="b-summary" id="summary" aria-live="polite"></p>
@@ -1049,6 +1089,356 @@ def extras():
         (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {dom}/sitemap.xml\n", encoding="utf-8")
 
 
+# ---------------------------------------------------------------- dữ liệu có cấu trúc (schema.org)
+
+def _times(s):
+    m = re.findall(r"(\d{1,2}):(\d{2})", s)
+    return [f"{int(h):02d}:{mm}" for h, mm in m]
+
+
+def clinic_schema():
+    dom = CFG.get("ten_mien", "").strip().rstrip("/")
+    days_en = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    weekend = CFG.get("ngay_cuoi_tuan", [0, 6])
+    groups = [[days_en[i] for i in range(7) if i not in weekend], [days_en[i] for i in weekend]]
+    hours = []
+    for (label, txt), dlist in zip(HOURS, groups):
+        t = _times(txt)
+        if len(t) == 2:
+            hours.append({"@type": "OpeningHoursSpecification", "dayOfWeek": dlist, "opens": t[0], "closes": t[1]})
+    parts = [p.strip() for p in rep("[địa chỉ]").split(",")]
+    prices = sorted(int(re.sub(r"\D", "", v)) for v in PRICES.values() if re.sub(r"\D", "", v))
+    fee = re.sub(r"\D", "", rep("[số tiền]"))
+    lo = int(fee) if fee else (prices[0] if prices else 0)
+    o = {
+        "@context": "https://schema.org", "@type": "MedicalClinic", "name": CLINIC,
+        "telephone": "+84" + TEL.lstrip("0") if TEL else "",
+        "address": {"@type": "PostalAddress", "streetAddress": parts[0],
+                    "addressLocality": ", ".join(parts[1:-1]) or parts[-1], "addressRegion": parts[-1],
+                    "addressCountry": "VN"},
+        "openingHoursSpecification": hours,
+        "medicalSpecialty": ["Urologic"],
+        "availableService": [{"@type": "MedicalProcedure", "name": v["name"]} for v in PHAN_KHU.values()],
+        "currenciesAccepted": "VND",
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=" + re.sub(r"\s+", "+", rep("[địa chỉ]")),
+    }
+    if prices:
+        o["priceRange"] = f"{lo:,}đ – {prices[-1]:,}đ".replace(",", ".")
+    if dom:
+        o["url"] = dom + "/"
+        o["image"] = dom + "/assets/img/bac-si.jpg"
+    if ZALO:
+        o["sameAs"] = [ZALO]
+    return o
+
+
+def physician_schema(name, role):
+    dom = CFG.get("ten_mien", "").strip().rstrip("/")
+    o = {"@context": "https://schema.org", "@type": "Physician", "name": txt(name),
+         "description": txt(role), "medicalSpecialty": "Urologic",
+         "address": clinic_schema()["address"], "telephone": clinic_schema()["telephone"]}
+    if dom:
+        o["url"] = dom + "/bac-si.html"
+        o["image"] = dom + "/assets/img/bac-si.jpg"
+    return o
+
+
+def faq_schema(pairs):
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
+
+
+# ---------------------------------------------------------------- tự kiểm tra
+
+FREQ6 = [("Không lần nào", 0), ("Ít hơn 1 trong 5 lần", 1), ("Ít hơn một nửa số lần", 2),
+         ("Khoảng một nửa số lần", 3), ("Hơn một nửa số lần", 4), ("Gần như luôn luôn", 5)]
+FREQ5 = [("Gần như không bao giờ", 1), ("Ít khi (ít hơn một nửa số lần)", 2), ("Thỉnh thoảng (khoảng một nửa)", 3),
+         ("Thường xuyên (hơn một nửa)", 4), ("Gần như luôn luôn", 5)]
+FREQ0 = [("Gần như không bao giờ", 0), ("Ít hơn một nửa số lần", 1), ("Khoảng một nửa số lần", 2),
+         ("Hơn một nửa số lần", 3), ("Gần như luôn luôn", 4)]
+MUC0 = [("Không chút nào", 0), ("Hơi", 1), ("Vừa phải", 2), ("Rất", 3), ("Cực kỳ", 4)]
+
+QUIZZES = [
+    dict(slug="tuyen-tien-liet", short="Tiểu đêm, tiểu khó", scale="IPSS", pk="tiet-nieu",
+         title="Tự đánh giá triệu chứng tiểu tiện (thang IPSS)",
+         who="Nam giới từ 40 tuổi hay tiểu đêm, dòng tiểu yếu, tiểu không hết.",
+         intro="Thang điểm IPSS được bác sĩ tiết niệu khắp nơi dùng để đánh giá mức độ triệu chứng, thường gặp nhất ở phì đại tuyến tiền liệt. Trả lời theo những gì bạn gặp trong <b>một tháng vừa qua</b>.",
+         qs=[("Bạn có cảm giác chưa tiểu hết sau khi đi tiểu không?", FREQ6),
+             ("Bạn phải đi tiểu lại khi chưa tới 2 giờ kể từ lần trước?", FREQ6),
+             ("Dòng tiểu bị ngắt quãng, dừng rồi lại chảy, trong lúc đi tiểu?", FREQ6),
+             ("Bạn thấy khó nhịn tiểu, mắc là phải đi ngay?", FREQ6),
+             ("Dòng tiểu yếu, tia nước tiểu nhỏ?", FREQ6),
+             ("Bạn phải rặn mới bắt đầu tiểu được?", FREQ6),
+             ("Mỗi đêm, từ lúc đi ngủ tới sáng, bạn thường thức dậy đi tiểu mấy lần?",
+              [("Không lần nào", 0), ("1 lần", 1), ("2 lần", 2), ("3 lần", 3), ("4 lần", 4), ("5 lần trở lên", 5)])],
+         extra=("Nếu phải sống với tình trạng tiểu tiện như hiện nay suốt quãng đời còn lại, bạn thấy thế nào?",
+                [("Rất hài lòng", 0), ("Hài lòng", 1), ("Tạm được", 2), ("Nửa hài lòng, nửa không", 3),
+                 ("Không hài lòng lắm", 4), ("Không vui", 5), ("Rất tệ", 6)]),
+         bands=[(0, 7, "Triệu chứng nhẹ", "Thường chỉ cần theo dõi và chỉnh thói quen: uống ít nước trong 2 giờ trước khi ngủ, bớt cà phê, rượu bia. Nên khám nếu triệu chứng tăng dần, hoặc bạn từ 50 tuổi trở lên mà chưa tầm soát tuyến tiền liệt lần nào.", "nhe"),
+                (8, 19, "Triệu chứng vừa", "Mức này thường làm mất ngủ, ảnh hưởng sinh hoạt, và thường cải thiện rõ khi điều trị đúng. Bạn nên đi khám để siêu âm, kiểm tra nước tiểu và tìm nguyên nhân.", "vua"),
+                (20, 35, "Triệu chứng nặng", "Bạn nên khám sớm. Triệu chứng nặng để lâu có thể gây bí tiểu, nhiễm trùng hoặc ảnh hưởng thận. Nếu không tiểu được, bụng dưới căng đau, hãy đến cấp cứu ngay.", "nang")]),
+    dict(slug="cuong-duong", short="Khả năng cương", scale="IIEF-5", pk="nam-khoa",
+         title="Tự đánh giá khả năng cương (thang IIEF-5)",
+         who="Nam giới thấy cương yếu, khó giữ cương hoặc mất tự tin khi quan hệ.",
+         intro="IIEF-5 là bộ câu hỏi ngắn bác sĩ nam khoa dùng để sàng lọc rối loạn cương. Trả lời theo những gì bạn gặp trong <b>6 tháng vừa qua</b>. Nếu thời gian này bạn không quan hệ, kết quả sẽ không chính xác.",
+         qs=[("Bạn tự tin đến mức nào rằng mình có thể cương và giữ được cương?",
+              [("Rất thấp", 1), ("Thấp", 2), ("Trung bình", 3), ("Cao", 4), ("Rất cao", 5)]),
+             ("Khi cương do được kích thích, bao nhiêu lần dương vật đủ cứng để quan hệ?", FREQ5),
+             ("Khi quan hệ, bao nhiêu lần bạn giữ được cương sau khi đã vào trong?", FREQ5),
+             ("Khi quan hệ, giữ cương cho tới lúc xong khó đến mức nào?",
+              [("Cực kỳ khó", 1), ("Rất khó", 2), ("Khó", 3), ("Hơi khó", 4), ("Không khó", 5)]),
+             ("Khi quan hệ, bao nhiêu lần bạn thấy thỏa mãn?", FREQ5)],
+         bands=[(5, 7, "Rối loạn cương mức nặng", "Bạn nên khám sớm. Hiện có nhiều cách điều trị hiệu quả. Rối loạn cương đôi khi là dấu hiệu sớm của bệnh tim mạch hay tiểu đường, nên được kiểm tra đầy đủ.", "nang"),
+                (8, 11, "Rối loạn cương mức vừa", "Nên khám để tìm nguyên nhân: nội tiết, mạch máu, tiểu đường, thuốc đang dùng hay tâm lý. Phần lớn trường hợp điều trị được.", "nang"),
+                (12, 16, "Rối loạn cương mức nhẹ đến vừa", "Nên khám để tìm nguyên nhân và có hướng điều trị phù hợp. Điều chỉnh lối sống thường giúp ích nhiều.", "vua"),
+                (17, 21, "Rối loạn cương mức nhẹ", "Thường liên quan căng thẳng, thiếu ngủ, rượu bia, thuốc lá. Thay đổi lối sống giúp nhiều. Nên khám nếu tình trạng kéo dài trên 3 tháng.", "vua"),
+                (22, 25, "Chưa thấy dấu hiệu rối loạn cương", "Khả năng cương của bạn trong mức bình thường. Nếu còn băn khoăn khác, ví dụ về ham muốn hay xuất tinh, bạn có thể hỏi bác sĩ.", "nhe")]),
+    dict(slug="xuat-tinh-som", short="Xuất tinh sớm", scale="PEDT", pk="nam-khoa",
+         title="Tự đánh giá xuất tinh sớm (thang PEDT)",
+         who="Nam giới thấy mình xuất tinh nhanh hơn mong muốn.",
+         intro="PEDT là bộ 5 câu hỏi dùng để sàng lọc xuất tinh sớm, rối loạn tình dục hay gặp nhất ở nam giới. Trả lời theo những gì bạn thường gặp khi quan hệ.",
+         qs=[("Bạn thấy khó nhịn xuất tinh đến mức nào?",
+              [("Không khó chút nào", 0), ("Hơi khó", 1), ("Khó vừa", 2), ("Rất khó", 3), ("Cực kỳ khó", 4)]),
+             ("Bạn xuất tinh trước khi mình muốn bao nhiêu lần?", FREQ0),
+             ("Bạn xuất tinh chỉ với rất ít kích thích bao nhiêu lần?", FREQ0),
+             ("Bạn bực bội đến mức nào vì xuất tinh trước khi mình muốn?", MUC0),
+             ("Bạn lo lắng đến mức nào rằng thời gian xuất tinh làm bạn tình không thỏa mãn?", MUC0)],
+         bands=[(0, 8, "Chưa thấy dấu hiệu xuất tinh sớm", "Kết quả trong mức bình thường. Thời gian quan hệ thay đổi theo sức khỏe, tâm lý từng lúc, đôi khi nhanh hơn là chuyện bình thường.", "nhe"),
+                (9, 10, "Có thể xuất tinh sớm", "Bạn nên theo dõi thêm. Bác sĩ có thể hướng dẫn bài tập và kỹ thuật kiểm soát, nhiều người cải thiện chỉ sau vài tuần.", "vua"),
+                (11, 20, "Có dấu hiệu xuất tinh sớm", "Xuất tinh sớm điều trị được: tập luyện, thuốc, hoặc chữa nguyên nhân như viêm tuyến tiền liệt. Bạn nên khám để được hướng dẫn cụ thể, không nên tự mua thuốc dùng.", "nang")]),
+    dict(slug="son-tieu", short="Són tiểu", scale="ICIQ-UI SF", pk="nieu-nu",
+         title="Tự đánh giá són tiểu (thang ICIQ-UI SF)",
+         who="Phụ nữ, nhất là sau sinh hoặc tuổi trung niên, bị rỉ nước tiểu khi ho, cười, hắt hơi hay khi mắc tiểu gấp. Nam giới cũng dùng được.",
+         intro="ICIQ-UI SF là bộ câu hỏi ngắn đánh giá mức độ són tiểu và ảnh hưởng lên cuộc sống. Trả lời theo những gì bạn gặp trong <b>4 tuần vừa qua</b>.",
+         qs=[("Bạn bị rỉ nước tiểu thường xuyên đến mức nào?",
+              [("Không bao giờ", 0), ("Khoảng 1 lần một tuần hoặc ít hơn", 1), ("2 đến 3 lần một tuần", 2),
+               ("Khoảng 1 lần một ngày", 3), ("Vài lần một ngày", 4), ("Liên tục", 5)]),
+             ("Lượng nước tiểu bị rỉ ra mỗi lần thường là bao nhiêu?",
+              [("Không có", 0), ("Ít", 2), ("Vừa", 4), ("Nhiều", 6)]),
+             ("Nhìn chung, són tiểu ảnh hưởng đến sinh hoạt hằng ngày của bạn bao nhiêu? (0 là không ảnh hưởng, 10 là ảnh hưởng rất nhiều)",
+              [(str(i), i) for i in range(11)])],
+         multi=("Bạn bị rỉ nước tiểu vào lúc nào? Chọn tất cả những lúc bạn gặp.",
+                ["Trước khi kịp vào nhà vệ sinh", "Khi ho hoặc hắt hơi", "Khi vận động, tập thể dục, mang vác",
+                 "Khi ngủ", "Sau khi tiểu xong và đã mặc quần", "Không rõ lý do", "Liên tục"]),
+         bands=[(0, 0, "Không có dấu hiệu són tiểu", "Bạn không bị rỉ nước tiểu trong 4 tuần qua. Nếu có triệu chứng khác như tiểu gấp, tiểu nhiều lần, bạn vẫn có thể hỏi bác sĩ.", "nhe"),
+                (1, 5, "Són tiểu mức nhẹ", "Tập cơ sàn chậu đúng cách thường cải thiện rõ sau 8 đến 12 tuần. Nên khám để được hướng dẫn tập đúng, vì nhiều người tự tập nhưng gồng sai cơ.", "vua"),
+                (6, 12, "Són tiểu mức vừa", "Nên khám để biết bạn bị són tiểu loại nào: do gắng sức, do tiểu gấp hay cả hai. Mỗi loại điều trị khác nhau.", "vua"),
+                (13, 18, "Són tiểu mức nặng", "Bạn nên khám sớm. Có nhiều lựa chọn, từ tập phục hồi sàn chậu, thuốc cho tới thủ thuật khi cần.", "nang"),
+                (19, 21, "Són tiểu mức rất nặng", "Bạn nên khám sớm để được đánh giá đầy đủ và chọn cách điều trị phù hợp. Không cần chịu đựng thêm.", "nang")]),
+]
+QUIZ_BY_SLUG = {q["slug"]: q for q in QUIZZES}
+# Bài viết nào gợi ý bài tự kiểm tra nào
+QUIZ_FOR_ARTICLE = {"tiet-nieu/phi-dai-tuyen-tien-liet": "tuyen-tien-liet",
+                    "tiet-nieu/viem-tuyen-tien-liet": "tuyen-tien-liet",
+                    "nam-khoa/roi-loan-cuong": "cuong-duong", "nam-khoa/xuat-tinh-som": "xuat-tinh-som",
+                    "nieu-nu/tieu-khong-tu-chu": "son-tieu", "nieu-nu/bang-quang-tang-hoat": "son-tieu"}
+
+
+def quiz_max(q):
+    return sum(max(v for _, v in opts) for _, opts in q["qs"])
+
+
+def quiz_aside(slug, r):
+    q = QUIZ_BY_SLUG[slug]
+    return (f'<a class="aside-card quiz-aside" href="{r}tu-kiem-tra/{slug}.html">'
+            f'<p class="aside-title">Tự kiểm tra trong 2 phút</p>'
+            f'<p class="aside-text">{len(q["qs"])} câu hỏi theo thang {q["scale"]}. Kết quả tính ngay trên máy bạn, không gửi đi đâu.</p>'
+            f'<span class="link-strong">Làm bài {q["scale"]}</span></a>')
+
+
+def quiz_pages():
+    r = "../"
+    cards = []
+    for q in QUIZZES:
+        pk = PHAN_KHU[q["pk"]]
+        n = len(q["qs"]) + (1 if q.get("extra") else 0) + (1 if q.get("multi") else 0)
+        cards.append(f'<a class="quiz-card" href="{q["slug"]}.html"><span class="qc-scale">{q["scale"]}</span>'
+                     f'<span class="qc-name">{q["short"]}</span><span class="qc-who">{q["who"]}</span>'
+                     f'<span class="qc-meta">{n} câu, khoảng 2 phút</span></a>')
+        fs = []
+        total = len(q["qs"])
+        for i, (text, opts) in enumerate(q["qs"], 1):
+            scale_cls = " q-scale" if len(opts) > 7 else ""
+            o = "".join(f'<label class="q-opt"><input type="radio" name="q{i}" value="{v}" required><span>{html.escape(t)}</span></label>'
+                        for t, v in opts)
+            ends = ('<p class="q-ends"><span>Không ảnh hưởng</span><span>Rất nhiều</span></p>' if scale_cls else "")
+            fs.append(f'<fieldset class="q" data-score><legend><span class="q-n">Câu {i}/{total}</span>{html.escape(text)}</legend>'
+                      f'<div class="q-opts{scale_cls}">{o}</div>{ends}</fieldset>')
+        if q.get("multi"):
+            t, opts = q["multi"]
+            o = "".join(f'<label class="q-opt q-check"><input type="checkbox" name="luc" value="{html.escape(x)}"><span>{html.escape(x)}</span></label>' for x in opts)
+            fs.append(f'<fieldset class="q q-free"><legend><span class="q-n">Thêm, không tính điểm</span>{html.escape(t)}</legend><div class="q-opts">{o}</div></fieldset>')
+        if q.get("extra"):
+            t, opts = q["extra"]
+            o = "".join(f'<label class="q-opt"><input type="radio" name="qol" value="{v}"><span>{html.escape(x)}</span></label>' for x, v in opts)
+            fs.append(f'<fieldset class="q q-free"><legend><span class="q-n">Thêm, không tính điểm</span>{html.escape(t)}</legend><div class="q-opts">{o}</div></fieldset>')
+        bands = json.dumps([[a, b, t, d, lv] for a, b, t, d, lv in q["bands"]], ensure_ascii=False)
+        others = "".join(f'<li><a href="{o["slug"]}.html">{o["short"]} ({o["scale"]})</a></li>' for o in QUIZZES if o is not q)
+        body = f"""
+<div class="wrap"><nav class="crumbs" aria-label="Vị trí trang"><a href="../index.html">Trang chủ</a><span aria-hidden="true">/</span><a href="./">Tự kiểm tra</a></nav></div>
+<section class="wrap quiz-wrap">
+<header class="quiz-head">
+<h1 class="display-2">{html.escape(q["title"])}</h1>
+<p class="page-intro">{q["intro"]}</p>
+<p class="quiz-private">{ICON_LOCK}Câu trả lời chỉ được tính trên điện thoại hay máy tính của bạn, không gửi đi đâu và không lưu lại.</p>
+</header>
+<form class="quiz" data-quiz="{q["slug"]}" data-scale="{q["scale"]}" data-max="{quiz_max(q)}" data-bands='{html.escape(bands, quote=True)}' data-dv="{pk["dv"]}" novalidate>
+{"".join(fs)}
+<p class="err" data-quiz-err hidden>Bạn còn câu chưa trả lời. Câu đó đã được đánh dấu.</p>
+<button class="btn btn-primary btn-lg" type="submit">Xem kết quả</button>
+</form>
+<div class="quiz-result" data-quiz-result hidden tabindex="-1">
+<p class="qr-label">Kết quả của bạn</p>
+<p class="qr-score"><b data-qr-score></b> / {quiz_max(q)} điểm</p>
+<h2 class="h3" data-qr-title></h2>
+<p data-qr-text></p>
+<p class="qr-extra" data-qr-extra hidden></p>
+<div class="btn-row">
+<a class="btn btn-primary" href="../dat-lich.html?dv={pk["dv"]}">{ICON_CAL}Đặt lịch khám</a>
+<button class="btn btn-zalo" type="button" data-qr-zalo>{ICON_CHAT}Gửi kết quả cho bác sĩ qua Zalo</button>
+</div>
+<p class="qr-copied" data-qr-copied hidden>Đã chép kết quả. Trong Zalo, bạn nhấn giữ ô chat và chọn Dán để gửi.</p>
+<p class="qr-note">Kết quả chỉ để tham khảo, không thay cho chẩn đoán của bác sĩ. Bạn chưa cần mua gói nào: khám lẻ {inline("[số tiền]")}, bác sĩ khám và tư vấn, chỉ làm xét nghiệm khi thật sự cần.</p>
+<button class="link-strong qr-again" type="button" data-qr-again>Làm lại</button>
+</div>
+<aside class="quiz-more"><p class="aside-title">Bài tự kiểm tra khác</p><ul>{others}</ul>
+<p class="aside-text">Đọc thêm: <a href="../{q["pk"]}/">{pk["name"]}</a></p></aside>
+</section>
+"""
+        page(f"tu-kiem-tra/{q['slug']}.html", q["title"],
+             f"{q['short']}: {len(q['qs'])} câu hỏi theo thang {q['scale']}, có kết quả ngay. Không cần để lại tên hay số điện thoại.",
+             body, active="tu-kiem-tra")
+    body = f"""
+<section class="wrap page-hero">
+<h1 class="display-2">Tự kiểm tra trước, đi khám sau</h1>
+<p class="page-intro">Những bộ câu hỏi ngắn bác sĩ vẫn dùng khi khám. Trả lời trong khoảng 2 phút để biết tình trạng của mình đang ở mức nào và có nên đi khám không. Không cần để lại tên hay số điện thoại.</p>
+<p class="quiz-private">{ICON_LOCK}Câu trả lời chỉ được tính trên máy bạn, không gửi đi đâu.</p>
+</section>
+<section class="wrap quiz-hub"><div class="quiz-cards">{"".join(cards)}</div></section>
+"""
+    page("tu-kiem-tra/index.html", "Tự kiểm tra sức khỏe tiết niệu, nam khoa",
+         "Bộ câu hỏi tự đánh giá tiểu đêm, tiểu khó (IPSS), khả năng cương (IIEF-5), xuất tinh sớm (PEDT), són tiểu (ICIQ). Ẩn danh, có kết quả ngay.",
+         body, active="tu-kiem-tra")
+
+
+def quiz_band_home():
+    cards = "".join(f'<a class="quiz-card" href="tu-kiem-tra/{q["slug"]}.html"><span class="qc-scale">{q["scale"]}</span>'
+                    f'<span class="qc-name">{q["short"]}</span><span class="qc-meta">{len(q["qs"])} câu, khoảng 2 phút</span></a>'
+                    for q in QUIZZES)
+    return f"""
+<section class="sec" id="tu-kiem-tra">
+<div class="wrap">
+<div class="row-head"><h2 class="h2">Chưa chắc có nên đi khám?</h2><p>Trả lời vài câu hỏi bác sĩ vẫn dùng khi khám, biết ngay mình đang ở mức nào. Không cần để lại tên, câu trả lời không gửi đi đâu.</p></div>
+<div class="quiz-cards">{cards}</div>
+</div>
+</section>
+"""
+
+
+# ---------------------------------------------------------------- khu vực phục vụ
+
+AREAS = [
+    ("Bình Tân", "An Lạc, Bình Trị Đông, Tân Tạo, Bình Hưng Hòa",
+     "Phòng khám nằm ngay tại phường An Lạc, khu vực quận Bình Tân cũ. Người ở gần thường ghé sau giờ làm, khám xong trong buổi tối, không phải xin nghỉ."),
+    ("Khu công nghiệp Tân Tạo và các xưởng lân cận", "Người làm ca ngày",
+     "Phòng khám mở cửa tới 21 giờ các ngày trong tuần và cả ngày thứ bảy, chủ nhật. Bạn tan ca rồi ghé, đặt lịch trước theo giờ để không phải chờ."),
+    ("Quận 6, Quận 8", "Các phường giáp Bình Tân",
+     "Đặt trước một khung giờ để đến là khám ngay. Muốn hỏi trước đường đi hay chỗ để xe, bạn nhắn Zalo."),
+    ("Bình Chánh", "Tân Kiên, Bình Hưng, Vĩnh Lộc và khu vực lân cận",
+     "Nhiều người chọn khung giờ cuối tuần để có thời gian đi lại. Nếu cần làm xét nghiệm, phòng khám dặn trước cách chuẩn bị để bạn không phải đi hai lần."),
+]
+
+
+def khu_vuc():
+    addr = rep("[địa chỉ]")
+    dirs = "https://www.google.com/maps/dir/?api=1&destination=" + quote(addr)
+    secs = "".join(f'<div class="area"><h2 class="h3">{html.escape(n)}</h2><p class="area-sub">{html.escape(s)}</p><p>{html.escape(t)}</p></div>'
+                   for n, s, t in AREAS)
+    names = ", ".join(n for n, _, _ in AREAS if "công nghiệp" not in n)
+    pk = "".join(f'<li><a href="goi-kham.html#{p["id"]}">{html.escape(p["name"])}</a><span>{html.escape(PRICES.get(p["id"], ""))}</span></li>'
+                 for p in PKGS[:5])
+    body = f"""
+<section class="wrap page-hero">
+<h1 class="display-2">Khám tiết niệu, nam khoa gần Bình Tân</h1>
+<p class="page-intro">{CLINIC} ở {html.escape(addr)}. Gần cho người ở {names}. Khám buổi tối đến 21 giờ và cả ngày cuối tuần.</p>
+<div class="btn-row"><a class="btn btn-primary" href="dat-lich.html">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-soft" href="{html.escape(dirs)}" target="_blank" rel="noopener">Chỉ đường từ chỗ bạn</a></div>
+</section>
+<section class="wrap areas">{secs}</section>
+<section class="wrap block area-facts">
+<div class="note"><p><b>Tên địa danh:</b> từ ngày 1/7/2025 TP.HCM không còn cấp quận. Trang này vẫn dùng tên quận cũ cho dễ hình dung.</p></div>
+<dl class="contact-list">
+<div><dt>Giờ khám</dt><dd>{HOURS_LINES}</dd></div>
+<div><dt>Khám lẻ</dt><dd>{inline("[số tiền]")}, bác sĩ khám và tư vấn, chỉ làm xét nghiệm khi cần</dd></div>
+<div><dt>Một số gói</dt><dd><ul class="area-pk">{pk}</ul></dd></div>
+<div><dt>Người khám</dt><dd><a href="bac-si.html">{inline("[Học vị, tên bác sĩ]")}</a>, {html.escape(txt("[bệnh viện]"))}</dd></div>
+</dl>
+</section>
+"""
+    page("khu-vuc.html", "Khám tiết niệu, nam khoa gần Bình Tân, Quận 6, Quận 8, Bình Chánh",
+         f"{CLINIC} tại phường An Lạc: khám tiết niệu, nam khoa, niệu nữ cho người ở Bình Tân, Quận 6, Quận 8, Bình Chánh, KCN Tân Tạo. Buổi tối và cuối tuần.",
+         body, schema=clinic_schema())
+
+
+# ---------------------------------------------------------------- hỏi bác sĩ ẩn danh
+
+def ask_form():
+    opts = "".join(f'<option>{v["name"]}</option>' for v in PHAN_KHU.values())
+    return f"""
+<section class="wrap block ask" id="hoi-an-danh">
+<div class="ask-side">
+<h2 class="h2">Hỏi bác sĩ, không cần xưng tên</h2>
+<p>Viết điều bạn đang băn khoăn. Câu hỏi hay sẽ được bác sĩ trả lời công khai trên trang này, đã bỏ mọi chi tiết có thể nhận ra bạn. Muốn nhận trả lời riêng thì để lại số Zalo.</p>
+<p class="muted">Bác sĩ không chẩn đoán hay kê đơn qua tin nhắn. Đau dữ dội, sốt cao hoặc không tiểu được, hãy đến cấp cứu ngay.</p>
+</div>
+<form class="ask-card" data-ask novalidate>
+<label class="b-input">Câu hỏi của bạn<textarea name="cau_hoi" rows="5" maxlength="1500" required placeholder="Ví dụ: Tôi 45 tuổi, mấy tháng nay đêm nào cũng dậy đi tiểu 2 đến 3 lần, có cần đi khám không?"></textarea></label>
+<label class="b-select">Chuyên khoa<select name="chuyen_khoa"><option value="">Không rõ</option>{opts}</select></label>
+<label class="b-input">Số Zalo để nhận trả lời riêng <span class="muted">(không bắt buộc)</span><input type="tel" name="zalo" inputmode="tel" autocomplete="off"></label>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="hint">Gửi câu hỏi là bạn đồng ý để phòng khám dùng nội dung này để trả lời. <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></p>
+<p class="err" data-ask-err hidden>Bạn viết câu hỏi trước khi gửi nhé.</p>
+<p class="err" data-ask-fail hidden>Chưa gửi được. Bạn nhắn Zalo {inline(TEL_SHOW)} giúp phòng khám nhé.</p>
+<button class="btn btn-primary" type="submit">Gửi câu hỏi</button>
+<div class="ask-done" data-ask-done hidden><p class="h3">Đã gửi câu hỏi</p><p>Bác sĩ sẽ trả lời trong vài ngày. Nếu bạn để lại số Zalo, phòng khám sẽ nhắn riêng.</p></div>
+<div class="ask-done" data-ask-copy hidden><p class="h3">Đã chép câu hỏi</p><p>Zalo đang mở. Bạn nhấn giữ ô chat, chọn Dán rồi gửi. Không cần xưng tên.</p></div>
+</form>
+</section>
+"""
+
+
+# ---------------------------------------------------------------- chính sách bảo mật
+
+def bao_mat():
+    ga = bool(analytics_head())
+    ga_txt = ("<p>Website dùng Google Analytics để đếm lượt xem trang và số lần bấm nút Gọi, Zalo, Đặt lịch. "
+              "Google Analytics không nhận tên, số điện thoại hay câu trả lời tự kiểm tra của bạn. "
+              "Bạn có thể chặn bằng chế độ ẩn danh của trình duyệt hoặc tiện ích chặn theo dõi.</p>") if ga else \
+             "<p>Website hiện không dùng công cụ theo dõi hay quảng cáo của bên thứ ba.</p>"
+    body = f"""
+<section class="wrap page-hero"><h1 class="display-2">Chính sách bảo mật</h1>
+<p class="page-intro">Thông tin sức khỏe là thông tin nhạy cảm. Trang này nói rõ phòng khám nhận gì, dùng để làm gì và bạn có quyền gì, theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</p></section>
+<section class="wrap prose-page"><div class="prose">
+<h2>Phòng khám nhận những thông tin nào</h2>
+<ul><li><b>Khi đặt lịch:</b> tên gọi (có thể là tên khác), số điện thoại, ngày giờ và chuyên khoa bạn chọn.</li>
+<li><b>Khi gửi câu hỏi cho bác sĩ:</b> nội dung câu hỏi, và số Zalo nếu bạn muốn nhận trả lời riêng.</li>
+<li><b>Khi làm bài tự kiểm tra:</b> không nhận gì. Điểm được tính ngay trên máy bạn.</li></ul>
+<h2>Dùng để làm gì</h2>
+<p>Chỉ để gọi xác nhận, nhắc lịch và trả lời câu hỏi của bạn. Phòng khám không bán, không chia sẻ thông tin cho bên khác và không dùng để quảng cáo.</p>
+<p>Nếu bạn chọn "tin nhắn không ghi tên bệnh", mọi tin nhắn và cuộc gọi chỉ nói "lịch hẹn tại phòng khám".</p>
+<h2>Ai xem được, lưu bao lâu</h2>
+<p>Chỉ bác sĩ và nhân viên tiếp nhận của phòng khám. Lịch hẹn được lưu trong lịch làm việc của phòng khám. Thông tin đặt lịch của người không đến khám được xóa sau 6 tháng. Hồ sơ khám bệnh được lưu theo quy định của Luật Khám bệnh, chữa bệnh.</p>
+<h2>Quyền của bạn</h2>
+<p>Bạn có quyền xem, sửa, yêu cầu xóa thông tin của mình hoặc rút lại sự đồng ý bất cứ lúc nào. Chỉ cần gọi hoặc nhắn Zalo {inline(TEL_SHOW)}.</p>
+<h2>Công cụ đo lường</h2>
+{ga_txt}
+<h2>Liên hệ</h2>
+<p>{CLINIC}, {inline("[địa chỉ]")}. Điện thoại và Zalo: <a href="{TEL_HREF}">{inline(TEL_SHOW)}</a>.</p>
+</div></section>
+"""
+    page("chinh-sach-bao-mat.html", "Chính sách bảo mật", f"Cách {CLINIC} nhận, dùng và bảo vệ thông tin của người bệnh.", body)
+
+
 def main():
     chung = "\n" + (ND / "chung.md").read_text(encoding="utf-8")
     seo_table(chung)
@@ -1062,6 +1452,9 @@ def main():
     hoi_dap(chung)
     lien_he(chung)
     dat_lich()
+    quiz_pages()
+    khu_vuc()
+    bao_mat()
     config_js()
     extras()
     print(f"Đã tạo {len(WRITTEN)} trang.")

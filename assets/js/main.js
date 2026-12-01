@@ -26,6 +26,122 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* Đo lường: chỉ đếm số lần bấm, không gửi tên, số điện thoại hay nội dung sức khỏe */
+  function track(name) {
+    try { if (typeof window.gtag === "function") window.gtag("event", name); } catch (e) {}
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (h.indexOf("tel:") === 0) track("bam_goi");
+    else if (h.indexOf("zalo.me") !== -1) track("bam_zalo");
+    else if (/dat-lich\.html/.test(h)) track("bam_dat_lich");
+  });
+
+  function legacyCopy(t) {
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(function () { legacyCopy(t); });
+    legacyCopy(t); return Promise.resolve();
+  }
+
+  /* Bài tự kiểm tra: tính điểm ngay trên máy, không gửi đi đâu */
+  document.querySelectorAll("form[data-quiz]").forEach(function (qf) {
+    var box = qf.parentNode.querySelector("[data-quiz-result]");
+    var err = qf.querySelector("[data-quiz-err]");
+    var bands = JSON.parse(qf.getAttribute("data-bands"));
+    var max = Number(qf.getAttribute("data-max"));
+    var scaleName = qf.getAttribute("data-scale");
+    var last = "";
+    qf.addEventListener("change", function (e) {
+      var fs = e.target.closest("fieldset");
+      if (fs) fs.classList.remove("is-missing");
+    });
+    qf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var score = 0, miss = null;
+      qf.querySelectorAll("fieldset[data-score]").forEach(function (fs) {
+        var c = fs.querySelector("input:checked");
+        if (!c) { fs.classList.add("is-missing"); miss = miss || fs; } else score += Number(c.value);
+      });
+      if (miss) { err.hidden = false; miss.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); return; }
+      err.hidden = true;
+      var b = bands.filter(function (x) { return score >= x[0] && score <= x[1]; })[0] || bands[bands.length - 1];
+      box.querySelector("[data-qr-score]").textContent = score;
+      box.querySelector("[data-qr-title]").textContent = b[2];
+      box.querySelector("[data-qr-text]").textContent = b[3];
+      box.setAttribute("data-level", b[4]);
+      var luc = [].map.call(qf.querySelectorAll('input[name="luc"]:checked'), function (x) { return x.value; });
+      var extra = box.querySelector("[data-qr-extra]");
+      var hint = "";
+      if (luc.length) {
+        var stress = luc.some(function (x) { return /ho hoặc|vận động/.test(x); });
+        var urge = luc.some(function (x) { return /kịp/.test(x); });
+        hint = stress && urge ? "Bạn bị rỉ cả khi gắng sức lẫn khi mắc tiểu gấp, gợi ý són tiểu hỗn hợp."
+          : stress ? "Bạn bị rỉ khi ho, hắt hơi, vận động, gợi ý són tiểu do gắng sức."
+          : urge ? "Bạn bị rỉ khi chưa kịp vào nhà vệ sinh, gợi ý són tiểu do tiểu gấp." : "";
+      }
+      extra.textContent = hint; extra.hidden = !hint;
+      last = "Kết quả tự kiểm tra " + scaleName + ": " + score + "/" + max + " điểm, " + b[2].toLowerCase() + "." +
+        (luc.length ? " Rỉ nước tiểu khi: " + luc.join(", ").toLowerCase() + "." : "") +
+        " Nhờ bác sĩ tư vấn giúp.";
+      qf.hidden = true; box.hidden = false;
+      box.querySelector("[data-qr-copied]").hidden = true;
+      box.focus({ preventScroll: true });
+      window.scrollTo({ top: box.getBoundingClientRect().top + window.scrollY - 100, behavior: reduceMotion ? "auto" : "smooth" });
+      track("lam_xong_tu_kiem_tra");
+    });
+    box.querySelector("[data-qr-zalo]").addEventListener("click", function () {
+      copyText(last).then(function () {
+        box.querySelector("[data-qr-copied]").hidden = false;
+        track("bam_zalo");
+        if (SITE.zalo) window.open(SITE.zalo, "_blank", "noopener");
+      });
+    });
+    box.querySelector("[data-qr-again]").addEventListener("click", function () {
+      qf.reset(); qf.hidden = false; box.hidden = true;
+      qf.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  });
+
+  /* Hỏi bác sĩ ẩn danh */
+  var ask = document.querySelector("form[data-ask]");
+  if (ask) {
+    ask.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = ask.cau_hoi.value.trim();
+      var errA = ask.querySelector("[data-ask-err]");
+      errA.hidden = !!q;
+      if (!q) { ask.cau_hoi.focus(); return; }
+      ask.querySelector("[data-ask-fail]").hidden = true;
+      var data = { loai: "cau_hoi", cau_hoi: q, chuyen_khoa: ask.chuyen_khoa.value, zalo: ask.zalo.value.trim(), website: ask.website.value };
+      var btn = ask.querySelector('button[type="submit"]');
+      var done = function (sel) {
+        [].forEach.call(ask.children, function (el) { el.hidden = !el.hasAttribute(sel); });
+        track("gui_cau_hoi");
+      };
+      if (SITE.calendarEndpoint) {
+        btn.disabled = true; btn.textContent = "Đang gửi...";
+        fetch(SITE.calendarEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
+          .then(function (r) { return r.json(); })
+          .then(function (r) { if (!r || !r.ok) throw new Error("send"); done("data-ask-done"); })
+          .catch(function () { ask.querySelector("[data-ask-fail]").hidden = false; btn.disabled = false; btn.textContent = "Gửi câu hỏi"; });
+        return;
+      }
+      /* Chưa nối Google Apps Script: chép câu hỏi rồi mở Zalo */
+      copyText("Câu hỏi cho bác sĩ" + (data.chuyen_khoa ? " (" + data.chuyen_khoa + ")" : "") + ": " + q).then(function () {
+        done("data-ask-copy");
+        if (SITE.zalo) window.open(SITE.zalo, "_blank", "noopener");
+      });
+    });
+  }
+
   /* Thẻ chọn giờ ở trang chủ: hiện khung giờ của hôm nay và ngày mai, bấm là sang trang đặt lịch */
   var slotsFor = function (d) {
     var wk = SITE.weekend || [];
@@ -272,6 +388,7 @@
 
   form.addEventListener("change", function (e) {
     if (e.target.name === "ngay") renderSlots();
+    if (e.target.name === "dong_y" && e.target.checked) document.getElementById("err-consent").hidden = true;
     if (e.target.name === "gio") { document.getElementById("err-slot").hidden = true; document.getElementById("err-taken").hidden = true; }
     update();
   });
@@ -293,11 +410,14 @@
     var phone = form.so_dien_thoai;
     var okSlot = !!c.slot;
     var okPhone = /[0-9]{8,}/.test(phone.value.replace(/[\s.+-]/g, ""));
+    var okConsent = !form.dong_y || form.dong_y.checked;
     document.getElementById("err-slot").hidden = okSlot;
     document.getElementById("err-phone").hidden = okPhone;
+    if (document.getElementById("err-consent")) document.getElementById("err-consent").hidden = okConsent;
     phone.setAttribute("aria-invalid", String(!okPhone));
     if (!okSlot) { slotsBox.scrollIntoView({ block: "center" }); return; }
     if (!okPhone) { phone.focus(); return; }
+    if (!okConsent) { form.dong_y.focus(); return; }
 
     var dayText = c.day.top + ", " + c.day.date;
     var data = {
@@ -308,7 +428,8 @@
       ten_goi: form.ten_goi.value.trim(),
       so_dien_thoai: phone.value.trim(),
       tin_nhan_kin: form.tin_nhan_kin.checked ? "Có" : "Không",
-      website: form.website ? form.website.value : ""
+      website: form.website ? form.website.value : "",
+      dong_y: "Có"
     };
     setGcal(c);
     document.getElementById("err-send").hidden = true;
@@ -327,6 +448,7 @@
           document.getElementById("done-slot").textContent = c.slot;
           document.getElementById("done-day").textContent = dayText;
           show("b-done");
+          track("dat_lich_xong");
           return;
         }
         if (r && r.error === "taken") {
@@ -356,6 +478,7 @@
         document.getElementById("done-slot").textContent = c.slot;
         document.getElementById("done-day").textContent = dayText;
         show("b-done");
+        track("dat_lich_xong");
       }).catch(function () {
         document.getElementById("err-send").hidden = false;
       }).then(function () {
@@ -373,5 +496,6 @@
     document.getElementById("man-slot").textContent = c.slot;
     document.getElementById("man-day").textContent = dayText;
     show("b-manual");
+    track("dat_lich_xong");
   });
 })();

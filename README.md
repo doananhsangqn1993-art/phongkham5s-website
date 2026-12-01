@@ -135,3 +135,14 @@ Nếu có tên miền như `phongkham.vn`: vào Settings > Pages, mục **Custom
 - Bỏ dịch vụ nằm ngoài phạm vi chuyên môn ghi trên giấy phép. Xét nghiệm HIV tại phòng khám là sàng lọc, cần ghi đúng nơi giới thiệu khẳng định và nơi có thuốc dự phòng sau phơi nhiễm.
 - Khung giờ trong trang đặt lịch là ví dụ. Sửa theo lịch làm việc thật.
 - Quy định ai được đọc tin nhắn Zalo và cách xóa ảnh người bệnh gửi.
+
+## Tính năng tiếp cận khách hàng
+
+- **Tự kiểm tra** (`tu-kiem-tra/`): 4 bài theo thang IPSS, IIEF-5, PEDT, ICIQ-UI SF. Điểm tính ngay trên máy người dùng, không gửi đi đâu. Câu hỏi và mức điểm sửa trong `QUIZZES` ở `_nguon/build.py`. Các bài viết liên quan tự hiện thẻ gợi ý (xem `QUIZ_FOR_ARTICLE`).
+- **Hỏi bác sĩ ẩn danh** (cuối trang Hỏi đáp): khi đã điền `google_calendar_url`, câu hỏi được lưu vào bảng tính "Câu hỏi từ website" trong Google Drive. Bảng tính này do script tự tạo. Khi chưa nối, câu hỏi được chép lại và Zalo được mở ra để khách tự dán. Sau khi cập nhật `dat-lich.gs`, nhớ **Triển khai, chọn Quản lý triển khai, sửa phiên bản thành Mới** để script nhận phần câu hỏi.
+- **Bản đồ** ở trang Liên hệ tự lấy theo địa chỉ. Muốn dùng mã nhúng riêng thì dán vào `ban_do_iframe`.
+- **Khu vực phục vụ** (`khu-vuc.html`): nội dung sửa trong `AREAS` ở `build.py`.
+- **Dữ liệu có cấu trúc** (schema.org): MedicalClinic ở trang chủ, Liên hệ và Khu vực; Physician ở trang Bác sĩ; FAQPage ở trang Hỏi đáp. Kiểm tra tại search.google.com/test/rich-results.
+- **Đồng ý xử lý dữ liệu** ở form đặt lịch và trang `chinh-sach-bao-mat.html`, theo Nghị định 13/2023/NĐ-CP.
+- **Google Analytics 4**: điền `ga4_id` (dạng G-XXXXXXXXXX) rồi chạy lại `build.py`. Website đếm các sự kiện `bam_goi`, `bam_zalo`, `bam_dat_lich`, `dat_lich_xong`, `lam_xong_tu_kiem_tra`, `gui_cau_hoi`, và không gửi tên, số điện thoại hay điểm tự kiểm tra.
+- **`.htaccess`**: trên Hostinger, chặn truy cập vào `_nguon/`, `README.md`.

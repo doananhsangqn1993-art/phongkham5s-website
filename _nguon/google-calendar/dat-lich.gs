@@ -39,6 +39,36 @@ function slotStart_(ngay, gio) {
   return isNaN(d.getTime()) ? null : d;
 }
 
+/**
+ * Lưu câu hỏi ẩn danh vào bảng tính "Câu hỏi từ website" trong Google Drive của bạn.
+ * Lần đầu có câu hỏi, script tự tạo bảng tính. Có NOTIFY_EMAIL thì gửi thêm thư báo.
+ */
+function saveQuestion_(data) {
+  var q = String(data.cau_hoi || '').trim().slice(0, 1500);
+  if (!q) return json_({ ok: false, error: 'empty' });
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return json_({ ok: false, error: 'busy_server' });
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var id = props.getProperty('QUESTION_SHEET_ID');
+    var ss = id ? SpreadsheetApp.openById(id) : null;
+    if (!ss) {
+      ss = SpreadsheetApp.create('Câu hỏi từ website');
+      ss.getSheets()[0].appendRow(['Thời gian', 'Chuyên khoa', 'Câu hỏi', 'Số Zalo (nếu có)', 'Đã trả lời']);
+      props.setProperty('QUESTION_SHEET_ID', ss.getId());
+    }
+    var zalo = String(data.zalo || '').replace(/[^\d+]/g, '').slice(0, 15);
+    // Thêm dấu ' để bảng tính không hiểu nội dung là công thức
+    ss.getSheets()[0].appendRow([new Date(), String(data.chuyen_khoa || '').slice(0, 60), "'" + q, zalo ? "'" + zalo : '', '']);
+    if (NOTIFY_EMAIL) {
+      MailApp.sendEmail(NOTIFY_EMAIL, 'Câu hỏi mới từ website', q + (zalo ? '\n\nZalo: ' + zalo : '') + '\n\n' + ss.getUrl());
+    }
+    return json_({ ok: true });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 /** GET ?days=7 : các khoảng bận từ bây giờ đến hết số ngày. */
 function doGet(e) {
   var days = Math.min(Number((e && e.parameter && e.parameter.days) || 7), MAX_DAYS_AHEAD);
@@ -61,6 +91,9 @@ function doPost(e) {
 
   // Ô ẩn chống máy tự gửi: người thật không điền ô này.
   if (data.website) return json_({ ok: true });
+
+  // Câu hỏi ẩn danh từ trang Hỏi đáp
+  if (data.loai === 'cau_hoi') return saveQuestion_(data);
 
   var phone = String(data.so_dien_thoai || '').replace(/[^\d+]/g, '');
   if (phone.replace(/\D/g, '').length < 8) return json_({ ok: false, error: 'phone' });
