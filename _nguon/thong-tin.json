@@ -11,7 +11,7 @@
   "gio_kham": [
     [
       "Thứ hai đến thứ sáu",
-      "16:00 đến 21:00"
+      "16:30 đến 21:00"
     ],
     [
       "Thứ bảy, chủ nhật",
@@ -21,7 +21,6 @@
   "giay_phep": "12880/HCM-GPHĐ",
   "_khung_gio": "Khung giờ nhận đặt lịch. khung_gio dùng cho ngày thường, khung_gio_cuoi_tuan cho các ngày trong ngay_cuoi_tuan (0 là Chủ nhật, 6 là thứ Bảy).",
   "khung_gio": [
-    "16:00",
     "16:30",
     "17:00",
     "17:30",

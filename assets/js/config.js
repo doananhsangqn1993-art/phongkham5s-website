@@ -9,7 +9,6 @@ window.SITE = {
   "clinic": "Phòng khám 5S",
   "address": "128 đường 29, Phường An Lạc, TP Hồ Chí Minh",
   "slots": [
-    "16:00",
     "16:30",
     "17:00",
     "17:30",
