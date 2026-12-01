@@ -1,0 +1,94 @@
+{
+  "_huong_dan": "Sửa các giá trị bên phải dấu hai chấm, giữ nguyên dấu ngoặc kép. Sửa xong chạy: python3 _nguon/build.py",
+  "dien_thoai_hien_thi": "0343 063 063",
+  "dien_thoai_goi": "0343063063",
+  "zalo": "https://zalo.me/0343063063",
+  "form_endpoint": "",
+  "_google_calendar": "Địa chỉ ứng dụng web Google Apps Script (dạng https://script.google.com/macros/s/.../exec). Có địa chỉ này thì lịch đặt tự vào Google Calendar. Xem README.",
+  "google_calendar_url": "",
+  "phut_moi_luot": 30,
+  "ten_mien": "",
+  "gio_kham": [
+    [
+      "Thứ hai đến thứ sáu",
+      "16:00 đến 21:00"
+    ],
+    [
+      "Thứ bảy, chủ nhật",
+      "08:00 đến 20:00"
+    ]
+  ],
+  "giay_phep": "12880/HCM-GPHĐ",
+  "_khung_gio": "Khung giờ nhận đặt lịch. khung_gio dùng cho ngày thường, khung_gio_cuoi_tuan cho các ngày trong ngay_cuoi_tuan (0 là Chủ nhật, 6 là thứ Bảy).",
+  "khung_gio": [
+    "16:00",
+    "16:30",
+    "17:00",
+    "17:30",
+    "18:00",
+    "18:30",
+    "19:00",
+    "19:30",
+    "20:00",
+    "20:30"
+  ],
+  "khung_gio_cuoi_tuan": [
+    "08:00",
+    "08:30",
+    "09:00",
+    "09:30",
+    "10:00",
+    "10:30",
+    "11:00",
+    "11:30",
+    "12:00",
+    "12:30",
+    "13:00",
+    "13:30",
+    "14:00",
+    "14:30",
+    "15:00",
+    "15:30",
+    "16:00",
+    "16:30",
+    "17:00",
+    "17:30",
+    "18:00",
+    "18:30",
+    "19:00",
+    "19:30"
+  ],
+  "ngay_cuoi_tuan": [
+    0,
+    6
+  ],
+  "khung_gio_buoi_toi_tu": "17:00",
+  "so_ngay_dat_truoc": 7,
+  "ngay_nghi_trong_tuan": [],
+  "ban_do_iframe": "",
+  "thay_the": {
+    "[Tên phòng khám]": "Phòng khám 5S",
+    "[Học vị]": "ThS.BS CKII",
+    "[Tên bác sĩ]": "Đoàn Anh Sang",
+    "[Học vị, tên bác sĩ]": "ThS.BS CKII Đoàn Anh Sang",
+    "[địa chỉ]": "128 đường 29, Phường An Lạc, TP Hồ Chí Minh",
+    "[Địa chỉ]": "128 đường 29, Phường An Lạc, TP Hồ Chí Minh",
+    "[quận]": "An Lạc, TP.HCM",
+    "[tỉnh/thành]": "TP Hồ Chí Minh",
+    "[số điện thoại]": "0343 063 063",
+    "[thời gian]": "[thời gian]",
+    "[số tiền]": "150.000đ",
+    "[bệnh viện]": "Bệnh viện Nguyễn Trãi"
+  },
+  "gia_goi": {
+    "nam-khoa-co-ban": "1.450.000đ",
+    "nam-khoa-nang-cao": "3.200.000đ",
+    "nam-khoa-toan-dien": "4.950.000đ",
+    "tam-soat-tuyen-tien-liet": "1.850.000đ",
+    "nieu-nu-san-chau": "1.950.000đ",
+    "nieu-nu-san-chau-chuyen-sau": "3.800.000đ",
+    "soi-tiet-nieu": "1.750.000đ",
+    "soi-tiet-nieu-chuyen-sau": "3.400.000đ",
+    "benh-lay-qua-duong-tinh-duc": "3.200.000đ"
+  }
+}

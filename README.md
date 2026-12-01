@@ -1,0 +1,137 @@
+# Website phòng khám Tiết niệu, Nam khoa, Niệu nữ
+
+Website tĩnh viết bằng HTML, CSS và JavaScript thuần. Không cần máy chủ, không cần cơ sở dữ liệu. Đưa lên GitHub và bật GitHub Pages là chạy được.
+
+## Trong thư mục có gì
+
+| Tệp, thư mục | Nội dung |
+| --- | --- |
+| `index.html` | Trang chủ |
+| `dat-lich.html` | Trang đặt lịch: chọn chuyên khoa, ngày, khung giờ, để lại số điện thoại |
+| `goi-kham.html` | Năm gói khám, mỗi gói ghi rõ dành cho ai, gồm những gì, giá |
+| `bac-si.html` | Hồ sơ bác sĩ |
+| `hoi-dap.html` | 17 bài hỏi đáp, lọc được theo chuyên khoa, và các câu hỏi về đặt lịch, chi phí |
+| `lien-he.html` | Địa chỉ, giờ khám, bản đồ |
+| `tiet-nieu/`, `nam-khoa/`, `nieu-nu/`, `benh-lay-qua-duong-tinh-duc/` | Trang giới thiệu từng phân khu và một trang cho mỗi bệnh (22 bài) |
+| `assets/css/style.css` | Toàn bộ giao diện. Màu sắc, phông chữ, bo góc đặt ở đầu tệp |
+| `assets/js/main.js` | Menu điện thoại, hỏi đáp, đặt lịch |
+| `assets/img/` | Nơi để ảnh |
+| `_nguon/` | Nội dung gốc dạng văn bản và công cụ dựng lại trang |
+
+## Đưa lên GitHub, không cần cài gì
+
+1. Đăng nhập github.com, bấm dấu **+** ở góc phải, chọn **New repository**.
+2. Đặt tên, ví dụ `phong-kham`. Chọn **Public** (GitHub Pages miễn phí chỉ dùng cho repo công khai). Bấm **Create repository**.
+3. Ở trang repo vừa tạo, bấm **uploading an existing file**.
+4. Giải nén tệp zip trên máy. Mở thư mục `site-github`, chọn **tất cả** tệp và thư mục bên trong (kể cả tệp `.nojekyll`), kéo thả vào trang GitHub. Bấm **Commit changes**.
+   Trên máy Mac, tệp `.nojekyll` bị ẩn. Bấm Cmd + Shift + dấu chấm trong Finder để hiện ra.
+5. Vào **Settings**, chọn **Pages** ở cột trái. Mục **Source** chọn **Deploy from a branch**, nhánh **main**, thư mục **/ (root)**, bấm **Save**.
+6. Chờ một hai phút, tải lại trang Settings > Pages. Địa chỉ website hiện ở đầu trang, dạng `https://ten-tai-khoan.github.io/phong-kham/`.
+
+Nếu anh quen dùng Git trên máy:
+
+```
+cd site-github
+git init
+git add .
+git commit -m "Website phòng khám"
+git branch -M main
+git remote add origin https://github.com/ten-tai-khoan/phong-kham.git
+git push -u origin main
+```
+
+## Điền thông tin thật
+
+Mọi chỗ cần điền đều nằm trong ngoặc vuông, ví dụ `[Tên phòng khám]`, `[số điện thoại]`, `[giá]`. Trên website, những chỗ này có nền vàng nhạt để dễ nhận ra. Khi điền xong thì nền vàng tự mất.
+
+Có hai cách.
+
+**Cách 1: sửa một tệp rồi dựng lại (nên dùng).** Mở `_nguon/thong-tin.json` và điền:
+
+- `dien_thoai_hien_thi`: số điện thoại hiện trên web, ví dụ `0901 234 567`
+- `dien_thoai_goi`: số viết liền để bấm gọi, ví dụ `0901234567`
+- `zalo`: đường dẫn Zalo, ví dụ `https://zalo.me/0901234567`
+- `form_endpoint`: địa chỉ nhận lịch đặt (xem phần dưới)
+- `gio_kham`: giờ mở cửa hiện ở trang chủ, trang liên hệ, chân trang
+- `giay_phep`: số giấy phép hoạt động
+- `khung_gio`, `khung_gio_cuoi_tuan`, `ngay_cuoi_tuan`: khung giờ nhận đặt lịch ngày thường, cuối tuần, và những ngày tính là cuối tuần (0 là Chủ nhật, 6 là thứ Bảy)
+- `so_ngay_dat_truoc`, `ngay_nghi_trong_tuan`: số ngày cho đặt trước, ngày nghỉ (0 là Chủ nhật, 1 là thứ Hai...)
+- `thay_the`: bên trái là chữ trong ngoặc, bên phải là chữ thật. Ví dụ `"[Tên phòng khám]": "Phòng khám Tiết niệu An Khang"`
+- `gia_goi`: giá từng gói
+
+Sau đó mở Terminal (hoặc Command Prompt) tại thư mục repo và chạy:
+
+```
+python3 _nguon/build.py
+```
+
+Lệnh này tạo lại tất cả trang HTML. Máy chỉ cần có Python 3, không phải cài thêm gì. Xong thì đưa các tệp mới lên GitHub.
+
+Muốn sửa câu chữ trong bài, sửa các tệp `.md` trong `_nguon/noi-dung/` rồi chạy lại lệnh trên. Tệp `chung.md` chứa trang chủ, gói khám, hồ sơ bác sĩ, hỏi đáp. Các tệp còn lại là bài theo từng bệnh.
+
+**Cách 2: sửa thẳng trên GitHub.** Mở repo, bấm phím chấm `.` để vào trình soạn thảo trên web. Dùng **Tìm và thay trong mọi tệp** (Ctrl + Shift + H), gõ `[Tên phòng khám]` và chữ thay thế, bấm thay tất cả, rồi commit. Cách này nhanh nhưng nếu sau này chạy lại `build.py` thì phải điền lại ở `thong-tin.json`.
+
+Vài chỗ có nhiều nghĩa như `[số]` (số giấy phép, số ngày kiêng xuất tinh...) cần sửa từng chỗ. Tìm chữ `[` trong toàn bộ thư mục để rà lần cuối.
+
+## Ảnh
+
+Trang chủ được thiết kế để đẹp sẵn khi chưa có ảnh. Chỉ cần ảnh bác sĩ:
+
+| Tên tệp | Chỗ dùng |
+| --- | --- |
+| `bac-si.jpg` | Chân dung bác sĩ ở trang hồ sơ, tỉ lệ dọc 4:5 |
+| `bac-si-2.jpg` | Ảnh bác sĩ ở trang chủ, tỉ lệ dọc 4:5. Thiếu ảnh nào thì chỗ đó hiện khối màu chữ BS |
+
+Đặt ảnh vào `assets/img/` (đuôi `.jpg`, `.png` hoặc `.webp` đều được), rồi chạy lại `build.py`.
+
+Ảnh nên rộng khoảng 1600 điểm ảnh và dưới 300 KB để trang tải nhanh trên điện thoại. Ảnh có người bệnh phải có sự đồng ý bằng văn bản và không để lộ mặt nếu họ không muốn.
+
+## Nhận lịch đặt
+
+GitHub Pages không tự lưu được dữ liệu. Có ba cách nhận lịch, website tự dùng cách cao nhất đã cài:
+
+1. **Google Calendar (nên dùng).** Mỗi lịch đặt thành một sự kiện trong Google Calendar của phòng khám. Giờ đã có người đặt tự gạch trên web, hai người không đặt trùng được. Cách cài ở mục dưới.
+2. **Formspree.** Đăng ký miễn phí tại formspree.io, tạo một form, dán địa chỉ dạng `https://formspree.io/f/abcdwxyz` vào `form_endpoint` trong `thong-tin.json`, chạy lại `build.py`. Mỗi lịch đặt gửi về email, nhưng web không biết giờ nào đã kín.
+3. **Chưa gắn gì (mặc định).** Khi bấm giữ chỗ, người bệnh thấy nút soạn sẵn tin nhắn SMS gửi tới số phòng khám, kèm nút gọi.
+
+Với cả ba cách, sau khi đặt người bệnh đều có nút "Thêm vào Google Calendar của bạn" để tự lưu lịch hẹn vào điện thoại. Sự kiện đó chỉ ghi "Lịch hẹn tại Phòng khám 5S", không ghi tên bệnh.
+
+### Nối đặt lịch với Google Calendar
+
+Làm một lần, mất khoảng 10 phút. Dùng tài khoản Google của phòng khám (tài khoản sở hữu lịch muốn nhận lịch hẹn).
+
+1. Vào [script.google.com](https://script.google.com), bấm **Dự án mới**. Đặt tên, ví dụ `Dat lich phong kham`.
+2. Xóa hết nội dung có sẵn trong tệp `Code.gs`. Mở tệp `_nguon/google-calendar/dat-lich.gs` trong thư mục này, sao chép toàn bộ, dán vào. Bấm biểu tượng lưu.
+3. Sửa phần **CẤU HÌNH** ở đầu tệp nếu cần:
+   - `CALENDAR_ID`: để `'primary'` là dùng lịch chính. Muốn tách riêng, tạo một lịch mới tên "Lịch khám" trong Google Calendar, vào Cài đặt của lịch đó, sao chép **ID lịch** và dán vào.
+   - `SLOT_MINUTES`: số phút mỗi lượt khám, mặc định 30. Nhớ sửa `phut_moi_luot` trong `thong-tin.json` cho giống.
+   - `NOTIFY_EMAIL`: điền email nếu muốn nhận thư mỗi khi có lịch mới.
+4. Bấm **Triển khai** (Deploy) > **Tùy chọn triển khai mới** (New deployment). Bấm bánh răng, chọn **Ứng dụng web** (Web app).
+   - Thực thi với tư cách (Execute as): **Tôi** (Me).
+   - Ai có quyền truy cập (Who has access): **Bất kỳ ai** (Anyone).
+5. Bấm **Triển khai**. Google hỏi cấp quyền: chọn tài khoản phòng khám, bấm **Nâng cao** > **Đi tới … (không an toàn)** > **Cho phép**. Cảnh báo này hiện vì script do chính bạn viết, chưa qua Google duyệt.
+6. Sao chép **URL ứng dụng web**, dạng `https://script.google.com/macros/s/.../exec`. Dán vào `google_calendar_url` trong `_nguon/thong-tin.json`, chạy lại `python _nguon/build.py`, rồi đưa các tệp mới lên GitHub.
+7. Thử: mở trang đặt lịch trên web, đặt một giờ bất kỳ. Sự kiện "Lịch khám: tên (số điện thoại)" sẽ hiện trong Google Calendar. Tải lại trang đặt lịch, giờ đó đã bị gạch.
+
+Lưu ý:
+
+- **Muốn chặn một giờ** (bác sĩ bận, nghỉ đột xuất): tạo một sự kiện có giờ trong lịch đó. Web sẽ gạch giờ đó. Sự kiện cả ngày (ví dụ ngày lễ) không chặn giờ. Muốn nghỉ cả ngày, tạo một sự kiện từ giờ mở cửa đến giờ đóng cửa.
+- **Sửa script sau này:** sửa xong phải vào **Triển khai** > **Quản lý triển khai**, bấm bút chì, chọn **Phiên bản mới**, rồi **Triển khai**. Làm như vậy thì URL giữ nguyên.
+- **Riêng tư:** web chỉ đọc được giờ bắt đầu và kết thúc của các sự kiện, không đọc được tên hay nội dung. Tên và số điện thoại người bệnh chỉ nằm trong Google Calendar của phòng khám. Chỉ chia sẻ lịch này cho người cần xem.
+- Phòng khám vẫn nên gọi xác nhận như nội dung đã ghi trên trang.
+
+## Bản đồ
+
+Mở Google Maps, tìm phòng khám, bấm **Chia sẻ**, chọn **Nhúng bản đồ**, sao chép đoạn mã `<iframe ...>`. Dán vào `ban_do_iframe` trong `thong-tin.json` (đổi dấu `"` trong đoạn mã thành `'`), chạy lại `build.py`.
+
+## Tên miền riêng
+
+Nếu có tên miền như `phongkham.vn`: vào Settings > Pages, mục **Custom domain** điền tên miền, rồi trỏ DNS theo hướng dẫn của GitHub. Sau đó điền `ten_mien` trong `thong-tin.json` (ví dụ `https://phongkham.vn`) và chạy lại `build.py`. Lệnh sẽ tạo thêm `sitemap.xml` và `robots.txt` để Google tìm thấy các trang.
+
+## Trước khi công khai
+
+- Nội dung quảng cáo dịch vụ khám chữa bệnh cần được Sở Y tế xác nhận trước khi đăng. Chân trang hiện không ghi số xác nhận. Khi có số, thêm lại vào phần chân trang trong `_nguon/build.py`.
+- Chỉ giữ những cam kết phòng khám làm được thật: khám riêng một bác sĩ một người bệnh, khung giờ buổi tối, tin nhắn không ghi tên bệnh, nhân viên nữ đi cùng khi khám niệu nữ.
+- Bỏ dịch vụ nằm ngoài phạm vi chuyên môn ghi trên giấy phép. Xét nghiệm HIV tại phòng khám là sàng lọc, cần ghi đúng nơi giới thiệu khẳng định và nơi có thuốc dự phòng sau phơi nhiễm.
+- Khung giờ trong trang đặt lịch là ví dụ. Sửa theo lịch làm việc thật.
+- Quy định ai được đọc tin nhắn Zalo và cách xóa ảnh người bệnh gửi.

@@ -1,0 +1,305 @@
+# Phân khu Nam khoa: bài theo từng bệnh
+
+Mỗi bài là một trang riêng trên website, khoảng 400 đến 500 từ. Chữ trong ngoặc vuông là chỗ phòng khám điền.
+
+## Rối loạn cương
+
+Tiêu đề trang: "Yếu" không phải chuyện để giấu. Có khi đó là lời cảnh báo sớm của cơ thể.
+
+Lần đầu, anh nghĩ do mệt. Lần thứ hai, anh bắt đầu lo. Đến lần thứ ba, anh tìm cớ tránh gần vợ. Càng lo thì càng khó, và càng khó thì càng ngại nói ra.
+
+Nhiều anh chọn cách âm thầm mua thuốc trên mạng, loại quảng cáo "hiệu quả tức thì". Có lúc được, có lúc không. Thuốc không rõ nguồn gốc có thể chứa hoạt chất không ghi trên nhãn, và rất nguy hiểm nếu anh đang uống thuốc tim mạch. Quan trọng hơn, nguyên nhân thật vẫn chưa được tìm ra.
+
+### Vì sao anh bị rối loạn cương
+
+Cương dương cần mạch máu, thần kinh, nội tiết và tâm lý cùng hoạt động tốt. Chỉ cần một mắt xích trục trặc là bị ảnh hưởng.
+
+Nguyên nhân hay gặp là tiểu đường, tăng huyết áp, mỡ máu cao, hút thuốc, uống nhiều rượu bia, thừa cân, thiếu ngủ, căng thẳng công việc. Một số thuốc huyết áp, thuốc trầm cảm cũng có thể gây ra.
+
+Mạch máu ở dương vật nhỏ hơn mạch tim, nên thường bị ảnh hưởng sớm hơn. Ở nhiều người, rối loạn cương xuất hiện vài năm trước khi có bệnh tim mạch. Vì vậy đi khám vì chuyện này cũng là một lần kiểm tra sức khỏe tổng thể.
+
+### Khi nào nên đi khám
+
+Khi tình trạng kéo dài vài tuần, lặp lại nhiều lần, hoặc khiến anh lo lắng và ngại gần gũi. Anh trẻ tuổi cũng nên đi khám, vì ở người trẻ nguyên nhân tâm lý hay gặp và cải thiện tốt khi được giải thích đúng.
+
+### Khám và điều trị tại [Tên phòng khám]
+
+Bác sĩ trò chuyện với anh theo một bảng câu hỏi chuẩn để đánh giá mức độ, khám bộ phận sinh dục, đo huyết áp. Tùy trường hợp, anh được xét nghiệm đường huyết, mỡ máu, nội tiết tố nam.
+
+Hướng điều trị đi theo nguyên nhân. Thay đổi lối sống, điều chỉnh thuốc đang dùng, điều trị bệnh nền, kết hợp thuốc hỗ trợ cương theo đơn với liều phù hợp cho anh. Bác sĩ hướng dẫn cách dùng thuốc đúng, vì khá nhiều người nghĩ thuốc không tác dụng chỉ vì dùng sai thời điểm. Nếu anh muốn, vợ anh có thể cùng tham gia buổi tư vấn.
+
+### Điều anh nhận được
+
+Một cuộc trò chuyện riêng với bác sĩ nam khoa, không ai khác trong phòng. Anh biết vì sao mình bị và có hướng xử lý rõ ràng thay vì thử thuốc may rủi. Tin nhắn xác nhận không ghi tên bệnh, khung giờ buổi tối giúp anh đi khám sau giờ làm mà không phải xin nghỉ.
+
+Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo, không cần xưng tên
+
+## Xuất tinh sớm
+
+Tiêu đề trang: "Chưa kịp gì đã xong": chuyện rất nhiều đàn ông gặp, và có cách cải thiện
+
+Anh muốn kéo dài thêm một chút mà không kiểm soát được. Xong rồi, anh thấy có lỗi với vợ, ngại nhìn mặt, ngại cả lần sau. Có anh bắt đầu tránh chuyện gần gũi, có anh thử đủ loại xịt, bôi, thuốc uống mua trên mạng.
+
+Xuất tinh sớm là rối loạn tình dục hay gặp nhất ở nam giới. Anh không hề đơn độc, và đây cũng không phải chuyện "yếu sinh lý" như nhiều người vẫn nghĩ.
+
+### Thế nào mới là xuất tinh sớm
+
+Nhiều người tự so sánh với phim ảnh và nghĩ mình có vấn đề, trong khi thời gian của họ vẫn bình thường. Xuất tinh sớm là khi anh thường xuyên xuất tinh rất nhanh sau khi bắt đầu, gần như không kiểm soát được, và điều này làm anh hoặc vợ anh phiền lòng.
+
+Có người bị từ lần đầu quan hệ. Có người trước đây bình thường, sau mới bị. Hai trường hợp này có nguyên nhân và cách xử trí khác nhau.
+
+### Vì sao anh bị
+
+Yếu tố tâm lý như lo lắng, căng thẳng, ít gần gũi chiếm phần quan trọng. Ngoài ra còn có viêm tuyến tiền liệt, rối loạn tuyến giáp, hoặc rối loạn cương đi kèm. Khi lo không cương được lâu, nhiều anh vô thức vội vàng, và xuất tinh sớm chỉ là hệ quả. Nếu chỉ chữa xuất tinh sớm mà bỏ qua chuyện cương thì sẽ không cải thiện.
+
+### Khám và điều trị tại [Tên phòng khám]
+
+Bác sĩ hỏi kỹ về thời điểm bắt đầu, hoàn cảnh xảy ra, chất lượng cương, rồi khám và xét nghiệm khi cần để tìm nguyên nhân đi kèm.
+
+Điều trị thường kết hợp nhiều cách. Bác sĩ hướng dẫn các kỹ thuật tập kiểm soát có thể làm tại nhà. Thuốc bôi tại chỗ hoặc thuốc uống được kê theo đơn, có hướng dẫn dùng đúng và theo dõi tác dụng phụ. Nếu có rối loạn cương hay viêm tuyến tiền liệt, những bệnh này được xử trí cùng lúc.
+
+Khi hai vợ chồng cùng hiểu vấn đề, kết quả thường tốt hơn nhiều. Anh có thể đến một mình trước, rồi quyết định có rủ vợ cùng đến hay không.
+
+### Điều anh nhận được
+
+Anh được nói chuyện thẳng thắn với bác sĩ nam khoa trong phòng riêng, không phán xét. Anh biết mình thuộc dạng nào, có bệnh đi kèm hay không, và có kế hoạch từng bước. Không còn phải thử thuốc trôi nổi trên mạng.
+
+Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo, không cần xưng tên
+
+## Giảm ham muốn
+
+Tiêu đề trang: Không còn hứng thú chuyện vợ chồng: không phải lúc nào cũng do "hết yêu"
+
+Trước đây anh chủ động. Bây giờ tối về chỉ muốn ngủ, vợ gần thì anh viện cớ mệt. Anh vẫn thương vợ, nhưng cảm giác muốn gần gũi cứ nhạt dần mà không hiểu vì sao.
+
+Vợ anh bắt đầu nghĩ ngợi, hai người im lặng với nhau nhiều hơn. Điều anh không biết là giảm ham muốn khá hay có nguyên nhân từ cơ thể, và nhiều nguyên nhân trong số đó xử trí được.
+
+### Vì sao ham muốn giảm
+
+Căng thẳng kéo dài, thiếu ngủ, làm việc quá sức là những nguyên nhân rất phổ biến. Trầm cảm, kể cả trầm cảm nhẹ chưa được nhận ra, cũng hay làm mất hứng thú với mọi thứ, trong đó có chuyện gần gũi.
+
+Về cơ thể, nội tiết tố nam testosterone thấp là nguyên nhân cần kiểm tra. Prolactin tăng cao hay rối loạn tuyến giáp cũng có thể gây giảm ham muốn. Một số thuốc như thuốc chống trầm cảm, thuốc điều trị rụng tóc hay phì đại tuyến tiền liệt, cùng rượu bia và béo phì, đều có thể ảnh hưởng.
+
+Có khi ham muốn giảm vì anh đang gặp rối loạn cương hoặc xuất tinh sớm. Sợ thất bại nên vô thức né tránh.
+
+### Khi nào nên đi khám
+
+Khi tình trạng kéo dài vài tháng, ảnh hưởng đến hạnh phúc vợ chồng, hoặc đi kèm mệt mỏi, mất ngủ, tăng cân, giảm cương buổi sáng. Nếu anh thấy buồn chán kéo dài, mất hứng thú với cả những việc từng thích, hãy nói với bác sĩ, vì đây cũng là một phần cần được quan tâm.
+
+### Khám và điều trị tại [Tên phòng khám]
+
+Bác sĩ hỏi về giấc ngủ, công việc, thuốc đang dùng, chuyện cương và xuất tinh, khám tổng quát và khám nam khoa. Xét nghiệm máu buổi sáng giúp đánh giá testosterone và các nội tiết tố liên quan.
+
+Điều trị đi theo đúng nguyên nhân tìm được: điều chỉnh thuốc đang dùng, xử trí rối loạn nội tiết, điều trị rối loạn cương nếu có, hướng dẫn cải thiện giấc ngủ và vận động. Khi cần hỗ trợ tâm lý hay nội tiết chuyên sâu, bác sĩ sẽ giới thiệu nơi phù hợp. Bổ sung nội tiết tố chỉ dùng khi xét nghiệm cho thấy thiếu thật sự.
+
+### Điều anh nhận được
+
+Anh có câu trả lời dựa trên xét nghiệm thay vì tự đoán hay tự mua thuốc bổ. Bác sĩ giải thích để cả hai vợ chồng hiểu đây là một vấn đề sức khỏe, không phải chuyện tình cảm. Một bác sĩ, một người bệnh, khung giờ buổi tối và tin nhắn không ghi tên bệnh.
+
+Gói liên quan: Nam khoa nâng cao (sinh lý và nội tiết), [giá]. Xem thêm bài Mãn dục nam.
+
+Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo
+
+## Viêm, dài và hẹp bao quy đầu
+
+Tiêu đề trang: Bao quy đầu viêm đi viêm lại? Một tiểu phẫu nhẹ nhàng, về trong ngày.
+
+Ngứa, rát, đỏ ở đầu dương vật. Có mùi dù đã vệ sinh kỹ. Mỗi lần quan hệ lại rát, có khi rỉ máu ở mép da. Bạn bôi thuốc thì đỡ, vài tuần sau lại bị.
+
+Nhiều anh sống chung với chuyện này hàng chục năm chỉ vì ngại đi khám, hoặc vì nghĩ cắt bao quy đầu là chuyện lớn, đau đớn, nghỉ việc lâu.
+
+### Dài, hẹp bao quy đầu là gì
+
+Bao quy đầu dài là khi lớp da trùm kín đầu dương vật ngay cả khi cương, nhưng vẫn tuột xuống được. Hẹp bao quy đầu là khi miệng da quá chặt, không tuột xuống được hoặc tuột xuống rất khó, có khi gây đau.
+
+Cả hai đều khiến cặn bẩn và nước tiểu đọng lại bên trong, tạo điều kiện cho viêm nhiễm tái phát. Viêm lâu ngày có thể làm da xơ cứng, hẹp thêm.
+
+Ở trẻ nhỏ, bao quy đầu chưa tuột được thường là bình thường và sẽ tự cải thiện khi lớn. Phụ huynh đừng cố kéo da cho con, nên đưa bé đi khám để bác sĩ xem có cần can thiệp không.
+
+### Khi nào nên cắt
+
+Khi bao quy đầu hẹp không tuột được, viêm tái đi tái lại, đau hoặc rách da khi quan hệ, hoặc bạn muốn cắt để dễ vệ sinh sau khi đã được bác sĩ tư vấn.
+
+Hãy đến cấp cứu ngay nếu bao quy đầu đã tuột xuống mà không kéo lên lại được, đầu dương vật sưng to và đau.
+
+### Tiểu phẫu tại [Tên phòng khám]
+
+Bác sĩ khám trước để đảm bảo không có viêm cấp hay bệnh kèm theo cần xử trí trước. Thủ thuật làm dưới gây tê tại chỗ, bạn tỉnh táo suốt quá trình. Phòng khám cắt bằng dao điện và khâu bằng chỉ tự tiêu nên không phải cắt chỉ, chú trọng đường cắt đều và đường khâu gọn để vết mổ lành đẹp. Thời gian thủ thuật khoảng 30 phút, bạn nghỉ một lúc rồi về nhà trong ngày.
+
+Vài ngày đầu sẽ ê đau và hơi sưng, thuốc giảm đau theo đơn giúp dễ chịu. Đa số có thể đi làm việc văn phòng sau 2 đến 3 ngày. Bạn cần kiêng quan hệ khoảng 4 đến 6 tuần cho đến khi bác sĩ báo đã lành. Quay lại ngay nếu chảy máu không cầm, sưng tăng dần, sốt hay không tiểu được.
+
+### Điều bạn nhận được
+
+Người cắt cho bạn là bác sĩ chuyên khoa Tiết niệu. Giá trọn gói được báo trước, đã gồm khám, thủ thuật, thuốc về nhà và các lần tái khám, không phát sinh. Bạn đặt được khung giờ cuối tuần để có thời gian nghỉ, và hỏi bác sĩ qua Zalo trong những ngày hồi phục.
+
+Nút: Đặt lịch khám bao quy đầu · Hỏi kín qua Zalo
+
+## Giãn tĩnh mạch thừng tinh
+
+Tiêu đề trang: Bìu nặng tức khi đứng lâu, sờ thấy như "búi giun": khám để biết có cần can thiệp không
+
+Cuối ngày làm việc, nhất là sau khi đứng lâu hay chơi thể thao, anh thấy nặng tức âm ỉ ở bìu, thường bên trái. Nằm nghỉ thì đỡ. Khi tắm, anh sờ thấy phía trên tinh hoàn có những sợi ngoằn ngoèo mềm mềm.
+
+Lên mạng tìm, anh đọc được rằng bệnh này gây vô sinh. Anh bắt đầu lo, nhất là khi sắp cưới hoặc vợ chồng đang mong con.
+
+### Giãn tĩnh mạch thừng tinh là gì
+
+Thừng tinh chứa các tĩnh mạch dẫn máu từ tinh hoàn về. Khi van trong tĩnh mạch hoạt động kém, máu ứ lại khiến tĩnh mạch phình to, giống giãn tĩnh mạch ở chân. Bệnh khá phổ biến ở nam giới trẻ và hay gặp ở bên trái.
+
+Nhiều người có giãn tĩnh mạch mà vẫn có con bình thường. Một số khác bị giảm chất lượng tinh trùng vì nhiệt độ quanh tinh hoàn tăng lên. Không phải ai bị cũng cần mổ.
+
+### Khi nào cần can thiệp
+
+Bác sĩ thường cân nhắc can thiệp trong các trường hợp sau: đau tức ảnh hưởng sinh hoạt dù đã điều trị nội khoa; vợ chồng hiếm muộn và tinh dịch đồ của người chồng bất thường; hoặc ở tuổi thiếu niên, tinh hoàn bên bệnh nhỏ hơn rõ so với bên còn lại.
+
+Nếu chỉ giãn nhẹ, không đau, tinh dịch đồ bình thường, nhiều khi theo dõi là đủ.
+
+Một lưu ý quan trọng: nếu giãn tĩnh mạch xuất hiện đột ngột ở người lớn tuổi, hoặc chỉ ở bên phải, cần khám sớm để tìm nguyên nhân khác trong ổ bụng.
+
+### Khám tại [Tên phòng khám]
+
+Bác sĩ khám bìu ở tư thế đứng và nằm, sau đó siêu âm Doppler để đo kích thước tĩnh mạch, dòng trào ngược và thể tích hai tinh hoàn. Với anh đang mong con, xét nghiệm tinh dịch đồ giúp biết giãn tĩnh mạch có đang ảnh hưởng đến tinh trùng hay không.
+
+Trường hợp chưa cần mổ, bác sĩ hướng dẫn mặc quần lót nâng đỡ, điều chỉnh vận động, dùng thuốc giảm đau khi cần và hẹn kiểm tra định kỳ. Khi có chỉ định mổ, anh được giải thích phương pháp, thời gian hồi phục, được giới thiệu nơi thực hiện và theo dõi tinh dịch đồ sau mổ.
+
+### Điều anh nhận được
+
+Anh biết chính xác mức độ giãn của mình và có cần lo cho chuyện con cái hay không. Anh không bị khuyên mổ khi chưa cần. Siêu âm và tinh dịch đồ làm tại chỗ, bác sĩ đọc kết quả và giải thích ngay trong buổi.
+
+Gói liên quan: Nam khoa cơ bản (có siêu âm Doppler tinh hoàn, thừng tinh), [giá].
+
+Nút: Đặt lịch khám · Hỏi bác sĩ qua Zalo
+
+## Cong dương vật
+
+Tiêu đề trang: Dương vật cong khi cương, đau, sờ thấy cục cứng: khám sớm để biết có cần can thiệp không
+
+Vài tháng gần đây, anh thấy mỗi lần cương lại hơi đau, và dương vật bắt đầu cong về một phía, trước đây không như vậy. Sờ dọc thân dương vật thấy một mảng cứng như sẹo. Chuyện vợ chồng khó khăn hơn, anh lo bệnh sẽ nặng thêm, lo đó là khối u.
+
+Cũng có những anh trẻ thấy dương vật cong từ khi dậy thì, không đau, và âm thầm tự ti nhiều năm mà không dám hỏi ai có bình thường không.
+
+### Hai dạng cong dương vật khác nhau
+
+Cong bẩm sinh có từ tuổi dậy thì, không đau, không sờ thấy cục cứng. Cong nhẹ là rất phổ biến và hoàn toàn bình thường. Chỉ khi cong nhiều đến mức gây khó khăn khi quan hệ mới cần tính đến điều trị.
+
+Cong mắc phải, hay bệnh Peyronie, xuất hiện ở người trước đó bình thường, hay gặp từ tuổi trung niên. Một mảng sẹo xơ hình thành trong lớp bao của thể hang, có thể sau những tổn thương nhỏ khi quan hệ mà người bệnh không nhớ. Mảng sẹo kéo dương vật cong về phía đó khi cương, có khi làm thân dương vật thắt lại hoặc ngắn đi. Tiểu đường và hút thuốc làm tăng nguy cơ. Mảng cứng này không phải ung thư.
+
+### Bệnh Peyronie diễn tiến qua hai giai đoạn
+
+Giai đoạn hoạt động thường kéo dài khoảng một năm đến một năm rưỡi: đau khi cương, độ cong còn thay đổi. Sau đó là giai đoạn ổn định: hết đau, độ cong không đổi nữa. Biết mình đang ở giai đoạn nào rất quan trọng, vì cách xử trí mỗi giai đoạn khác nhau. Khá nhiều người bị Peyronie cũng gặp rối loạn cương đi kèm.
+
+Cần đi cấp cứu ngay nếu đang quan hệ nghe tiếng "rắc", đau nhói, dương vật xìu nhanh và sưng bầm tím. Đó có thể là gãy dương vật, cần mổ sớm.
+
+### Khám và điều trị tại [Tên phòng khám]
+
+Bác sĩ hỏi thời điểm bắt đầu, có đau không, độ cong có tăng không, khám và sờ mảng cứng. Siêu âm giúp xem mảng xơ và dòng máu.
+
+Ở giai đoạn hoạt động, bác sĩ tập trung giảm đau, hướng dẫn các biện pháp hạn chế cong nặng thêm và điều trị rối loạn cương nếu có. Phẫu thuật chỉ đặt ra khi bệnh đã ổn định và độ cong gây khó khăn khi quan hệ. Khi đó bác sĩ giải thích các phương pháp, ưu nhược điểm và giới thiệu nơi thực hiện.
+
+### Điều anh nhận được
+
+Anh biết mình cong bẩm sinh hay mắc phải, đang ở giai đoạn nào, và có cần lo không. Nhiều anh ra về nhẹ lòng vì biết độ cong của mình là bình thường. Khám riêng với bác sĩ nam khoa, tin nhắn xác nhận không ghi tên bệnh.
+
+Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo, không cần xưng tên
+
+## Đau tinh hoàn
+
+Tiêu đề trang: Đau tinh hoàn: có loại để theo dõi, có loại phải đi viện trong vài giờ
+
+Cơn đau ở tinh hoàn khiến đàn ông nào cũng hoảng. Có người đau âm ỉ nhiều tuần, lúc có lúc không, nhưng ngại đi khám nên cứ chờ xem có tự hết. Có người sờ thấy một cục cứng nhỏ và không dám nghĩ tiếp.
+
+Mỗi kiểu đau có ý nghĩa khác nhau. Biết phân biệt giúp bạn không chủ quan với trường hợp khẩn cấp, và cũng không lo quá mức với trường hợp nhẹ.
+
+### Đau đột ngột, dữ dội: đi cấp cứu ngay
+
+Nếu tinh hoàn đau dữ dội đột ngột, có thể kèm buồn nôn, sưng to, đặc biệt ở thanh thiếu niên và nam giới trẻ, đó có thể là xoắn tinh hoàn. Mạch máu bị xoắn nghẹt, và tinh hoàn có thể hư vĩnh viễn nếu không được mổ trong vài giờ đầu.
+
+Trường hợp này đừng đặt lịch, đừng chờ đến sáng. Hãy đến ngay khoa cấp cứu của bệnh viện gần nhất có chuyên khoa ngoại.
+
+### Đau kèm sốt, sưng đỏ
+
+Thường là viêm mào tinh hoàn, do vi khuẩn từ đường tiểu hoặc lây qua quan hệ tình dục. Bệnh cần kháng sinh đúng loại, đủ thời gian. Nếu nguyên nhân là bệnh lây qua đường tình dục, bạn tình cũng cần được điều trị.
+
+### Đau âm ỉ kéo dài
+
+Có thể do giãn tĩnh mạch thừng tinh, tràn dịch màng tinh hoàn, nang mào tinh, viêm mạn tính, hoặc đau từ nơi khác lan xuống như sỏi niệu quản, thoát vị bẹn.
+
+### Sờ thấy cục cứng, dù không đau
+
+Hãy đi khám sớm. Phần lớn khối ở bìu là lành tính, nhưng ung thư tinh hoàn hay gặp ở nam giới trẻ và được điều trị hiệu quả khi phát hiện sớm. Mỗi tháng tự sờ tinh hoàn một lần sau khi tắm là thói quen đơn giản nên có.
+
+### Khám tại [Tên phòng khám]
+
+Bác sĩ hỏi kỹ về cách cơn đau bắt đầu, khám bìu và vùng bẹn, siêu âm Doppler tinh hoàn ngay trong buổi để xem cấu trúc và dòng máu nuôi. Xét nghiệm nước tiểu khi nghi viêm nhiễm.
+
+Tùy nguyên nhân, bạn được điều trị nội khoa, hướng dẫn theo dõi tại nhà, hoặc được giới thiệu can thiệp khi cần.
+
+### Điều bạn nhận được
+
+Câu trả lời rõ ràng ngay trong buổi khám nhờ siêu âm tại chỗ. Bác sĩ chuyên khoa Tiết niệu khám riêng cho bạn, không ai khác trong phòng. Nếu đã có kết quả siêu âm ở nơi khác, bạn có thể gửi qua Zalo để hỏi trước.
+
+Nút: Đặt lịch khám · Gọi [số điện thoại]
+
+## Vô sinh, hiếm muộn nam
+
+Tiêu đề trang: Mong con đã lâu: người chồng cũng cần được kiểm tra, và việc này đơn giản hơn anh nghĩ
+
+Cưới được hơn một năm mà vẫn chưa có tin vui. Vợ đã đi khám phụ khoa vài lần, uống thuốc, chịu áp lực từ hai bên gia đình. Còn anh thì chưa đi khám lần nào, một phần vì nghĩ mình khỏe, một phần vì ngại.
+
+Trên thực tế, ở khoảng một nửa số cặp vợ chồng hiếm muộn có nguyên nhân liên quan đến người chồng. Kiểm tra cho chồng thường nhanh, ít tốn kém hơn nhiều so với các xét nghiệm cho vợ, và có thể giúp cả hai đỡ mất nhiều tháng chờ đợi.
+
+### Khi nào nên đi khám
+
+Khi hai vợ chồng sinh hoạt đều đặn, không ngừa thai, sau 12 tháng vẫn chưa có con. Nếu vợ từ 35 tuổi trở lên, chỉ nên chờ 6 tháng. Nên đi sớm hơn nếu anh từng bị quai bị biến chứng tinh hoàn, đã mổ vùng bẹn bìu, có giãn tĩnh mạch thừng tinh, hoặc tinh hoàn nhỏ.
+
+### Những gì ảnh hưởng đến tinh trùng
+
+Giãn tĩnh mạch thừng tinh, viêm nhiễm đường sinh dục, rối loạn nội tiết, một số bất thường di truyền. Lối sống cũng ảnh hưởng nhiều: hút thuốc, uống rượu bia, thừa cân, làm việc nơi nóng, hay tắm xông hơi.
+
+Một điều ít người biết: thuốc hoặc chất bổ sung testosterone, kể cả loại dùng khi tập thể hình, có thể làm giảm mạnh số lượng tinh trùng. Nếu anh đang dùng, hãy báo bác sĩ.
+
+### Khám và tư vấn tại [Tên phòng khám]
+
+Bác sĩ hỏi tiền sử, khám nam khoa, siêu âm tinh hoàn. Xét nghiệm tinh dịch đồ đánh giá số lượng, khả năng di động và hình dạng tinh trùng. Anh lấy mẫu trong phòng riêng tại phòng khám, sau khi kiêng xuất tinh từ 2 đến 7 ngày. Xét nghiệm nội tiết được làm khi cần.
+
+Nếu kết quả chưa tốt, bác sĩ tư vấn cách cải thiện chất lượng tinh trùng, điều trị nguyên nhân tìm được và hẹn xét nghiệm lại. Tinh trùng cần khoảng ba tháng để hình thành, nên thay đổi hôm nay sẽ thể hiện ở kết quả vài tháng sau. Khi cần hỗ trợ sinh sản, bác sĩ giới thiệu trung tâm phù hợp và gửi kèm kết quả để hai vợ chồng không phải làm lại từ đầu.
+
+### Điều anh nhận được
+
+Một buổi khám gọn, riêng tư, kết quả được giải thích bằng lời dễ hiểu. Vợ anh có thể cùng vào nghe tư vấn nếu anh muốn. Gói khám có giá trọn gói, khung giờ cuối tuần tiện cho cả hai vợ chồng.
+
+Gói liên quan: Nam khoa toàn diện (có tinh dịch đồ, phân mảnh DNA tinh trùng), [giá].
+
+Nút: Đặt lịch xét nghiệm tinh dịch đồ · Hỏi bác sĩ qua Zalo
+
+## Mãn dục nam
+
+Tiêu đề trang: Người mệt, dễ cáu, chuyện vợ chồng nhạt dần sau tuổi 40: kiểm tra nội tiết trước khi tự mua thuốc bổ
+
+Anh vẫn đi làm, vẫn lo cho gia đình, nhưng thấy mình khác trước. Sáng dậy không tỉnh táo, chiều về là muốn nằm. Bụng to ra dù ăn không nhiều hơn. Dễ nóng nảy với vợ con. Chuyện gần gũi thưa dần, những lần cương buổi sáng cũng gần như không còn.
+
+Bạn bè mách uống rượu ngâm, thuốc bổ thận, hay mua testosterone trên mạng về tiêm. Trước khi làm bất cứ điều gì, anh nên biết cơ thể mình đang thiếu gì thật.
+
+### Mãn dục nam là gì
+
+Từ khoảng tuổi 40, nội tiết tố nam testosterone giảm dần theo năm. Phần lớn đàn ông vẫn đủ nội tiết và không có triệu chứng gì đáng kể. Một số người giảm nhiều hơn, kèm các biểu hiện như giảm ham muốn, giảm cương, mệt mỏi, giảm cơ tăng mỡ, ngủ kém, tâm trạng thất thường. Khi đó mới gọi là thiếu hụt testosterone, hay mãn dục nam.
+
+Béo bụng, tiểu đường, ngủ ngáy ngưng thở và uống nhiều rượu bia đều làm testosterone thấp hơn. Điều ngược lại cũng đúng: xử lý được những vấn đề này, nội tiết có thể cải thiện mà chưa cần dùng thuốc.
+
+### Vì sao không nên tự bổ sung testosterone
+
+Testosterone dùng không đúng chỉ định có thể làm đặc máu, ảnh hưởng tuyến tiền liệt, và làm tinh hoàn giảm sản xuất tinh trùng. Anh nào còn muốn có con cần đặc biệt lưu ý điều này. Bổ sung nội tiết là một điều trị thật sự, cần xét nghiệm trước và theo dõi định kỳ sau đó.
+
+### Khám và điều trị tại [Tên phòng khám]
+
+Bác sĩ hỏi triệu chứng theo bảng câu hỏi chuẩn, khám tổng quát, đo vòng bụng, huyết áp. Xét nghiệm testosterone làm vào buổi sáng và thường cần lặp lại để chắc chắn, kèm các xét nghiệm liên quan như đường huyết, mỡ máu, PSA khi phù hợp.
+
+Điều trị được cá thể hóa theo tuổi, sức khỏe, mong muốn có con và kết quả xét nghiệm. Nhiều anh cải thiện rõ chỉ nhờ giảm cân, tập luyện sức bền và ngủ đủ. Khi thiếu hụt rõ và có chỉ định, bác sĩ tư vấn bổ sung nội tiết, giải thích lợi ích và rủi ro, lên lịch xét nghiệm theo dõi.
+
+### Điều anh nhận được
+
+Anh biết mình có thiếu nội tiết thật hay không, dựa trên xét nghiệm chứ không phải cảm giác. Kế hoạch điều trị phù hợp riêng cho anh, có theo dõi an toàn. Khám riêng với bác sĩ nam khoa, có khung giờ buổi tối và cuối tuần.
+
+Gói liên quan: Nam khoa nâng cao (sinh lý và nội tiết), [giá].
+
+Nút: Đặt lịch đánh giá nội tiết · Hỏi bác sĩ qua Zalo

@@ -1,0 +1,1071 @@
+#!/usr/bin/env python3
+"""Dựng lại toàn bộ website từ thư mục _nguon.
+
+Chạy từ thư mục gốc của repo:  python3 _nguon/build.py
+Không cần cài thêm thư viện nào, chỉ cần Python 3.8 trở lên.
+"""
+import html
+import json
+import pathlib
+import re
+import sys
+
+try:  # Cửa sổ lệnh Windows mặc định không in được tiếng Việt
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = ROOT / "_nguon"
+ND = SRC / "noi-dung"
+CFG = json.loads((SRC / "thong-tin.json").read_text(encoding="utf-8"))
+REP = CFG.get("thay_the", {})
+PRICES = CFG.get("gia_goi", {})
+
+
+# ---------------------------------------------------------------- văn bản
+
+def clean(s):
+    return s.replace("\\[", "[").replace("\\]", "]").replace("&#91;", "[")
+
+
+def rep(s):
+    for k, v in REP.items():
+        if v and v != k:
+            s = s.replace(k, v)
+    return s
+
+
+def inline(s):
+    s = rep(clean(s))
+    s = html.escape(s, quote=False)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\[([^\]\n]{1,90})\]", r'<span class="ph">[\1]</span>', s)
+    return s
+
+
+def plain(s):
+    s = rep(clean(s)).replace("**", "")
+    return html.escape(s.strip(), quote=True)
+
+
+def blocks(md):
+    return [b.strip("\n") for b in re.split(r"\n\s*\n", md.strip()) if b.strip()]
+
+
+def table(b):
+    rows = []
+    for line in b.strip().split("\n"):
+        if re.match(r"^\s*\|?[\s:|-]+\|?\s*$", line):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        rows.append(cells)
+    head, body = rows[0], rows[1:]
+    h = "".join(f"<th scope=\"col\">{inline(c)}</th>" for c in head)
+    t = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body)
+    return f'<div class="table-wrap"><table><thead><tr>{h}</tr></thead><tbody>{t}</tbody></table></div>'
+
+
+def render(md, shift=0):
+    out = []
+    for b in blocks(md):
+        if b.startswith("#"):
+            m = re.match(r"(#+)\s+(.*)", b)
+            lvl = max(2, min(6, len(m.group(1)) + shift))
+            out.append(f"<h{lvl}>{inline(m.group(2))}</h{lvl}>")
+        elif b.startswith("|"):
+            out.append(table(b))
+        elif re.match(r"^[-*] ", b):
+            items = re.split(r"\n[-*] ", b[2:])
+            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
+        elif re.match(r"^\d+\. ", b):
+            items = re.split(r"\n\d+\. ", re.sub(r"^\d+\. ", "", b))
+            out.append("<ol>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ol>")
+        else:
+            out.append(f"<p>{inline(b.replace(chr(10), ' '))}</p>")
+    return "\n".join(out)
+
+
+def section(md, title, level=2):
+    mark = "#" * level + " "
+    start = md.find("\n" + mark + title)
+    if start < 0:
+        raise KeyError(title)
+    start = md.index("\n", start + 1)
+    nxt = re.search(r"\n#{1,%d} " % level, md[start:])
+    return md[start: start + nxt.start()] if nxt else md[start:]
+
+
+def subsections(md):
+    """Tách theo ### , trả về [(tiêu đề, nội dung)]. Phần trước ### đầu tiên có tiêu đề rỗng."""
+    parts = re.split(r"\n(?=### )", "\n" + md)
+    res = []
+    for p in parts:
+        p = p.strip("\n")
+        if not p:
+            continue
+        if p.startswith("### "):
+            t, _, body = p.partition("\n")
+            res.append((t[4:].strip(), body))
+        else:
+            res.append(("", p))
+    return res
+
+
+def first_sentences(text, limit=155):
+    t = re.sub(r"\s+", " ", rep(clean(text)).replace("**", "")).strip()
+    if len(t) <= limit:
+        return t
+    cut = t[:limit]
+    dot = cut.rfind(". ")
+    return (cut[: dot + 1] if dot > 60 else cut.rsplit(" ", 1)[0] + "...")
+
+
+# ---------------------------------------------------------------- liên kết
+
+TEL = CFG.get("dien_thoai_goi", "").strip()
+ZALO = CFG.get("zalo", "").strip()
+TEL_HREF = f"tel:{TEL}" if TEL else "tel:"
+ZALO_HREF = ZALO or "#zalo"
+NEWTAB = ' target="_blank" rel="noopener"' if ZALO else ""
+TEL_SHOW = rep(CFG.get("dien_thoai_hien_thi", "[số điện thoại]"))
+CLINIC = rep("[Tên phòng khám]")
+HOURS = CFG.get("gio_kham") or [["Ngày thường", "[giờ]"], ["Cuối tuần", "[giờ]"]]
+LICENSE = CFG.get("giay_phep", "").strip() or "[số]"
+HOURS_LINES = "<br>".join(f"{inline(a)}: {inline(b)}" for a, b in HOURS)
+HOURS_TEXT = ". ".join(f"{inline(a)} {inline(b)}" for a, b in HOURS)
+
+SERVICES = ["Tiết niệu", "Nam khoa", "Niệu nữ", "Bệnh lây qua đường tình dục", "Một gói khám", "Chưa rõ, cần tư vấn"]
+
+PHAN_KHU = {
+    "tiet-nieu": dict(name="Tiết niệu", sec="Phân khu Tiết niệu tổng quát", file="tiet-nieu.md", dv=0, seo="Tiết niệu",
+                      slugs=["soi-tiet-nieu", "nhiem-trung-duong-tiet-nieu", "phi-dai-tuyen-tien-liet",
+                             "viem-tuyen-tien-liet", "tam-soat-ung-thu-tuyen-tien-liet"]),
+    "nam-khoa": dict(name="Nam khoa", sec="Phân khu Nam khoa", file="nam-khoa.md", dv=1, seo="Nam khoa",
+                     slugs=["roi-loan-cuong", "xuat-tinh-som", "giam-ham-muon", "bao-quy-dau",
+                            "gian-tinh-mach-thung-tinh", "cong-duong-vat", "dau-tinh-hoan", "vo-sinh-nam",
+                            "man-duc-nam"]),
+    "nieu-nu": dict(name="Niệu nữ", sec="Phân khu Niệu nữ", file="nieu-nu.md", dv=2, seo="Niệu nữ",
+                    slugs=["tieu-khong-tu-chu", "bang-quang-tang-hoat", "viem-duong-tieu-tai-phat", "sa-tang-chau"]),
+    "benh-lay-qua-duong-tinh-duc": dict(name="Bệnh lây qua đường tình dục", sec=None,
+                                        file="benh-lay-qua-duong-tinh-duc.md", dv=3,
+                                        seo="Bệnh lây qua đường tình dục",
+                                        slugs=["benh-lau", "giang-mai", "sui-mao-ga", "benh-xa-hoi-khac"]),
+}
+
+PACKAGES = [  # (mã gói, từ khóa nhận diện trong câu "Gói liên quan"). Thứ tự quan trọng: cụ thể trước.
+    ("nam-khoa-co-ban", "nam khoa cơ bản"),
+    ("nam-khoa-nang-cao", "nam khoa nâng cao"),
+    ("nam-khoa-toan-dien", "nam khoa toàn diện"),
+    ("tam-soat-nam-khoa", "nam khoa"),          # cả nhóm ba gói nam khoa
+    ("tam-soat-tuyen-tien-liet", "tuyến tiền liệt"),
+    ("nieu-nu-san-chau", "sàn chậu"),
+    ("soi-tiet-nieu", "sỏi"),
+    ("benh-lay-qua-duong-tinh-duc", "tình dục"),
+]
+NAM_KHOA_GROUP = "tam-soat-nam-khoa"
+
+
+def load_packages():
+    """Đọc _nguon/noi-dung/goi-kham.md thành danh sách gói."""
+    md = (ND / "goi-kham.md").read_text(encoding="utf-8")
+    out = []
+    for part in md.split("\n## ")[1:]:
+        name, _, body = part.partition("\n")
+        p = dict(name=name.strip(), id="", group="", tier="", short="", who="", base="", items=[], extra=[])
+        cur = None
+        for line in body.split("\n"):
+            t = line.strip()
+            if not t:
+                continue
+            if t.startswith("- ") and cur is not None:
+                cur.append(t[2:].strip())
+            elif t.startswith("Mã:"):
+                p["id"] = t.split(":", 1)[1].strip()
+            elif t.startswith("Nhóm:"):
+                p["group"] = t.split(":", 1)[1].strip()
+            elif t.startswith("Mức:"):
+                p["tier"] = t.split(":", 1)[1].strip()
+            elif t.startswith("Tóm tắt:"):
+                p["short"] = t.split(":", 1)[1].strip()
+            elif t.startswith("Dành cho:"):
+                p["who"] = t.split(":", 1)[1].strip()
+            elif t.startswith("Làm thêm khi cần"):
+                cur = p["extra"]
+            elif t.startswith("Gồm"):
+                p["base"] = t.rstrip(":").strip() if t != "Gồm:" else ""
+                cur = p["items"]
+        out.append(p)
+    return out
+
+
+PKGS = load_packages()
+PKG_BY_ID = {p["id"]: p for p in PKGS}
+
+# Nhóm gói: (mã neo trên trang, tên hiện ở trang chủ, tiêu đề trên trang gói, lời dẫn)
+GROUPS = {
+    "nam-khoa": (NAM_KHOA_GROUP, "Nam khoa: Cơ bản, Nâng cao, Toàn diện", "Gói nam khoa, ba mức",
+                 "Mỗi mức gồm toàn bộ mức trước và thêm phần riêng. Chưa biết chọn mức nào, bác sĩ sẽ tư vấn khi bạn đến."),
+    "san-chau": ("goi-san-chau", "Sàn chậu nữ: Tiêu chuẩn, Chuyên sâu", "Rối loạn tiểu tiện và sàn chậu nữ",
+                 "Phần lớn chị em chỉ cần gói Tiêu chuẩn. Gói Chuyên sâu có thêm đo niệu động học cho trường hợp phức tạp hoặc trước mổ."),
+    "soi-than": ("goi-soi-than", "Sỏi thận: Cơ bản, Chuyên sâu", "Sỏi thận và chức năng thận",
+                 "Gói Cơ bản đủ để phát hiện sỏi và kiểm tra thận. Gói Chuyên sâu dành cho sỏi tái phát hoặc cần chọn cách tán sỏi."),
+}
+GROUP_OF_ANCHOR = {v[0]: k for k, v in GROUPS.items()}
+
+
+def group_members(g):
+    return [p for p in PKGS if p["group"] == g]
+
+
+def pkg_id(text):
+    low = text.lower()
+    for pid, key in PACKAGES:
+        if key in low:
+            return pid
+    return ""
+
+
+def price(pid):
+    if pid in GROUP_OF_ANCHOR:
+        return "từ " + price(group_members(GROUP_OF_ANCHOR[pid])[0]["id"])
+    return PRICES.get(pid, "[giá]") or "[giá]"
+
+
+def button_href(label, r, dv=None):
+    low = label.lower()
+    if "zalo" in low:
+        return ZALO_HREF, "btn-zalo", ' target="_blank" rel="noopener"' if ZALO else ""
+    if low.startswith("gọi"):
+        return TEL_HREF, "btn-soft", ""
+    if low.startswith("tải mẫu"):
+        return "#", "btn-soft", ""
+    if low.startswith("đặt gói"):
+        return f"{r}goi-kham.html", "btn-primary", ""
+    q = f"?dv={dv}" if dv is not None else ""
+    return f"{r}dat-lich.html{q}", "btn-primary", ""
+
+
+def buttons(labels, r, dv=None):
+    out = []
+    for i, lab in enumerate(labels):
+        href, cls, extra = button_href(lab, r, dv)
+        if i > 0 and cls == "btn-primary":
+            cls = "btn-soft"
+        icon = ICON_CHAT if cls == "btn-zalo" else ICON_PHONE if lab.lower().startswith("gọi") else ""
+        out.append(f'<a class="btn {cls}" href="{href}"{extra}>{icon}{inline(lab)}</a>')
+    return '<div class="btn-row">' + "".join(out) + "</div>"
+
+
+# ---------------------------------------------------------------- ảnh
+
+def photo(key, label, r, cls=""):
+    for ext in ("webp", "jpg", "jpeg", "png"):
+        if (ROOT / "assets" / "img" / f"{key}.{ext}").exists():
+            return (f'<img class="photo {cls}" src="{r}assets/img/{key}.{ext}" '
+                    f'alt="{html.escape(label)}" loading="lazy">')
+    return (f'<div class="photo photo-empty {cls}" role="img" aria-label="{html.escape(label)}">'
+            f'<span>[Ảnh: {html.escape(label)}]<br><small>assets/img/{key}.jpg</small></span></div>')
+
+
+def portrait(r, cls="", key="bac-si"):
+    """Chân dung bác sĩ. Chưa có ảnh thì hiện khối màu có chữ BS thay vì khung trống."""
+    for ext in ("webp", "jpg", "jpeg", "png"):
+        if (ROOT / "assets" / "img" / f"{key}.{ext}").exists():
+            return (f'<div class="portrait {cls}"><img src="{r}assets/img/{key}.{ext}" '
+                    f'alt="{html.escape(rep("[Học vị] [Tên bác sĩ]"))}" width="1000" height="1250" loading="lazy"></div>')
+    return (f'<div class="portrait portrait-empty {cls}" role="img" aria-label="Chỗ đặt ảnh chân dung bác sĩ">'
+            f'<span class="mono">BS</span>{ICON_STETH}'
+            f'<small>Đặt ảnh chân dung vào assets/img/bac-si.jpg (tỉ lệ dọc 4:5)</small></div>')
+
+
+# ---------------------------------------------------------------- khung trang
+
+ICON_PLUS = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+             'stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>')
+
+
+def _svg(path, size=20, sw=2):
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{path}</svg>')
+
+
+ICON_CHAT = _svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/>')
+ICON_PHONE = _svg('<path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.1A1.5 1.5 0 0 1 5 3.5z"/>')
+ICON_CHECK = _svg('<path d="M4.5 12.5l4.5 4.5L19.5 6.5"/>', 18, 2.4)
+ICON_CAL = _svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')
+ICON_GO = _svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 20, 2.2)
+ICON_SEND = _svg('<path d="M4 12l16-8-6 16-2.5-6.5z"/>')
+ICON_LOCK = _svg('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>', 18, 2.2)
+ICON_MOON = _svg('<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>', 18, 2.2)
+ICON_STETH = ('<svg class="steth" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="10" '
+              'stroke-linecap="round" aria-hidden="true"><path d="M50 20v50a40 40 0 0 0 80 0V20"/>'
+              '<path d="M90 110v30a35 35 0 0 0 70 0v-20"/><circle cx="160" cy="105" r="16"/></svg>')
+
+SEO = {}
+
+
+def seo_table(md):
+    sec = section(md, "Tiêu đề và mô tả hiện trên Google", 3)
+    for b in blocks(sec):
+        if b.startswith("|"):
+            for line in b.split("\n")[2:]:
+                c = [x.strip() for x in line.strip().strip("|").split("|")]
+                SEO[clean(c[0])] = (clean(c[1]), clean(c[2]))
+
+
+def page(path, title, desc, body, active="", bar=True, body_cls=""):
+    depth = path.count("/")
+    r = "../" * depth
+    dom0 = CFG.get("ten_mien", "").strip().rstrip("/")
+    if path == "404.html" and dom0:
+        r = dom0 + "/"
+    nav = [("Chuyên khoa", f"{r}index.html#chuyen-khoa", "chuyen-khoa"),
+           ("Gói khám", f"{r}goi-kham.html", "goi-kham"),
+           ("Bác sĩ", f"{r}bac-si.html", "bac-si"),
+           ("Hỏi đáp", f"{r}hoi-dap.html", "hoi-dap"),
+           ("Liên hệ", f"{r}lien-he.html", "lien-he")]
+    cur = ' aria-current="page"'
+    nav_html = "".join(f'<a href="{h}"{cur if k == active else ""}>{t}</a>' for t, h, k in nav)
+    menu_pk = "".join(f'<a href="{r}{k}/">{v["name"]}</a>' for k, v in PHAN_KHU.items())
+    canon = ""
+    dom = CFG.get("ten_mien", "").strip().rstrip("/")
+    if dom:
+        canon = f'<link rel="canonical" href="{dom}/{path.replace("index.html", "")}">'
+    bottom = ""
+    if bar:
+        bottom = (f'<nav class="quickbar" aria-label="Liên hệ nhanh">'
+                  f'<a class="qb" href="{TEL_HREF}">{ICON_PHONE}Gọi</a>'
+                  f'<a class="qb qb-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Zalo</a>'
+                  f'<a class="qb qb-main" href="{r}dat-lich.html">{ICON_CAL}Đặt lịch</a></nav>')
+    bottom += (f'<a class="zalo-float" href="{ZALO_HREF}"{NEWTAB} aria-label="Nhắn Zalo cho phòng khám, số {TEL_SHOW}">'
+               f'<i>{ICON_CHAT}</i><span>Hỏi kín qua Zalo<small>{html.escape(TEL_SHOW)}</small></span></a>')
+    if bar:
+        body_cls = (body_cls + " has-bar").strip()
+    full_title = f"{title}" if CLINIC in title else f"{title} | {CLINIC}"
+    doc = f"""<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(full_title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:title" content="{html.escape(full_title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2E4824">
+{canon}
+<link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="{r}assets/css/style.css">
+</head>
+<body class="{body_cls}">
+<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+<header class="site-header">
+<div class="wrap header-in">
+<a class="logo" href="{r}index.html"><span class="logo-mark">{ICON_PLUS}</span><span class="logo-name">{inline("[Tên phòng khám]")}</span></a>
+<nav class="main-nav" aria-label="Điều hướng chính">{nav_html}</nav>
+<div class="header-actions">
+<a class="header-tel" href="{TEL_HREF}">{ICON_PHONE}{html.escape(TEL_SHOW)}</a>
+<a class="btn btn-zalo btn-sm" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}<span>Zalo</span></a>
+<a class="btn btn-primary btn-sm" href="{r}dat-lich.html">Đặt lịch khám</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Mở menu</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+</div>
+</div>
+<div class="menu-sheet" id="menu" hidden>
+<div class="wrap menu-in">
+<div class="menu-cta"><a class="btn btn-primary btn-lg" href="{r}dat-lich.html">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-soft" href="{TEL_HREF}">{ICON_PHONE}Gọi {html.escape(TEL_SHOW)}</a></div>
+<p class="menu-label">Chuyên khoa</p>
+<div class="menu-links">{menu_pk}</div>
+<div class="menu-links">{"".join(f'<a href="{h}">{t}</a>' for t, h, k in nav[1:])}</div>
+</div>
+</div>
+</header>
+<main id="noi-dung">
+{body}
+</main>
+<footer class="site-footer">
+<div class="wrap footer-in">
+<div class="f-col f-main">
+<p class="f-name">{inline("[Tên phòng khám]")}</p>
+<p>{inline("[Địa chỉ]")}.</p>
+<p>{HOURS_TEXT}.</p>
+<p>Điện thoại và Zalo: <a href="{TEL_HREF}">{inline(TEL_SHOW)}</a></p>
+<div class="f-contact"><a class="btn btn-primary btn-sm" href="{r}dat-lich.html">Đặt lịch khám</a><a class="btn btn-zalo btn-sm" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Nhắn Zalo</a></div>
+</div>
+<div class="f-col">
+<p class="f-head">Chuyên khoa</p>
+{"".join(f'<a href="{r}{k}/">{v["name"]}</a>' for k, v in PHAN_KHU.items())}
+</div>
+<div class="f-col">
+<p class="f-head">Phòng khám</p>
+<a href="{r}goi-kham.html">Gói khám</a><a href="{r}bac-si.html">Bác sĩ</a><a href="{r}hoi-dap.html">Hỏi đáp</a><a href="{r}lien-he.html">Liên hệ</a>
+</div>
+<div class="f-col f-legal">
+<p>Giấy phép hoạt động số {inline(LICENSE)} do Sở Y tế {inline("[tỉnh/thành]")} cấp.</p>
+<p>Người chịu trách nhiệm chuyên môn: {inline("[Học vị, tên bác sĩ]")}</p>
+<p>Thông tin trên website để tham khảo, không thay cho việc khám trực tiếp. Hiệu quả điều trị khác nhau tùy từng người.</p>
+</div>
+</div>
+</footer>
+{bottom}
+<script src="{r}assets/js/config.js"></script>
+<script src="{r}assets/js/main.js"></script>
+</body>
+</html>
+"""
+    out = ROOT / path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(re.sub(r"\n{3,}", "\n\n", doc), encoding="utf-8")
+    WRITTEN.append(path)
+
+
+WRITTEN = []
+BR2 = "\n\n"
+
+
+# ---------------------------------------------------------------- bài theo bệnh
+
+def parse_tab(md):
+    parts = re.split(r"\n(?=## )", "\n" + md.strip())
+    arts = []
+    for p in parts:
+        p = p.strip("\n")
+        if not p.startswith("## "):
+            continue
+        name, _, body = p.partition("\n")
+        a = dict(name=name[3:].strip(), headline="", pkg="", btns=[], body=[])
+        for b in blocks(body):
+            if b.startswith("Tiêu đề trang:"):
+                a["headline"] = b.split(":", 1)[1].strip().strip("*")
+            elif b.startswith("Gói liên quan:"):
+                a["pkg"] = b.split(":", 1)[1].strip()
+            elif b.startswith("Nút:"):
+                a["btns"] = [x.strip() for x in b.split(":", 1)[1].split("·") if x.strip()]
+            else:
+                a["body"].append(b)
+        arts.append(a)
+    return arts
+
+
+def pkg_card(text, r):
+    pid = pkg_id(text)
+    t = text.replace("[giá]", price(pid))
+    return (f'<div class="pkg-card"><p class="pkg-label">Gói khám liên quan</p>'
+            f'<p class="pkg-text">{inline(t)}</p>'
+            f'<a class="link-strong" href="{r}goi-kham.html#{pid}">Xem các mục trong gói</a></div>')
+
+
+def article_pages(md, key, info, overview):
+    arts = parse_tab(md)
+    assert len(arts) == len(info["slugs"]), (key, [a["name"] for a in arts])
+    for a, slug in zip(arts, info["slugs"]):
+        a["slug"] = slug
+    for a in arts:
+        r = "../"
+        body = a["body"]
+        idx = next((i for i, b in enumerate(body) if b.startswith("#")), len(body))
+        lead = render("\n\n".join(body[:idx]))
+        main = render("\n\n".join(body[idx:]), shift=-1)
+        others = "".join(
+            f'<li><a href="{o["slug"]}.html">{inline(o["name"])}</a></li>' for o in arts if o is not a)
+        aside = (f'<div class="aside-card"><p class="aside-title">Muốn bác sĩ xem trực tiếp?</p>'
+                 f'<p class="aside-text">Chọn một khung giờ, phòng khám gọi lại xác nhận. Bạn có thể đặt bằng tên gọi khác.</p>'
+                 f'{buttons(a["btns"] or ["Đặt lịch khám"], r, info["dv"])}</div>')
+        if a["pkg"]:
+            aside += pkg_card(a["pkg"], r)
+        body_html = f"""
+<div class="wrap">
+<nav class="crumbs" aria-label="Vị trí trang"><a href="../index.html">Trang chủ</a><span aria-hidden="true">/</span><a href="./">{info["name"]}</a></nav>
+</div>
+<article class="wrap article">
+<header class="article-head">
+<h1>{inline(a["name"])}</h1>
+<p class="deck">{inline(a["headline"])}</p>
+</header>
+<div class="article-grid">
+<div class="prose">
+<div class="lead">{lead}</div>
+{main}
+<p class="review-note">Bài viết được {inline("[Học vị] [Tên bác sĩ]")} kiểm duyệt. Nội dung để tham khảo, không thay cho việc khám trực tiếp.</p>
+</div>
+<aside class="article-aside">{aside}</aside>
+</div>
+</article>
+<section class="wrap more">
+<h2 class="h3">Bài khác trong phân khu {info["name"]}</h2>
+<ul class="more-list">{others}</ul>
+</section>
+"""
+        lead_txt = " ".join(b for b in body[:idx])
+        page(f"{key}/{a['slug']}.html", f"{a['name']}: {clean(a['headline']).rstrip('.')}"[:90],
+             first_sentences(lead_txt), body_html, active="chuyen-khoa")
+    return arts
+
+
+def overview_page(key, info, chung, arts):
+    r = "../"
+    if info["sec"]:
+        sec = section(chung, info["sec"])
+        bl = blocks(sec)
+        h1 = clean(bl[0].split(":", 1)[1]).strip().strip("*")
+        rest = bl[1:]
+    else:
+        h1 = "Khám và xét nghiệm bệnh lây qua đường tình dục, kín đáo và đúng thời điểm"
+        rest = [
+            "Tiểu buốt ra mủ, nốt lạ hay vết loét vùng kín, hoặc chỉ là nỗi lo sau một lần quan hệ không an toàn. Nhiều bệnh lây qua đường tình dục không gây triệu chứng trong thời gian dài, chỉ xét nghiệm mới phát hiện.",
+            "Bạn không cần kể hết ngay từ đầu. Bác sĩ hỏi từng câu, xét nghiệm đúng thời điểm, giải thích kết quả và hướng dẫn cả việc báo cho bạn tình khi cần.",
+            "**Cần đi ngay trong 72 giờ:** nếu vừa có nguy cơ nhiễm HIV, ví dụ quan hệ không bao cao su với người không rõ tình trạng hoặc bao cao su bị rách, hãy gọi [số điện thoại] để được chỉ nơi có thuốc phòng lây nhiễm sau phơi nhiễm.",
+            "Gói liên quan: Tầm soát bệnh lây qua đường tình dục",
+            "Nút: Đặt lịch khám kín · Hỏi kín qua Zalo",
+        ]
+    intro, groups, urgent, pkgs, btns = [], [], "", [], []
+    cur = None
+    for b in rest:
+        if b.startswith("### "):
+            cur = [b[4:].strip(), []]
+            groups.append(cur)
+        elif b.startswith("**Cần"):
+            urgent = b
+        elif b.startswith("Gói liên quan:"):
+            pkgs = [x.strip() for x in b.split(":", 1)[1].split("·")]
+        elif b.startswith("Nút:"):
+            btns = [x.strip() for x in b.split(":", 1)[1].split("·")]
+        elif cur:
+            cur[1].append(b)
+        else:
+            intro.append(b)
+    grp_html = "".join(
+        f'<div class="topic"><h2 class="h3">{inline(t)}</h2>{render(BR2.join(body))}</div>' for t, body in groups)
+    cards = "".join(
+        f'<a class="art-card" href="{a["slug"]}.html"><span class="art-name">{inline(a["name"])}</span>'
+        f'<span class="art-deck">{inline(a["headline"])}</span><span class="art-more">Đọc bài</span></a>'
+        for a in arts)
+    urgent_html = f'<div class="urgent">{render(urgent)}</div>' if urgent else ""
+    pk_html = ""
+    if pkgs:
+        links = "".join(
+            f'<a class="pkg-chip" href="{r}goi-kham.html#{pkg_id(p)}">{inline(p)}<span>{inline(price(pkg_id(p)))}</span></a>'
+            for p in pkgs)
+        pk_html = f'<div class="pkg-chips"><p class="pkg-label">Gói khám liên quan</p>{links}</div>'
+    seo = SEO.get(info["seo"], (f"{info['name']}", ""))
+    body = f"""
+<section class="wrap pk-hero pk-{key}">
+<nav class="crumbs" aria-label="Vị trí trang"><a href="../index.html">Trang chủ</a><span aria-hidden="true">/</span><span>{info["name"]}</span></nav>
+<h1 class="display-2">{inline(h1)}</h1>
+<div class="pk-intro">{render(BR2.join(intro))}</div>
+{buttons(btns or ["Đặt lịch khám"], r, info["dv"])}
+</section>
+<section class="wrap pk-articles">
+<h2 class="h2">Bài theo từng bệnh</h2>
+<div class="art-grid">{cards}</div>
+</section>
+{f'<section class="wrap pk-topics"><div class="topic-grid">{grp_html}</div></section>' if grp_html else ""}
+<section class="wrap pk-foot">{urgent_html}{pk_html}</section>
+"""
+    page(f"{key}/index.html", rep(seo[0]), rep(seo[1]) or first_sentences(" ".join(intro)), body,
+         active="chuyen-khoa")
+
+
+# ---------------------------------------------------------------- trang chủ
+
+def home(chung):
+    r = ""
+    zx = NEWTAB
+    tel_show = html.escape(TEL_SHOW)
+    doc_name = rep("[Học vị] [Tên bác sĩ]")
+
+    def img_path(key):
+        for ext in ("webp", "jpg", "jpeg", "png"):
+            if (ROOT / "assets" / "img" / f"{key}.{ext}").exists():
+                return f"assets/img/{key}.{ext}"
+        return ""
+
+    hero_img = img_path("bac-si-2") or img_path("bac-si")
+    split_img = img_path("bac-si") or hero_img
+    hero_photo = (f'<img src="{hero_img}" alt="{html.escape(doc_name)} tại phòng khám" width="1000" height="1250">'
+                  if hero_img else '')
+    split_photo = (f'<img src="{split_img}" alt="Chân dung {html.escape(doc_name)}" width="1000" height="1250" loading="lazy">'
+                   if split_img else '')
+
+    # Gói rẻ nhất để hiện trên thẻ giá ở đầu trang
+    base = PKG_BY_ID.get("nam-khoa-co-ban") or PKGS[0]
+
+    areas = [
+        ("tiet-nieu", "Tiết niệu", "Tiểu buốt, tiểu máu, sỏi thận, tiểu khó ở nam giới lớn tuổi", ["Tiểu buốt", "Tiểu đêm", "Sỏi thận", "Tuyến tiền liệt"]),
+        ("nam-khoa", "Nam khoa", "Chuyện chăn gối, bao quy đầu, mong con, giảm ham muốn khi có tuổi", ["Rối loạn cương", "Xuất tinh sớm", "Hiếm muộn", "Bao quy đầu"]),
+        ("nieu-nu", "Niệu nữ", "Són tiểu, tiểu gấp, viêm đường tiểu hay tái lại, sa nặng vùng kín", ["Són tiểu", "Tiểu gấp", "Sa tạng chậu", "Viêm tái phát"]),
+        ("benh-lay-qua-duong-tinh-duc", "Bệnh lây qua đường tình dục", "Tiểu ra mủ, nốt lạ, vết loét, lo lắng sau quan hệ không an toàn", ["Lậu", "Giang mai", "Sùi mào gà", "Xét nghiệm kín"]),
+    ]
+    areas_html = "".join(
+        f'<a class="sp" href="{k}/"><div class="sp-top"><span class="sp-name">{n}</span><span class="sp-plus">{ICON_GO}</span></div>'
+        f'<p class="sp-text">{t}</p><div class="sp-tags">{"".join(f"<span>{x}</span>" for x in tags)}</div></a>'
+        for k, n, t, tags in areas)
+
+    promises = [
+        ("Chỉ có bác sĩ và bạn trong phòng", "Bạn nói chuyện riêng với bác sĩ, không có ai khác nghe."),
+        ("Đến đúng giờ là được khám", "Đặt theo khung giờ, có cả buổi tối và cuối tuần. Không ngồi chờ giữa đông người."),
+        ("Bác sĩ chuyên khoa khám trực tiếp", "Phó Trưởng khoa Ngoại Tiết niệu, Bệnh viện Nguyễn Trãi. Không qua tư vấn viên."),
+        ("Biết trước chi phí", "Gói khám có giá trọn gói. Phần làm thêm được báo giá trước, bạn đồng ý mới làm."),
+        ("Chị em có nơi khám riêng", "Chuyện tiểu tiện và sàn chậu được khám ở một nơi, không phải đi vòng nhiều chuyên khoa."),
+    ]
+    pr_html = "".join(f'<div class="pr"><i>{ICON_CHECK}</i><b>{inline(a)}</b><p>{inline(b)}</p></div>' for a, b in promises)
+
+    pk_cards, seen = [], set()
+    for p in PKGS:
+        if p["group"] in GROUPS:
+            if p["group"] in seen:
+                continue
+            seen.add(p["group"])
+            g = GROUPS[p["group"]]
+            pid, name = g[0], g[1]
+            who = "Kiểm tra định kỳ, sinh lý và nội tiết, hiếm muộn. Ba mức để chọn." if p["group"] == "nam-khoa" else p["who"]
+        else:
+            pid, name, who = p["id"], p["name"], p["who"]
+        pk_cards.append(
+            f'<a class="pk" href="goi-kham.html#{pid}"><span class="pk-name">{inline(name)}</span><span class="pk-who">{inline(who)}</span>'
+            f'<span class="pk-bottom"><span class="pk-price">{inline(price(pid))}</span><span class="sp-plus">{ICON_GO}</span></span></a>')
+    pk_cards.append(
+        f'<a class="pk pk-dark" href="{ZALO_HREF}"{zx}><span class="pk-name">Chưa biết chọn gói nào?</span>'
+        f'<span class="pk-who">Kể sơ qua tình trạng qua Zalo, phòng khám gợi ý gói phù hợp. Không cần xưng tên.</span>'
+        f'<span class="pk-bottom" style="border-color:rgba(255,255,255,.15)"><span class="pk-price" style="font-size:17px">Nhắn Zalo {tel_show}</span><span class="sp-plus" style="border-color:rgba(255,255,255,.3)">{ICON_CHAT}</span></span></a>')
+
+    qa = [
+        ("Tôi ngại, có thể hỏi trước mà không xưng tên không?", f"Có. Bạn nhắn Zalo hoặc gọi {TEL_SHOW}, kể sơ qua tình trạng. Phòng khám sẽ cho biết nên khám chuyên khoa nào và cần chuẩn bị gì."),
+        ("Thông tin khám của tôi có được giữ kín không?", "Có. Bạn đặt lịch bằng tên gọi khác cũng được. Tin nhắn xác nhận không ghi tên bệnh, và hồ sơ chỉ bác sĩ điều trị được xem."),
+        ("Có bắt buộc mua gói khám không?", "Không. Bạn có thể khám lẻ với phí khám [số tiền]. Gói khám dành cho ai muốn tầm soát đầy đủ và biết trước tổng chi phí."),
+        ("Phụ nữ có khám ở đây được không?", "Được. Phòng khám khám són tiểu, tiểu gấp, viêm đường tiểu tái phát và sa tạng chậu mức độ nhẹ, trung bình."),
+        ("Tôi đi cùng vợ (hoặc chồng) được không?", "Được. Nếu bạn muốn nói chuyện riêng với bác sĩ trước, cứ báo với nhân viên lúc đến."),
+        ("Sau quan hệ không an toàn, khi nào nên xét nghiệm?", f"Nếu nguy cơ nhiễm HIV mới trong 72 giờ, gọi ngay {TEL_SHOW} để được chỉ nơi có thuốc dự phòng. Các xét nghiệm khác có thời điểm riêng, phòng khám sẽ hẹn đúng ngày."),
+    ]
+    faq_html = "".join(
+        f'<details class="faq"{" open" if i == 0 else ""}><summary>{inline(q)}</summary><p>{inline(a)}</p></details>'
+        for i, (q, a) in enumerate(qa))
+
+    hours_short = HOURS[0][1].split(" đến ")[-1] if HOURS and " đến " in HOURS[0][1] else "[giờ]"
+    seo = SEO.get("Trang chủ", ("[Tên phòng khám]: Tiết niệu, Nam khoa, Niệu nữ", ""))
+    body = f"""
+<section class="hx">
+<div class="wrap">
+<div class="hx-grid">
+<div class="hx-text">
+<span class="chip-tag on-dark" style="width:max-content">{ICON_CHECK}Bác sĩ chuyên khoa khám trực tiếp</span>
+<h1>Khó nói không có nghĩa là phải chịu đựng.</h1>
+<p class="hx-sub">Phòng khám chuyên Tiết niệu, Nam khoa và Niệu nữ. Mỗi lượt khám chỉ có bác sĩ và bạn trong phòng. Đặt theo khung giờ, đến là được khám.</p>
+<div class="hx-cta">
+<a class="btn btn-primary btn-lg" href="dat-lich.html">{ICON_CAL}Đặt lịch khám</a>
+<a class="btn btn-soft btn-lg" style="color:#fff;border-color:rgba(255,255,255,.3)" href="{TEL_HREF}">{ICON_PHONE}Gọi {tel_show}</a>
+</div>
+<div class="hx-ask"><span><small>Ngại nói trực tiếp?</small>Hỏi kín qua Zalo, không cần xưng tên</span><a class="btn btn-white btn-sm" href="{ZALO_HREF}"{zx}><span style="color:var(--zalo);display:inline-flex">{ICON_CHAT}</span>Nhắn Zalo</a></div>
+<div class="hx-doc">{f'<img src="{hero_img}" alt="" width="44" height="44">' if hero_img else ''}<div><b>{inline(doc_name)}</b><span>Phó Trưởng khoa Ngoại Tiết niệu, Bệnh viện Nguyễn Trãi</span></div></div>
+</div>
+<div class="hx-visual">
+<figure class="hx-photo" style="margin:0">{hero_photo}<figcaption>{inline("[Tên phòng khám]")}, {inline("[quận]")}</figcaption></figure>
+<div class="hx-side">
+<a class="hx-price" href="goi-kham.html#{base['id']}"><small>Gói khám phổ biến</small><b>{inline(base['name'])}</b><strong>{inline(price(base['id']))}</strong><span class="go">Xem các mục {ICON_GO}</span></a>
+<ul class="hx-checks">
+<li>{ICON_CHECK}Một bác sĩ, một người bệnh</li>
+<li>{ICON_MOON}Mở cửa đến {inline(hours_short)}</li>
+<li>{ICON_LOCK}Đặt lịch bằng tên gọi khác được</li>
+<li>{ICON_CHECK}Giá trọn gói, báo trước</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="hx-cards">
+<div class="hc hc-dark"><small>Giờ khám</small><p class="big">Mở đến {inline(hours_short)}</p><p>{HOURS_LINES}</p></div>
+<aside class="ticket" data-ticket aria-labelledby="t-title">
+<div class="t-top"><p class="t-title" id="t-title">Chọn giờ bạn muốn đến</p><p class="t-sub">Bấm một giờ, để lại số điện thoại là xong.</p></div>
+<div class="t-days" role="group" aria-label="Chọn ngày"></div>
+<div class="t-slots"><a class="t-slot" style="grid-column:1/-1" href="dat-lich.html">Xem các khung giờ khám</a></div>
+<p class="t-foot">Phòng khám gọi lại xác nhận trước giờ khám. Cần gấp, gọi <a href="{TEL_HREF}">{tel_show}</a>.</p>
+</aside>
+<div class="hc hc-flow"><p class="hc-title">Một buổi khám</p>
+<ol><li><i>1</i>Đặt lịch hoặc nhắn Zalo</li><li><i>2</i>Gặp bác sĩ, khám riêng</li><li><i>3</i>Xét nghiệm, siêu âm tại chỗ</li><li><i>4</i>Hiểu rõ bệnh, hỏi lại qua Zalo</li></ol></div>
+</div>
+</div>
+</section>
+
+<section class="sec sec-mist" id="bac-si">
+<div class="wrap">
+<div class="split">
+<div class="split-photo">{split_photo}</div>
+<div class="split-text">
+<span class="chip-tag" style="width:max-content">{ICON_CHECK}Người khám cho bạn</span>
+<h2>{inline(doc_name)}</h2>
+<p class="role">Phó Trưởng khoa Ngoại Tiết niệu, Bệnh viện Nguyễn Trãi</p>
+<ul class="checks">
+<li>{ICON_CHECK}<span>Thạc sĩ Ngoại khoa, Đại học Y Dược TP.HCM. Bác sĩ chuyên khoa II, Đại học Y khoa Phạm Ngọc Thạch</span></li>
+<li>{ICON_CHECK}<span>Đề tài chuyên khoa II về phục hồi kiểm soát đi tiểu sau phẫu thuật nội soi cắt tuyến tiền liệt tận gốc</span></li>
+<li>{ICON_CHECK}<span>Chứng chỉ hành nghề số 056029/HCM-CCHN</span></li>
+</ul>
+<blockquote class="doctor-quote">"Nhiều người bệnh đến gặp tôi sau vài năm chịu đựng vì ngại. Tôi muốn ai ra về cũng biết rõ mình bị gì và có những lựa chọn nào."</blockquote>
+<div class="btn-row"><a class="btn btn-dark" href="dat-lich.html">Đặt lịch với bác sĩ</a><a class="btn btn-soft" href="bac-si.html">Xem hồ sơ bác sĩ</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap statement">
+<span class="chip-tag">{ICON_CHECK}Cách phòng khám làm việc</span>
+<p class="big">Một bác sĩ chuyên khoa <span class="dim">đi cùng bạn</span> từ lúc đặt lịch <span class="dim">đến khi ra về,</span> chi phí rõ ràng <span class="dim">và</span> thông tin được giữ kín.</p>
+<div class="ask"><i>{ICON_CHAT}</i><span><b>Ngại kể với ai?</b> Nhắn Zalo cho phòng khám, không cần xưng tên.</span><a class="btn btn-dark btn-sm" href="{ZALO_HREF}"{zx}>Nhắn Zalo</a></div>
+</div>
+</section>
+
+<section class="sec sec-mist" id="chuyen-khoa">
+<div class="wrap">
+<div class="row-head"><h2 class="h2">Bạn đang gặp chuyện gì?</h2><p>Những vấn đề này rất hay gặp và nhiều trường hợp cải thiện được, nhất là khi khám sớm.</p></div>
+<div class="cards4">{areas_html}</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="row-head"><h2 class="h2">Khám ở đây khác gì</h2><p>Năm điều phòng khám cam kết với mỗi người bệnh.</p></div>
+<div class="cards3">{pr_html}
+<div class="pr pr-dark"><b>Còn băn khoăn điều gì?</b><p>Hỏi trước qua Zalo, không cần xưng tên. Phòng khám trả lời riêng cho bạn.</p><a class="btn btn-primary btn-sm" href="{ZALO_HREF}"{zx}>{ICON_CHAT}Nhắn Zalo</a></div>
+</div>
+</div>
+</section>
+
+<section class="sec sec-mist" id="goi-kham">
+<div class="wrap">
+<div class="row-head"><h2 class="h2">Gói khám, giá trọn gói</h2><p>Chưa biết nên làm xét nghiệm gì thì chọn một gói. Mỗi gói ghi rõ từng mục và tổng chi phí.</p></div>
+<div class="cards3">{"".join(pk_cards)}</div>
+<p class="pk-note">Không bắt buộc mua gói. Khám lẻ, phí khám {inline("[số tiền]")}. <a class="link-strong" href="goi-kham.html">Xem các mục trong từng gói</a></p>
+</div>
+</section>
+
+<section class="sec" id="hoi-dap">
+<div class="wrap faq-block">
+<div class="faq-side">
+<h2 class="h2">Những điều người bệnh hay hỏi</h2>
+<p>Chưa thấy câu của bạn? Nhắn Zalo, phòng khám trả lời riêng.</p>
+<div class="btn-row"><a class="btn btn-zalo" href="{ZALO_HREF}"{zx}>{ICON_CHAT}Hỏi qua Zalo</a></div>
+</div>
+<div class="faq-list" data-accordion>
+{faq_html}
+<a class="link-strong" href="hoi-dap.html">Đọc thêm bài hỏi đáp cùng bác sĩ</a>
+</div>
+</div>
+</section>
+
+<section class="fx">
+<div class="wrap fx-grid">
+<div>
+<h2>Bạn đã chờ đủ lâu rồi.</h2>
+<p class="lede">Chọn một khung giờ, để lại số điện thoại, phòng khám gọi lại xác nhận. Mất chừng một phút.</p>
+<div class="btn-row"><a class="btn btn-primary btn-lg" href="dat-lich.html">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-soft btn-lg" href="{ZALO_HREF}"{zx}>{ICON_CHAT}Hỏi kín qua Zalo</a></div>
+</div>
+<div class="visit">
+<dl>
+<div><dt>Địa chỉ</dt><dd>{inline("[địa chỉ]")}</dd></div>
+<div><dt>Giờ khám</dt><dd>{HOURS_LINES}</dd></div>
+<div><dt>Điện thoại và Zalo</dt><dd><a href="{TEL_HREF}">{tel_show}</a></dd></div>
+<div><dt>Giấy phép hoạt động</dt><dd>Số {inline(LICENSE)}, Sở Y tế {inline("[tỉnh/thành]")} cấp</dd></div>
+</dl>
+<a class="link-strong" href="lien-he.html">Xem bản đồ, chỉ đường</a>
+</div>
+</div>
+</section>
+"""
+    page("index.html", rep(seo[0]), rep(seo[1]), body, body_cls="home")
+
+
+# ---------------------------------------------------------------- gói khám
+
+def goi_kham(chung):
+    sec = section(chung, "Gói khám và tầm soát")
+    bl = blocks(sec)
+    h1 = clean(bl[0].split(":", 1)[1]).strip().strip("*")
+    intro = bl[1]
+
+    def items(lst):
+        return "<ul>" + "".join(f"<li>{inline(x)}</li>" for x in lst) + "</ul>"
+
+    def extra(p):
+        if not p["extra"]:
+            return ""
+        return (f'<div class="pf-extra"><p class="pf-label">Làm thêm khi bác sĩ thấy cần, báo giá trước</p>'
+                f'{items(p["extra"])}</div>')
+
+    def tier(p, featured):
+        label = p["tier"] or p["name"]
+        return f"""<article class="tier{' is-featured' if featured else ''}" id="{p['id']}">
+<header class="tier-head"><h3 class="tier-name">{inline(label)}</h3><p class="tier-short">{inline(p['short'])}</p></header>
+<p class="tier-price">{inline(price(p['id']))}</p>
+<p class="tier-who">{inline(p['who'])}</p>
+<a class="btn {'btn-primary' if featured else 'btn-soft'}" href="dat-lich.html?goi={p['id']}">Đặt gói {inline(label.lower())}</a>
+<div class="tier-body"><p class="pf-label">{inline(p['base']) if p['base'] else 'Gồm'}</p>{items(p['items'])}{extra(p)}</div>
+</article>"""
+
+    def single(p):
+        return f"""<article class="pkg-full" id="{p['id']}">
+<div class="pf-main"><h2 class="pf-name">{inline(p['name'])}</h2>
+<p class="pf-short">{inline(p['short'])}</p>
+<p class="pf-who"><span>Dành cho</span>{inline(p['who'])}</p>
+<div class="pf-gom"><p class="pf-label">Gồm</p>{items(p['items'])}</div>
+{extra(p)}</div>
+<div class="pf-side"><p class="pf-price">{inline(price(p['id']))}</p><p class="pf-note">Giá trọn gói</p>
+<a class="btn btn-primary" href="dat-lich.html?goi={p['id']}">Đặt gói này</a>
+<a class="pf-ask" href="{ZALO_HREF}"{NEWTAB}>Hỏi về gói này qua Zalo</a></div>
+</article>"""
+
+    sections, jump, seen = [], [], set()
+    for p in PKGS:
+        g = p["group"]
+        if g in GROUPS:
+            if g in seen:
+                continue
+            seen.add(g)
+            anchor, _, title, lead = GROUPS[g]
+            mem = group_members(g)
+            feat = 1 if len(mem) == 3 else -1
+            jump.append(f'<a href="#{anchor}">{inline(title)}</a>')
+            sections.append(f"""<section class="wrap tiers-wrap" id="{anchor}">
+<div class="tiers-head"><h2 class="h2">{inline(title)}</h2><p>{inline(lead)}</p></div>
+<div class="tiers tiers-{len(mem)}">{"".join(tier(m, i == feat) for i, m in enumerate(mem))}</div>
+</section>""")
+        else:
+            jump.append(f'<a href="#{p["id"]}">{inline(p["name"])}</a>')
+            sections.append(f'<section class="wrap pkg-fulls">{single(p)}</section>')
+
+    rest = sec[sec.find("### Chuẩn bị"):].replace("Nút dưới mỗi gói: Đặt gói này", "")
+    seo = SEO.get("Gói khám", ("Gói khám", ""))
+    body = f"""
+<section class="wrap page-hero">
+<h1 class="display-2">{inline(h1)}</h1>
+<p class="page-intro">{inline(intro)}</p>
+<nav class="pkg-jump" aria-label="Chọn nhanh gói khám">{"".join(jump)}</nav>
+</section>
+{"".join(sections)}
+<section class="wrap prose-page"><div class="prose">{render(rest)}</div></section>
+"""
+    page("goi-kham.html", rep(seo[0]), rep(seo[1]), body, active="goi-kham")
+
+
+# ---------------------------------------------------------------- bác sĩ
+
+def bac_si(chung):
+    sec = section(chung, "Hồ sơ bác sĩ")
+    subs = dict(subsections(sec))
+    head = blocks(subs["Đầu trang"])
+    name, role, license_ = head[1], head[2], head[3]
+    parts = []
+    for t in ["Giới thiệu ngắn", "Quá trình đào tạo và công tác", "Thế mạnh chuyên môn",
+              "Nghiên cứu, báo cáo khoa học và chứng chỉ"]:
+        parts.append(f"<h2>{inline(t)}</h2>{render(subs[t])}")
+    quote = blocks(subs["Lời bác sĩ"])[0]
+    seo = SEO.get("Hồ sơ bác sĩ", ("Hồ sơ bác sĩ", ""))
+    body = f"""
+<section class="wrap doc-hero">
+{portrait("")}
+<div class="doc-head">
+<p class="muted">Người khám cho bạn</p>
+<h1 class="display-2">{inline(name)}</h1>
+<p class="doc-role">{inline(role)}</p>
+<p class="doc-license">{inline(license_)}</p>
+<blockquote class="doctor-quote">{inline(quote)}</blockquote>
+<div class="btn-row"><a class="btn btn-primary" href="dat-lich.html">Đặt lịch khám với bác sĩ</a></div>
+</div>
+</section>
+<section class="wrap prose-page"><div class="prose">{"".join(parts)}</div></section>
+"""
+    page("bac-si.html", rep(seo[0]), rep(seo[1]), body, active="bac-si")
+
+
+# ---------------------------------------------------------------- hỏi đáp
+
+QA_GROUP = {1: "tiet-nieu", 2: "nieu-nu", 3: "tiet-nieu", 4: "benh-lay-qua-duong-tinh-duc",
+            5: "benh-lay-qua-duong-tinh-duc", 6: "benh-lay-qua-duong-tinh-duc", 7: "benh-lay-qua-duong-tinh-duc",
+            8: "benh-lay-qua-duong-tinh-duc"}
+
+
+def hoi_dap(chung):
+    lib = section(chung, "Thư viện hỏi đáp")
+    items = []
+    for t, body in subsections(lib):
+        m = re.match(r"Bài mẫu (\d+): (.*)", t)
+        if not m:
+            continue
+        n = int(m.group(1))
+        body = re.split(r"\nCuối mỗi bài:", body)[0]
+        g = QA_GROUP.get(n, "nam-khoa")
+        items.append(f"""<details class="qa" id="bai-{n}" data-group="{g}">
+<summary>{inline(m.group(2))}<span class="qa-tag">{PHAN_KHU[g]["name"]}</span></summary>
+<div class="qa-body prose">{render(body)}
+<p class="review-note">Bài viết được {inline("[Học vị] [Tên bác sĩ]")} kiểm duyệt. Nội dung để tham khảo, không thay cho việc khám trực tiếp.</p>
+<a class="btn btn-primary" href="dat-lich.html?dv={PHAN_KHU[g]["dv"]}">Đặt lịch khám</a></div>
+</details>""")
+    faq_sec = section(chung, "Câu hỏi thường gặp", 3)
+    fb = blocks(faq_sec)
+    faqs = []
+    for i in range(0, len(fb) - 1, 2):
+        q = fb[i].strip("*")
+        faqs.append(f'<details class="faq"><summary>{inline(q)}</summary><p>{inline(fb[i + 1])}</p></details>')
+    chips = '<button type="button" class="chip is-on" data-filter="">Tất cả</button>' + "".join(
+        f'<button type="button" class="chip" data-filter="{k}">{v["name"]}</button>' for k, v in PHAN_KHU.items())
+    seo = SEO.get("Hỏi đáp", ("Hỏi đáp", ""))
+    body = f"""
+<section class="wrap page-hero">
+<h1 class="display-2">Hỏi đáp cùng bác sĩ</h1>
+<p class="page-intro">Câu trả lời ngắn cho những điều người bệnh hay hỏi. Nếu chưa thấy câu của mình, bạn nhắn Zalo hoặc gọi {inline(TEL_SHOW)}, không cần xưng tên.</p>
+</section>
+<section class="wrap qa-wrap">
+<div class="chips" role="group" aria-label="Lọc theo chuyên khoa">{chips}</div>
+<div class="qa-list" data-qa>{"".join(items)}</div>
+</section>
+<section class="wrap block faq-block">
+<div class="faq-side"><h2 class="h2">Về việc đặt lịch và chi phí</h2></div>
+<div class="faq-list" data-accordion>{"".join(faqs)}</div>
+</section>
+"""
+    page("hoi-dap.html", rep(seo[0]), rep(seo[1]), body, active="hoi-dap")
+
+
+# ---------------------------------------------------------------- liên hệ
+
+def lien_he(chung):
+    iframe = CFG.get("ban_do_iframe", "").strip()
+    addr = rep("[địa chỉ]")
+    maps = "https://www.google.com/maps/search/?api=1&query=" + re.sub(r"\s+", "+", addr)
+    map_html = (f'<div class="map">{iframe}</div>' if iframe else
+                f'<div class="map photo-empty"><span>[Bản đồ Google Maps]<br><small>dán mã nhúng vào thong-tin.json, mục ban_do_iframe</small></span></div>')
+    body = f"""
+<section class="wrap contact">
+<div class="contact-text">
+<h1 class="display-2">Ghé phòng khám</h1>
+<dl class="contact-list">
+<div><dt>Địa chỉ</dt><dd>{inline("[địa chỉ]")}</dd></div>
+<div><dt>Giờ khám</dt><dd>{HOURS_LINES}</dd></div>
+<div><dt>Điện thoại và Zalo</dt><dd><a href="{TEL_HREF}">{inline(TEL_SHOW)}</a></dd></div>
+</dl>
+<div class="btn-row"><a class="btn btn-primary" href="{html.escape(maps)}" target="_blank" rel="noopener">Chỉ đường</a><a class="btn btn-soft" href="{TEL_HREF}">Gọi ngay</a></div>
+<p class="note">Tư vấn qua Zalo để hướng dẫn bạn đi khám đúng chuyên khoa. Bác sĩ không chẩn đoán hay kê đơn qua tin nhắn. Nếu bạn đang đau dữ dội, sốt cao hoặc không tiểu được, hãy đến cấp cứu ngay.</p>
+</div>
+{map_html}
+</section>
+"""
+    page("lien-he.html", f"Liên hệ, chỉ đường", f"Địa chỉ, giờ khám và số điện thoại của {CLINIC}.", body,
+         active="lien-he")
+
+
+# ---------------------------------------------------------------- đặt lịch
+
+def dat_lich():
+    pills = "".join(
+        f'<label class="pill"><input type="radio" name="dich_vu" value="{s}"{" checked" if i == 0 else ""}><span>{s}</span></label>'
+        for i, s in enumerate(SERVICES))
+    goi_opts = "".join(f'<option value="{p["id"]}">{html.escape(p["name"])}</option>' for p in PKGS)
+    body = f"""
+<section class="wrap booking">
+<div class="booking-head">
+<h1 class="display-2">Giữ một khung giờ</h1>
+<p class="muted">Đến đúng giờ là được khám, không phải xếp hàng. Có khung giờ buổi tối và cuối tuần.</p>
+<div class="booking-alt"><p>Muốn hỏi trước khi đặt, hoặc thích nói chuyện trực tiếp?</p>
+<div class="btn-row"><a class="btn btn-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Nhắn Zalo</a><a class="btn btn-soft" href="{TEL_HREF}">{ICON_PHONE}Gọi {html.escape(TEL_SHOW)}</a></div></div>
+</div>
+<form class="booking-card" id="booking" novalidate>
+<div class="b-step" id="b-form">
+<fieldset class="b-field">
+<legend>Bạn muốn khám về</legend>
+<div class="pills">{pills}</div>
+<label class="b-select" id="goi-wrap" hidden>Chọn gói
+<select name="goi"><option value="">Chưa chọn</option>{goi_opts}</select></label>
+</fieldset>
+<fieldset class="b-field">
+<legend>Ngày</legend>
+<div class="days" id="days"></div>
+</fieldset>
+<fieldset class="b-field">
+<legend>Khung giờ</legend>
+<p class="hint">Mỗi khung giờ chỉ nhận một người.</p>
+<div class="slots" id="slots"></div>
+<p class="err" id="err-slot" hidden>Chọn một khung giờ để giữ chỗ.</p>
+</fieldset>
+<fieldset class="b-field">
+<legend>Để phòng khám gọi xác nhận</legend>
+<label class="b-input">Tên gọi<input type="text" name="ten_goi" autocomplete="nickname" placeholder="Có thể dùng tên khác"></label>
+<label class="b-input">Số điện thoại<input type="tel" name="so_dien_thoai" autocomplete="tel" inputmode="tel" placeholder="Số bạn nghe máy được" required></label>
+<p class="err" id="err-phone" hidden>Nhập số điện thoại để phòng khám gọi xác nhận.</p>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="b-check"><input type="checkbox" name="tin_nhan_kin" value="co" checked>Tin nhắn xác nhận không ghi tên bệnh hay dịch vụ</label>
+</fieldset>
+<div class="b-foot">
+<p class="b-summary" id="summary" aria-live="polite"></p>
+<button class="btn btn-primary btn-lg b-submit" type="submit" id="submit">Giữ khung giờ</button>
+<p class="err" id="err-taken" hidden>Khung giờ này vừa có người đặt. Bạn chọn giờ khác nhé, các giờ đã kín đã được làm mờ.</p>
+<p class="err" id="err-send" hidden>Chưa gửi được. Bạn gọi {inline(TEL_SHOW)} để giữ chỗ nhé.</p>
+</div>
+</div>
+<div class="b-step" id="b-done" hidden>
+<div class="done-card"><p class="muted">Đã giữ chỗ</p><p class="done-slot" id="done-slot"></p><p class="done-day" id="done-day"></p></div>
+<h2 class="h3">Đã giữ chỗ cho bạn</h2>
+<p class="muted">Phòng khám sẽ gọi để xác nhận lịch. Muốn đổi giờ, bạn gọi {inline(TEL_SHOW)} hoặc nhắn Zalo.</p>
+<div class="btn-row"><a class="btn btn-primary gcal-link" href="#" target="_blank" rel="noopener">{ICON_CAL}Thêm vào Google Calendar của bạn</a><a class="btn btn-outline" href="index.html">Về trang chủ</a></div>
+</div>
+<div class="b-step" id="b-manual" hidden>
+<div class="done-card"><p class="muted">Còn một bước</p><p class="done-slot" id="man-slot"></p><p class="done-day" id="man-day"></p></div>
+<h2 class="h3">Gửi yêu cầu cho phòng khám</h2>
+<p class="muted">Bấm gửi tin nhắn, nội dung đã soạn sẵn. Hoặc gọi thẳng để giữ chỗ.</p>
+<div class="btn-row"><a class="btn btn-primary" id="sms-link" href="#">Gửi tin nhắn</a><a class="btn btn-soft gcal-link" href="#" target="_blank" rel="noopener">{ICON_CAL}Lưu vào Google Calendar</a><a class="btn btn-soft" href="{TEL_HREF}">Gọi {inline(TEL_SHOW)}</a></div>
+</div>
+</form>
+</section>
+"""
+    page("dat-lich.html", "Đặt lịch khám", "Chọn khung giờ khám tiết niệu, nam khoa, niệu nữ. Có buổi tối và cuối tuần, đặt bằng tên gọi khác được.",
+         body, bar=False, body_cls="booking-page")
+
+
+def config_js():
+    data = dict(tel=TEL, telDisplay=TEL_SHOW, zalo=ZALO, formEndpoint=CFG.get("form_endpoint", "").strip(),
+                calendarEndpoint=CFG.get("google_calendar_url", "").strip(),
+                slotMinutes=int(CFG.get("phut_moi_luot", 30) or 30),
+                clinic=CLINIC, address=rep("[địa chỉ]"),
+                slots=CFG.get("khung_gio", []), slotsWeekend=CFG.get("khung_gio_cuoi_tuan") or CFG.get("khung_gio", []),
+                weekend=CFG.get("ngay_cuoi_tuan", [0, 6]), eveningFrom=CFG.get("khung_gio_buoi_toi_tu", "17:00"),
+                days=int(CFG.get("so_ngay_dat_truoc", 7)), closed=CFG.get("ngay_nghi_trong_tuan", []),
+                services=SERVICES)
+    (ROOT / "assets/js/config.js").write_text(
+        "/* Tệp này do _nguon/build.py tạo ra. Sửa trong _nguon/thong-tin.json rồi chạy lại build. */\n"
+        "window.SITE = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+
+
+def extras():
+    dom = CFG.get("ten_mien", "").strip().rstrip("/")
+    page("404.html", "Không tìm thấy trang", "Trang bạn tìm không có trên website.",
+         f"""<section class="wrap page-hero"><h1 class="display-2">Không tìm thấy trang này</h1>
+<p class="page-intro">Có thể đường dẫn đã đổi. Bạn về trang chủ hoặc đặt lịch khám trực tiếp.</p>
+<div class="btn-row"><a class="btn btn-primary" href="{(CFG.get("ten_mien", "").strip().rstrip("/") or ".") + "/index.html"}">Về trang chủ</a></div></section>""")
+    if dom:
+        urls = "".join(f"<url><loc>{dom}/{p.replace('index.html', '')}</loc></url>" for p in WRITTEN if p != "404.html")
+        (ROOT / "sitemap.xml").write_text(
+            f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n',
+            encoding="utf-8")
+        (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {dom}/sitemap.xml\n", encoding="utf-8")
+
+
+def main():
+    chung = "\n" + (ND / "chung.md").read_text(encoding="utf-8")
+    seo_table(chung)
+    for key, info in PHAN_KHU.items():
+        md = (ND / info["file"]).read_text(encoding="utf-8")
+        arts = article_pages(md, key, info, chung)
+        overview_page(key, info, chung, arts)
+    home(chung)
+    goi_kham(chung)
+    bac_si(chung)
+    hoi_dap(chung)
+    lien_he(chung)
+    dat_lich()
+    config_js()
+    extras()
+    print(f"Đã tạo {len(WRITTEN)} trang.")
+
+
+if __name__ == "__main__":
+    main()
