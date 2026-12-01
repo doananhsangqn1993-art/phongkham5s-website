@@ -92,11 +92,9 @@ Dành cho: Són tiểu hỗn hợp, đã điều trị chưa đỡ, hoặc đang
 Gồm toàn bộ gói Tiêu chuẩn, thêm:
 - Đo niệu động học (áp lực bàng quang), giúp chọn đúng cách điều trị và đánh giá trước mổ
 
-## Sỏi thận cơ bản
+## Sỏi thận và chức năng thận
 
 Mã: soi-tiet-nieu
-Nhóm: soi-than
-Mức: Cơ bản
 Tóm tắt: Phát hiện sỏi và đánh giá chức năng thận
 Dành cho: Người từng bị sỏi, hay đau hông lưng, hoặc có người nhà bị sỏi.
 
@@ -107,18 +105,6 @@ Gồm:
 - Hormone tuyến cận giáp (PTH), tìm nguyên nhân sỏi canxi tái phát
 - Tổng phân tích nước tiểu, đạm niệu (uACR, uPCR)
 - Siêu âm hệ tiết niệu và chụp X-quang hệ tiết niệu (KUB)
-
-## Sỏi thận chuyên sâu
-
-Mã: soi-tiet-nieu-chuyen-sau
-Nhóm: soi-than
-Mức: Chuyên sâu
-Tóm tắt: Có CT liều thấp và phân tích nước tiểu 24 giờ
-Dành cho: Sỏi tái phát nhiều lần, sỏi không thấy rõ trên siêu âm, hoặc cần chọn cách tán sỏi.
-
-Gồm toàn bộ gói Cơ bản, thêm:
-- Chụp CT hệ tiết niệu liều thấp: thấy mọi loại sỏi và đo độ cứng sỏi để chọn cách tán
-- Phân tích nước tiểu 24 giờ: canxi, oxalat, citrate, acid uric, natri, tìm nguyên nhân tạo sỏi
 
 ## Bệnh lây qua đường tình dục
 

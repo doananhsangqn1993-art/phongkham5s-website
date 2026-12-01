@@ -214,8 +214,6 @@ GROUPS = {
                  "Mỗi mức gồm toàn bộ mức trước và thêm phần riêng. Chưa biết chọn mức nào, bác sĩ sẽ tư vấn khi bạn đến."),
     "san-chau": ("goi-san-chau", "Sàn chậu nữ: Tiêu chuẩn, Chuyên sâu", "Rối loạn tiểu tiện và sàn chậu nữ",
                  "Phần lớn chị em chỉ cần gói Tiêu chuẩn. Gói Chuyên sâu có thêm đo niệu động học cho trường hợp phức tạp hoặc trước mổ."),
-    "soi-than": ("goi-soi-than", "Sỏi thận: Cơ bản, Chuyên sâu", "Sỏi thận và chức năng thận",
-                 "Gói Cơ bản đủ để phát hiện sỏi và kiểm tra thận. Gói Chuyên sâu dành cho sỏi tái phát hoặc cần chọn cách tán sỏi."),
 }
 GROUP_OF_ANCHOR = {v[0]: k for k, v in GROUPS.items()}
 
