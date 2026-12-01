@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tietnieu5s.com/sitemap.xml

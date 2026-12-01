@@ -7,7 +7,7 @@
   "_google_calendar": "Địa chỉ ứng dụng web Google Apps Script (dạng https://script.google.com/macros/s/.../exec). Có địa chỉ này thì lịch đặt tự vào Google Calendar. Xem README.",
   "google_calendar_url": "",
   "phut_moi_luot": 30,
-  "ten_mien": "",
+  "ten_mien": "https://tietnieu5s.com",
   "gio_kham": [
     [
       "Thứ hai đến thứ sáu",
