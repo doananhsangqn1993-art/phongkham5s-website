@@ -102,7 +102,7 @@ Có. Bạn nhắn Zalo hoặc gọi \[số điện thoại\], kể sơ qua tình
 
 **Tôi có bắt buộc phải mua gói khám không?**
 
-Không. Bạn có thể khám lẻ với phí khám \[số tiền\]. Gói khám dành cho ai muốn tầm soát đầy đủ và biết trước tổng chi phí.
+Không. Bạn có thể khám lẻ với phí khám \[số tiền\], hoặc khám kèm siêu âm 200.000đ. Gói khám dành cho ai muốn tầm soát đầy đủ và biết trước tổng chi phí.
 
 **Có cần nhịn ăn trước khi đi khám không?**
 

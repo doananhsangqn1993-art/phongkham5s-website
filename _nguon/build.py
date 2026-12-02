@@ -23,6 +23,7 @@ ND = SRC / "noi-dung"
 CFG = json.loads((SRC / "thong-tin.json").read_text(encoding="utf-8"))
 REP = CFG.get("thay_the", {})
 PRICES = CFG.get("gia_goi", {})
+POPULAR = CFG.get("goi_pho_bien") or {}
 
 
 # ---------------------------------------------------------------- văn bản
@@ -702,7 +703,7 @@ def home(chung):
 <div class="hx-visual">
 <figure class="hx-photo" style="margin:0">{hero_photo}<figcaption>{inline("[Tên phòng khám]")}, {inline("[quận]")}</figcaption></figure>
 <div class="hx-side">
-<a class="hx-price" href="goi-kham.html#{base['id']}"><small>Gói khám phổ biến</small><b>{inline(base['name'])}</b><strong>{inline(price(base['id']))}</strong><span class="go">Xem các mục {ICON_GO}</span></a>
+<a class="hx-price" href="dat-lich.html"><small>Gói khám phổ biến</small><b>{html.escape(POPULAR.get("ten", ""))}</b><strong>{html.escape(POPULAR.get("gia", ""))}</strong><span class="go">Đặt lịch {ICON_GO}</span></a>
 <ul class="hx-checks">
 <li>{ICON_CHECK}Một bác sĩ, một người bệnh</li>
 <li>{ICON_MOON}Mở cửa đến {inline(hours_short)}</li>
@@ -775,7 +776,7 @@ def home(chung):
 <div class="wrap">
 <div class="row-head"><h2 class="h2">Gói khám, giá trọn gói</h2><p>Chưa biết nên làm xét nghiệm gì thì chọn một gói. Mỗi gói ghi rõ từng mục và tổng chi phí.</p></div>
 <div class="cards3">{"".join(pk_cards)}</div>
-<p class="pk-note"><b>Chỉ muốn gặp bác sĩ trước?</b> Không bắt buộc mua gói. Khám lẻ {inline("[số tiền]")}, bác sĩ khám và tư vấn, chỉ làm xét nghiệm khi thật sự cần. <a class="link-strong" href="goi-kham.html">Xem các mục trong từng gói</a></p>
+<p class="pk-note"><b>Chỉ muốn gặp bác sĩ trước?</b> Không bắt buộc mua gói. Khám lẻ {inline("[số tiền]")}, khám kèm siêu âm {html.escape(POPULAR.get("gia", ""))}. Bác sĩ chỉ cho làm thêm xét nghiệm khi thật sự cần. <a class="link-strong" href="goi-kham.html">Xem các mục trong từng gói</a></p>
 </div>
 </section>
 
@@ -1480,7 +1481,7 @@ def quiz_pages():
 <button class="btn btn-zalo btn-lg" type="button" data-qr-zalo>{ICON_CHAT}Gửi kết quả cho bác sĩ qua Zalo</button>
 </div>
 <p class="qr-copied" data-qr-copied hidden>Đã chép kết quả. Trong Zalo, bạn nhấn giữ ô chat và chọn Dán để gửi.</p>
-<p class="qr-note">Kết quả chỉ để tham khảo, không thay cho chẩn đoán của bác sĩ. Bạn chưa cần mua gói nào: khám lẻ {inline("[số tiền]")}, bác sĩ khám và tư vấn, chỉ làm xét nghiệm khi thật sự cần.</p>
+<p class="qr-note">Kết quả chỉ để tham khảo, không thay cho chẩn đoán của bác sĩ. Bạn chưa cần mua gói nào: khám lẻ {inline("[số tiền]")}, khám kèm siêu âm {html.escape(POPULAR.get("gia", ""))}. Bác sĩ chỉ cho làm thêm xét nghiệm khi thật sự cần.</p>
 <button class="link-strong qr-again" type="button" data-qr-again>Làm lại bài</button>
 </div>
 <aside class="quiz-more"><p class="aside-title">Bài tự kiểm tra khác</p><ul>{others}</ul>
@@ -1551,6 +1552,7 @@ def khu_vuc():
 <dl class="contact-list">
 <div><dt>Giờ khám</dt><dd>{HOURS_LINES}</dd></div>
 <div><dt>Khám lẻ</dt><dd>{inline("[số tiền]")}, bác sĩ khám và tư vấn, chỉ làm xét nghiệm khi cần</dd></div>
+<div><dt>{html.escape(POPULAR.get("ten", ""))}</dt><dd>{html.escape(POPULAR.get("gia", ""))}, gói được chọn nhiều nhất</dd></div>
 <div><dt>Một số gói</dt><dd><ul class="area-pk">{pk}</ul></dd></div>
 <div><dt>Người khám</dt><dd><a href="bac-si.html">{inline("[Học vị, tên bác sĩ]")}</a>, {html.escape(txt("[bệnh viện]"))}</dd></div>
 </dl>

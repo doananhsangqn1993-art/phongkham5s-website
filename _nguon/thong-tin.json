@@ -90,5 +90,11 @@
     "nieu-nu-san-chau-chuyen-sau": "2.220.000đ",
     "soi-tiet-nieu": "1.020.000đ",
     "benh-lay-qua-duong-tinh-duc": "2.160.000đ"
+  },
+  "_goi_pho_bien": "Thẻ giá nổi ở đầu trang chủ và dòng giá khám ở các trang.",
+  "goi_pho_bien": {
+    "ten": "Khám và siêu âm",
+    "gia": "200.000đ",
+    "mo_ta": "Bác sĩ khám, siêu âm và tư vấn ngay trong buổi khám"
   }
 }
