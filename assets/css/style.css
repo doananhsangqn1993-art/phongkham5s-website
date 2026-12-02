@@ -772,3 +772,31 @@ a.quiz-aside:hover { color: var(--pine); background: var(--lamp-2); }
 @media (max-width: 1120px) { .header-tel { display: none; } }
 @media (max-width: 960px) { .main-nav { display: none; } .menu-btn { display: inline-flex; } .header-actions { margin-left: auto; } }
 @media (max-width: 900px) { .logo-name { max-width: 170px; } }
+
+/* Câu hỏi có hình minh họa */
+.quiz-note { margin-top: 14px; font-size: 15px; color: var(--muted); max-width: 62ch; }
+.q-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.q-opt.q-pic-opt > span { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 12px 16px; min-height: 0; }
+.q-pic-opt .pic, .q-pic-opt .pic-t, .q-pic-opt .pic:hover, .q-pic-opt .pic-t:hover { border: 0; padding: 0; min-height: 0; background: none; border-radius: 0; }
+.q-pic-opt .pic { display: block; background: var(--mist); border-radius: 12px; }
+.q-pic-opt .pic:hover { background: var(--mist); border-radius: 12px; }
+.q-pic-opt svg { display: block; width: 100%; height: auto; max-height: 210px; }
+.q-pic-opt .pic-t { display: flex; align-items: flex-start; gap: 10px; font-size: clamp(17px, 1.6vw, 18px); line-height: 1.35; }
+.q-pic-opt .pic-t i { margin-top: 1px; }
+.q-pic-opt .pic-t b { font-weight: 600; }
+.q-pic-opt small { font-size: 15px; line-height: 1.45; color: var(--ink-2); padding-left: 34px; }
+.q-opt.q-pic-opt input:checked + span { background: #F1F7DC; border-color: var(--pine-2); color: var(--pine); box-shadow: 0 0 0 2px var(--pine-2); }
+.q-opt.q-pic-opt input:checked + span .pic { background: #fff; }
+.q-checks .q-opt span { font-size: clamp(16px, 1.5vw, 18px); }
+.qr-extra.is-flag { background: #FBEAE6; color: #7A2414; border-left: 5px solid var(--danger); }
+@media (max-width: 560px) {
+  .q-pics { grid-template-columns: 1fr; gap: 10px; }
+  .q-opt.q-pic-opt > span { display: grid; grid-template-columns: 116px 1fr; grid-template-rows: auto 1fr; column-gap: 12px; row-gap: 6px; padding: 10px; align-items: start; }
+  .q-pic-opt .pic { grid-row: 1 / span 2; }
+  .q-pic-opt svg { max-height: none; }
+  .q-pic-opt .pic-t { font-size: 17px; }
+  .q-pic-opt small { padding-left: 0; font-size: 15px; }
+}
+/* Sáu bài tự kiểm tra: ba cột trên máy tính */
+.quiz-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .quiz-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

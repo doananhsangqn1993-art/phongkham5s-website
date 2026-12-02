@@ -1224,6 +1224,110 @@ QUIZZES = [
                 (13, 18, "Són tiểu mức nặng", "Bạn nên khám sớm. Có nhiều lựa chọn, từ tập phục hồi sàn chậu, thuốc cho tới thủ thuật khi cần.", "nang"),
                 (19, 21, "Són tiểu mức rất nặng", "Bạn nên khám sớm để được đánh giá đầy đủ và chọn cách điều trị phù hợp. Không cần chịu đựng thêm.", "nang")]),
 ]
+
+# ---- Hình minh họa (SVG vẽ tay, sơ đồ đơn giản, không dùng ảnh thật)
+
+def _wave(x, y0, y1, amp, steps=4):
+    h = (y1 - y0) / steps
+    d = f"M{x:.1f} {y0:.1f}"
+    for i in range(steps):
+        a = amp if i % 2 == 0 else -amp
+        d += f" Q{x + a:.1f} {y0 + h * (i + .5):.1f} {x:.1f} {y0 + h * (i + 1):.1f}"
+    return d
+
+
+def svg_varicocele(grade):
+    """Bìu nhìn từ phía trước. Bên trái của người bệnh nằm bên phải hình."""
+    skin, line, testis, vein = "#EAD7C5", "#B98F73", "#F6E8DA", "#4F6FA8"
+    veins = ""
+    if grade == 1:
+        veins = "".join(f'<path d="{_wave(121 + dx, 40, 80, 4)}" stroke="{vein}" stroke-width="1.6" stroke-dasharray="3 3" opacity=".75"/>' for dx in (0, 10))
+    elif grade == 2:
+        veins = "".join(f'<path d="{_wave(116 + dx, 38, 82, 5, 5)}" stroke="{vein}" stroke-width="2.6"/>' for dx in (0, 9, 18))
+    elif grade == 3:
+        veins = (f'<path d="M150 46 C172 52 174 86 156 98" fill="{skin}" stroke="{line}" stroke-width="2"/>'
+                 + "".join(f'<path d="{_wave(112 + dx, 36, 88, 7, 6)}" stroke="{vein}" stroke-width="4.2" stroke-linecap="round"/>'
+                           for dx in (0, 10, 20, 30)))
+    return f"""<svg viewBox="0 0 200 170" role="img" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M72 6 L72 60 M128 6 L128 60" stroke="{line}" stroke-width="3" opacity=".5"/>
+<path d="M100 30 C58 28 38 62 42 98 C46 138 78 152 100 142 C122 152 154 138 158 98 C162 62 142 28 100 30 Z" fill="{skin}" stroke="{line}" stroke-width="2"/>
+<path d="M100 40 C97 70 103 105 100 138" stroke="{line}" stroke-width="1.2" opacity=".6"/>
+<ellipse cx="72" cy="104" rx="19" ry="25" fill="{testis}" stroke="{line}" stroke-width="1.5"/>
+<ellipse cx="128" cy="104" rx="19" ry="25" fill="{testis}" stroke="{line}" stroke-width="1.5"/>
+{veins}
+<text x="72" y="164" text-anchor="middle" font-size="12" fill="#6B7564" stroke="none" font-family="inherit">Phải</text>
+<text x="128" y="164" text-anchor="middle" font-size="12" fill="#6B7564" stroke="none" font-family="inherit">Trái</text>
+</svg>"""
+
+
+def svg_prolapse(stage):
+    """Sơ đồ ống âm đạo cắt dọc. Vạch đứt là cửa mình. Khối hồng là phần bị sa xuống."""
+    wall, inside, mass, line = "#C99A9A", "#FBEDEC", "#DD8585", "#6B7564"
+    if stage == 0:
+        blob = '<text x="100" y="84" text-anchor="middle" font-size="13" fill="#6B7564" font-family="inherit">Bình thường</text>'
+    else:
+        top, bottom = {1: (28, 86), 2: (28, 128), 3: (40, 154), 4: (118, 174)}[stage]
+        w = 32
+        mid = (top + bottom) / 2
+        blob = (f'<path d="M{100 - w} {top} C{100 - w - 3} {mid} {100 - w + 4} {bottom} 100 {bottom} '
+                f'C{100 + w - 4} {bottom} {100 + w + 3} {mid} {100 + w} {top} Z" fill="{mass}"/>'
+                f'<text x="100" y="{bottom - 12}" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="inherit">Khối sa</text>')
+    return f"""<svg viewBox="0 0 200 180" role="img" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M56 130 L56 42 C56 16 144 16 144 42 L144 130" fill="{inside}" stroke="{wall}" stroke-width="4"/>
+{blob}
+<path d="M20 130 L180 130" stroke="{line}" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="22" y="146" font-size="12" fill="{line}" font-family="inherit">cửa mình</text>
+</svg>"""
+
+
+QUIZZES += [
+    dict(slug="gian-tinh-mach-thung-tinh", short="Giãn tĩnh mạch thừng tinh", scale="Có hình minh họa", label="giãn tĩnh mạch thừng tinh",
+         pk="nam-khoa", phrase="có hình minh họa",
+         title="Tự đánh giá giãn tĩnh mạch thừng tinh",
+         who="Nam giới thấy nặng tức bìu, sờ thấy búi tĩnh mạch như búi giun, hoặc đang mong con chưa được.",
+         intro="Đứng trước gương sau khi tắm nước ấm, khi bìu đang chùng. Nhìn và sờ nhẹ vùng phía trên tinh hoàn, nhất là bên trái, nơi hay bị nhất. Sau đó thử nín thở và rặn nhẹ như khi đi cầu rồi sờ lại.",
+         note="Bảng này do phòng khám soạn dựa trên cách phân độ bác sĩ dùng khi khám (Dubin và Amelar), giúp bạn biết có nên đi khám không. Muốn biết chắc cần khám và siêu âm Doppler.",
+         qs=[dict(type="pic", text="Hình nào giống với bìu của bạn nhất khi đứng?", opts=[
+                 ("Không thấy, không sờ thấy gì lạ", 0, svg_varicocele(0), "Hai bên mềm, đều nhau."),
+                 ("Chỉ sờ thấy khi nín thở rặn", 2, svg_varicocele(1), "Đứng yên thì không thấy, rặn mới sờ thấy búi nhỏ."),
+                 ("Sờ thấy ngay khi đứng, không cần rặn", 4, svg_varicocele(2), "Sờ thấy búi mềm như búi giun, nhưng nhìn bên ngoài chưa rõ."),
+                 ("Nhìn thấy rõ búi tĩnh mạch qua da bìu", 6, svg_varicocele(3), "Búi nổi ngoằn ngoèo, bìu bên đó to và chùng hơn.")]),
+             dict(type="check", text="Bạn có gặp những điều sau không? Chọn tất cả những gì đúng, không có thì bỏ qua.", opts=[
+                 ("Nặng tức hoặc đau âm ỉ ở bìu khi đứng lâu, đỡ hơn khi nằm", 1, ""),
+                 ("Đau tăng khi vận động mạnh, chơi thể thao, mang vác", 1, ""),
+                 ("Một bên tinh hoàn nhỏ hơn hoặc mềm hơn bên kia", 2, ""),
+                 ("Vợ chồng quan hệ đều trên 1 năm mà chưa có con", 2, ""),
+                 ("Từng làm tinh dịch đồ và được báo kết quả bất thường", 2, ""),
+                 ("Búi tĩnh mạch chỉ có ở bên phải", 0, "Búi tĩnh mạch chỉ ở bên phải ít gặp, cần khám để loại trừ nguyên nhân khác chèn ép."),
+                 ("Búi mới xuất hiện gần đây ở tuổi trưởng thành, hoặc không xẹp đi khi nằm", 0, "Búi mới xuất hiện hoặc không xẹp khi nằm cần được khám sớm để tìm nguyên nhân.")])],
+         bands=[(0, 1, "Chưa thấy dấu hiệu giãn tĩnh mạch", "Bạn chưa có dấu hiệu rõ. Nếu sau này thấy nặng tức bìu hay búi tĩnh mạch, hãy làm lại bài này.", "nhe"),
+                (2, 6, "Có thể giãn tĩnh mạch thừng tinh", "Giãn tĩnh mạch nhẹ đến vừa thường không nguy hiểm, nhưng nên siêu âm Doppler để biết chính xác mức độ, nhất là khi bạn đang muốn có con.", "vua"),
+                (7, 14, "Nhiều khả năng giãn tĩnh mạch rõ, có ảnh hưởng", "Mức này thường gây khó chịu hoặc có thể ảnh hưởng tinh trùng. Bạn nên khám sớm để siêu âm Doppler, làm tinh dịch đồ khi cần và được tư vấn có nên can thiệp không.", "nang")]),
+    dict(slug="sa-sinh-duc", short="Sa sinh dục (sa tạng chậu)", scale="Có hình minh họa", label="sa sinh dục",
+         pk="nieu-nu", phrase="có hình minh họa",
+         title="Tự đánh giá sa sinh dục (sa tạng chậu)",
+         who="Phụ nữ sau sinh, tuổi trung niên, thấy nặng vùng kín hoặc cảm giác có khối ở cửa mình.",
+         intro="Sa sinh dục là khi bàng quang, tử cung hoặc trực tràng tụt xuống âm đạo do cơ sàn chậu yếu. Bạn có thể tự cảm nhận lúc tắm: ngồi xổm hoặc đứng một chân gác lên ghế, rặn nhẹ rồi để ý xem có khối mềm phồng xuống không.",
+         note="Bảng này do phòng khám soạn dựa trên cách phân độ sa tạng chậu bác sĩ dùng khi khám (POP-Q), giúp bạn biết có nên đi khám không. Muốn biết chắc cần được khám trực tiếp.",
+         qs=[dict(type="pic", text="Khi rặn hoặc cuối ngày, khối phồng của bạn giống hình nào nhất?", opts=[
+                 ("Không cảm thấy khối gì", 0, svg_prolapse(0), "Không nặng, không thấy gì phồng xuống."),
+                 ("Có khối bên trong, chưa tới cửa mình", 2, svg_prolapse(1), "Cảm giác vướng, nặng bên trong, nhìn ngoài không thấy."),
+                 ("Khối xuống tới cửa mình", 4, svg_prolapse(2), "Sờ thấy khối mềm ngay cửa mình khi rặn hay đứng lâu."),
+                 ("Khối lồi ra ngoài khi rặn, nằm thì tự tụt vào", 7, svg_prolapse(3), "Thấy khối hồng lồi ra ngoài, nằm nghỉ thì lên lại."),
+                 ("Khối nằm ngoài gần như suốt ngày", 9, svg_prolapse(4), "Khối luôn ở ngoài, phải đẩy mới vào.")]),
+             dict(type="check", text="Bạn có gặp những điều sau không? Chọn tất cả những gì đúng, không có thì bỏ qua.", opts=[
+                 ("Cảm giác nặng, kéo xuống ở vùng kín, nặng hơn vào cuối ngày", 1, ""),
+                 ("Phải lấy tay đẩy khối lên mới đi tiểu hoặc đi cầu được", 2, ""),
+                 ("Tiểu khó, dòng tiểu yếu, tiểu xong vẫn thấy chưa hết", 1, ""),
+                 ("Són tiểu khi ho, hắt hơi, cười hoặc mang vác", 1, ""),
+                 ("Táo bón, đi cầu xong vẫn thấy chưa hết", 1, ""),
+                 ("Ảnh hưởng đến chuyện vợ chồng", 1, ""),
+                 ("Khối lồi ra bị trầy, loét hoặc chảy máu", 0, "Khối sa bị trầy, loét hay chảy máu cần được khám sớm để chăm sóc và điều trị.")])],
+         bands=[(0, 1, "Chưa thấy dấu hiệu sa sinh dục", "Bạn chưa có dấu hiệu rõ. Tập cơ sàn chậu đều đặn giúp phòng sa, nhất là sau sinh và tuổi mãn kinh.", "nhe"),
+                (2, 6, "Có thể sa sinh dục mức nhẹ đến vừa", "Ở mức này tập cơ sàn chậu đúng cách, có thể kèm vòng nâng, thường giúp cải thiện rõ. Bạn nên khám để biết bộ phận nào bị sa và được hướng dẫn tập đúng.", "vua"),
+                (7, 16, "Nhiều khả năng sa sinh dục mức nặng", "Khối đã ra tới hoặc ra ngoài cửa mình, hoặc gây khó tiểu, khó đi cầu. Bạn nên khám sớm để được đánh giá đầy đủ và chọn cách điều trị: vòng nâng hoặc phẫu thuật khi cần.", "nang")]),
+]
+
 QUIZ_BY_SLUG = {q["slug"]: q for q in QUIZZES}
 # Ba mức khuyến cáo, dùng chung cho mọi bài
 ADVICE = [("nhe", "Theo dõi tại nhà", "Chưa cần đi khám ngay. Làm lại bài sau 1 đến 3 tháng, hoặc sớm hơn nếu thấy nặng lên."),
@@ -1234,24 +1338,40 @@ QUIZ_ALERT = {
     "tuyen-tien-liet": "Không tiểu được, bụng dưới căng đau, sốt cao kèm tiểu buốt hoặc tiểu ra máu: đến cấp cứu ngay, không chờ đặt lịch.",
     "cuong-duong": "Dương vật cương đau kéo dài trên 4 giờ: đến cấp cứu ngay.",
     "son-tieu": "Tiểu ra máu, sốt, đau hông lưng hoặc đột ngột không tiểu được: đến cấp cứu ngay.",
+    "gian-tinh-mach-thung-tinh": "Đau bìu dữ dội, đột ngột, tinh hoàn sưng to hoặc nằm lệch lên cao: đến cấp cứu ngay.",
+    "sa-sinh-duc": "Không tiểu được, hoặc khối sa ra ngoài sưng đau, tím, không đẩy vào được: đến cấp cứu ngay.",
 }
 # Bài viết nào gợi ý bài tự kiểm tra nào
 QUIZ_FOR_ARTICLE = {"tiet-nieu/phi-dai-tuyen-tien-liet": "tuyen-tien-liet",
                     "tiet-nieu/viem-tuyen-tien-liet": "tuyen-tien-liet",
                     "nam-khoa/roi-loan-cuong": "cuong-duong", "nam-khoa/xuat-tinh-som": "xuat-tinh-som",
-                    "nieu-nu/tieu-khong-tu-chu": "son-tieu", "nieu-nu/bang-quang-tang-hoat": "son-tieu"}
+                    "nieu-nu/tieu-khong-tu-chu": "son-tieu", "nieu-nu/bang-quang-tang-hoat": "son-tieu",
+                    "nam-khoa/gian-tinh-mach-thung-tinh": "gian-tinh-mach-thung-tinh", "nam-khoa/vo-sinh-nam": "gian-tinh-mach-thung-tinh",
+                    "nieu-nu/sa-tang-chau": "sa-sinh-duc"}
+
+
+def q_range(item):
+    """Điểm thấp nhất và cao nhất của một câu."""
+    if isinstance(item, dict):
+        vals = [o[1] for o in item["opts"]]
+        return (min(vals), max(vals)) if item["type"] == "pic" else (0, sum(vals))
+    return min(v for _, v in item[1]), max(v for _, v in item[1])
 
 
 def quiz_max(q):
-    return sum(max(v for _, v in opts) for _, opts in q["qs"])
+    return sum(q_range(it)[1] for it in q["qs"])
+
+
+def scale_phrase(q):
+    return q.get("phrase") or f"theo thang {q['scale']}"
 
 
 def quiz_aside(slug, r):
     q = QUIZ_BY_SLUG[slug]
     return (f'<a class="aside-card quiz-aside" href="{r}tu-kiem-tra/{slug}.html">'
             f'<p class="aside-title">Tự kiểm tra trong 2 phút</p>'
-            f'<p class="aside-text">{len(q["qs"])} câu hỏi theo thang {q["scale"]}. Kết quả tính ngay trên máy bạn, không gửi đi đâu.</p>'
-            f'<span class="link-strong">Làm bài {q["scale"]}</span></a>')
+            f'<p class="aside-text">{len(q["qs"])} câu hỏi, {scale_phrase(q)}. Kết quả tính ngay trên máy bạn, không gửi đi đâu.</p>'
+            f'<span class="link-strong">Làm bài tự kiểm tra</span></a>')
 
 
 def quiz_pages():
@@ -1265,9 +1385,25 @@ def quiz_pages():
                      f'<span class="qc-meta">{n} câu, khoảng 2 phút</span></a>')
         fs = []
         total = len(q["qs"])
-        qmin = sum(min(v for _, v in opts) for _, opts in q["qs"])
+        qmin = sum(q_range(it)[0] for it in q["qs"])
         qmax = quiz_max(q)
-        for i, (text, opts) in enumerate(q["qs"], 1):
+        need = sum(1 for it in q["qs"] if not (isinstance(it, dict) and it["type"] == "check"))
+        for i, item in enumerate(q["qs"], 1):
+            if isinstance(item, dict) and item["type"] == "pic":
+                o = "".join(f'<label class="q-opt q-pic-opt"><input type="radio" name="q{i}" value="{v}" required><span>'
+                            f'<span class="pic">{svg}</span><span class="pic-t"><i aria-hidden="true"></i><b>{html.escape(t)}</b></span>'
+                            f'<small>{html.escape(d)}</small></span></label>' for t, v, svg, d in item["opts"])
+                fs.append(f'<fieldset class="q q-pic" data-score><legend><span class="q-n">Câu {i} trên {total}</span>{html.escape(item["text"])}</legend>'
+                          f'<div class="q-opts q-pics">{o}</div></fieldset>')
+                continue
+            if isinstance(item, dict) and item["type"] == "check":
+                o = "".join(f'<label class="q-opt q-check"><input type="checkbox" name="c{i}" value="{v}"'
+                            f'{f" data-flag={chr(34)}{html.escape(fl)}{chr(34)}" if fl else ""} data-label="{html.escape(t)}"><span><i aria-hidden="true"></i>{html.escape(t)}</span></label>'
+                            for t, v, fl in item["opts"])
+                fs.append(f'<fieldset class="q q-checks" data-score-check><legend><span class="q-n">Câu {i} trên {total}</span>{html.escape(item["text"])}</legend>'
+                          f'<div class="q-opts">{o}</div></fieldset>')
+                continue
+            text, opts = item
             scale_cls = " q-scale" if len(opts) > 7 else ""
             o = "".join(f'<label class="q-opt"><input type="radio" name="q{i}" value="{v}" required><span><i aria-hidden="true"></i>{html.escape(t)}</span></label>'
                         for t, v in opts)
@@ -1303,11 +1439,12 @@ def quiz_pages():
 <header class="quiz-head">
 <h1 class="display-2">{html.escape(q["title"])}</h1>
 <p class="page-intro">{q["intro"]}</p>
-<ul class="quiz-how"><li>{total} câu tính điểm, mỗi câu chọn <b>một</b> đáp án đúng nhất với bạn.</li><li>Xong bấm <b>Xem kết quả</b> để biết điểm và nên làm gì tiếp.</li></ul>
+{f'<p class="quiz-note">{html.escape(q["note"])}</p>' if q.get("note") else ""}
+<ul class="quiz-how"><li>{"Câu có hình: chọn hình giống bạn nhất. Câu đánh dấu: chọn tất cả những gì đúng." if need < total else f"{total} câu tính điểm, mỗi câu chọn <b>một</b> đáp án đúng nhất với bạn."}</li><li>Xong bấm <b>Xem kết quả</b> để biết điểm và nên làm gì tiếp.</li></ul>
 <p class="quiz-private">{ICON_LOCK}Câu trả lời chỉ được tính trên điện thoại hay máy tính của bạn, không gửi đi đâu và không lưu lại.</p>
 </header>
-<form class="quiz" data-quiz="{q["slug"]}" data-scale="{q["scale"]}" data-min="{qmin}" data-max="{qmax}" data-bands='{html.escape(bands, quote=True)}' data-dv="{pk["dv"]}" novalidate>
-<div class="q-progress" aria-live="polite"><p><b data-qp-n>0</b> trên {total} câu đã trả lời</p><span class="qp-bar"><i data-qp-fill></i></span></div>
+<form class="quiz" data-quiz="{q["slug"]}" data-scale="{q.get("label", q["scale"])}" data-min="{qmin}" data-max="{qmax}" data-bands='{html.escape(bands, quote=True)}' data-dv="{pk["dv"]}" novalidate>
+<div class="q-progress" aria-live="polite"><p><b data-qp-n>0</b> trên {need} câu bắt buộc đã trả lời</p><span class="qp-bar"><i data-qp-fill></i></span></div>
 {"".join(fs)}
 <p class="err" data-quiz-err hidden>Bạn còn câu chưa trả lời. Câu đó đã được viền đỏ.</p>
 <button class="btn btn-primary btn-lg q-submit" type="submit">Xem kết quả</button>
@@ -1341,7 +1478,7 @@ def quiz_pages():
 </section>
 """
         page(f"tu-kiem-tra/{q['slug']}.html", q["title"],
-             f"{q['short']}: {len(q['qs'])} câu hỏi theo thang {q['scale']}, có kết quả ngay. Không cần để lại tên hay số điện thoại.",
+             f"{q['short']}: {len(q['qs'])} câu hỏi, {scale_phrase(q)}, có kết quả ngay. Không cần để lại tên hay số điện thoại.",
              body, active="tu-kiem-tra")
     body = f"""
 <section class="wrap page-hero">

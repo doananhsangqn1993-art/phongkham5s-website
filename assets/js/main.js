@@ -94,14 +94,22 @@
       });
       if (miss) { err.hidden = false; miss.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); return; }
       err.hidden = true;
+      /* Câu đánh dấu: cộng điểm từng mục đã chọn; mục có data-flag là dấu hiệu cần khám sớm */
+      var ticked = [].slice.call(qf.querySelectorAll("fieldset[data-score-check] input:checked"));
+      var flags = [];
+      ticked.forEach(function (x) {
+        score += Number(x.value);
+        if (x.getAttribute("data-flag")) flags.push(x.getAttribute("data-flag"));
+      });
       var b = bands.filter(function (x) { return score >= x[0] && score <= x[1]; })[0] || bands[bands.length - 1];
+      var level = flags.length ? "nang" : b[4];
       box.querySelector("[data-qr-score]").textContent = score;
       box.querySelector("[data-qr-title]").textContent = b[2];
       box.querySelector("[data-qr-text]").textContent = b[3];
-      box.setAttribute("data-level", b[4]);
+      box.setAttribute("data-level", level);
       var mark = box.querySelector("[data-qr-mark]");
       if (mark) mark.style.left = ((score - min + 0.5) / (max - min + 1) * 100) + "%";
-      box.querySelectorAll("[data-adv]").forEach(function (li) { li.classList.toggle("is-current", li.getAttribute("data-adv") === b[4]); });
+      box.querySelectorAll("[data-adv]").forEach(function (li) { li.classList.toggle("is-current", li.getAttribute("data-adv") === level); });
       var luc = [].map.call(qf.querySelectorAll('input[name="luc"]:checked'), function (x) { return x.value; });
       var extra = box.querySelector("[data-qr-extra]");
       var hint = "";
@@ -112,9 +120,12 @@
           : stress ? "Bạn bị rỉ khi ho, hắt hơi, vận động, gợi ý són tiểu do gắng sức."
           : urge ? "Bạn bị rỉ khi chưa kịp vào nhà vệ sinh, gợi ý són tiểu do tiểu gấp." : "";
       }
+      if (flags.length) hint = (hint ? hint + " " : "") + "Cần lưu ý: " + flags.join(" ");
       extra.textContent = hint; extra.hidden = !hint;
+      extra.classList.toggle("is-flag", flags.length > 0);
       last = "Kết quả tự kiểm tra " + scaleName + ": " + score + "/" + max + " điểm, " + b[2].toLowerCase() + "." +
         (luc.length ? " Rỉ nước tiểu khi: " + luc.join(", ").toLowerCase() + "." : "") +
+        (ticked.length ? " Có: " + ticked.map(function (x) { return x.getAttribute("data-label"); }).join("; ").toLowerCase() + "." : "") +
         " Nhờ bác sĩ tư vấn giúp.";
       qf.hidden = true; box.hidden = false;
       box.querySelector("[data-qr-copied]").hidden = true;
