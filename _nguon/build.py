@@ -610,6 +610,23 @@ def overview_page(key, info, chung, arts):
 
 # ---------------------------------------------------------------- trang chủ
 
+# Ảnh thật của bác sĩ khi làm việc. Phần cơ thể và thông tin người bệnh đã được cắt hoặc làm mờ.
+WORK_PHOTOS = [
+    ("bs-vi-phau-2.jpg", 1280, 740, "Vi phẫu dưới kính hiển vi phẫu thuật cùng ê-kíp phòng mổ"),
+    ("bs-phong-mo.jpg", 640, 800, "Bác sĩ Đoàn Anh Sang trong phòng mổ"),
+    ("bs-thu-thuat.jpg", 900, 889, "Trực tiếp làm thủ thuật tiết niệu, nam khoa"),
+    ("bs-vi-phau.jpg", 900, 881, "Phẫu thuật qua kính hiển vi phóng đại"),
+]
+
+
+def work_gallery(r, n=3, cls="work-grid"):
+    figs = "".join(
+        f'<figure class="work-fig"><img src="{r}assets/img/{f}" width="{w}" height="{h}" loading="lazy" alt="{html.escape(c)}">'
+        f'<figcaption>{html.escape(c)}</figcaption></figure>'
+        for f, w, h, c in WORK_PHOTOS[:n] if (ROOT / "assets/img" / f).exists())
+    return f'<div class="{cls}">{figs}</div>' if figs else ""
+
+
 def home(chung):
     r = ""
     zx = NEWTAB
@@ -743,6 +760,10 @@ def home(chung):
 <blockquote class="doctor-quote">"Nhiều người bệnh đến gặp tôi sau vài năm chịu đựng vì ngại. Tôi muốn ai ra về cũng biết rõ mình bị gì và có những lựa chọn nào."</blockquote>
 <div class="btn-row"><a class="btn btn-dark" href="dat-lich.html">Đặt lịch với bác sĩ</a><a class="btn btn-soft" href="bac-si.html">Xem hồ sơ bác sĩ</a></div>
 </div>
+</div>
+<div class="work">
+<div class="row-head"><h2 class="h3">Bác sĩ trực tiếp phẫu thuật, không chỉ khám</h2><p>Ảnh thật của bác sĩ trong phòng mổ. Phần người bệnh đã được cắt bỏ để giữ riêng tư.</p></div>
+{work_gallery("")}
 </div>
 </div>
 </section>
@@ -914,6 +935,10 @@ def bac_si(chung):
 </div>
 </section>
 <section class="wrap prose-page"><div class="prose">{"".join(parts)}</div></section>
+<section class="wrap work work-page">
+<div class="row-head"><h2 class="h2">Hình ảnh làm việc</h2><p>Ảnh thật trong phòng mổ và phòng thủ thuật. Phần người bệnh đã được cắt bỏ hoặc làm mờ để giữ riêng tư.</p></div>
+{work_gallery("", 4, "work-grid work-grid-4")}
+</section>
 """
     page("bac-si.html", rep(seo[0]), rep(seo[1]), body, active="bac-si", schema=physician_schema(name, role))
 
@@ -1568,7 +1593,7 @@ def khu_vuc():
 def ask_form():
     opts = "".join(f'<option>{v["name"]}</option>' for v in PHAN_KHU.values())
     return f"""
-<section class="wrap block ask" id="hoi-an-danh">
+<section class="wrap block ask-anon" id="hoi-an-danh">
 <div class="ask-side">
 <h2 class="h2">Hỏi bác sĩ, không cần xưng tên</h2>
 <p>Viết điều bạn đang băn khoăn. Câu hỏi hay sẽ được bác sĩ trả lời công khai trên trang này, đã bỏ mọi chi tiết có thể nhận ra bạn. Muốn nhận trả lời riêng thì để lại số Zalo.</p>
