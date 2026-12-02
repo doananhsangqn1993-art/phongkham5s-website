@@ -1225,6 +1225,16 @@ QUIZZES = [
                 (19, 21, "Són tiểu mức rất nặng", "Bạn nên khám sớm để được đánh giá đầy đủ và chọn cách điều trị phù hợp. Không cần chịu đựng thêm.", "nang")]),
 ]
 QUIZ_BY_SLUG = {q["slug"]: q for q in QUIZZES}
+# Ba mức khuyến cáo, dùng chung cho mọi bài
+ADVICE = [("nhe", "Theo dõi tại nhà", "Chưa cần đi khám ngay. Làm lại bài sau 1 đến 3 tháng, hoặc sớm hơn nếu thấy nặng lên."),
+          ("vua", "Nên đi khám", "Đặt lịch khám trong 2 đến 4 tuần tới để tìm nguyên nhân và điều trị sớm."),
+          ("nang", "Nên khám sớm", "Đặt lịch khám ngay trong tuần này. Không nên tự mua thuốc dùng.")]
+# Dấu hiệu cần đi cấp cứu, hiện cùng kết quả
+QUIZ_ALERT = {
+    "tuyen-tien-liet": "Không tiểu được, bụng dưới căng đau, sốt cao kèm tiểu buốt hoặc tiểu ra máu: đến cấp cứu ngay, không chờ đặt lịch.",
+    "cuong-duong": "Dương vật cương đau kéo dài trên 4 giờ: đến cấp cứu ngay.",
+    "son-tieu": "Tiểu ra máu, sốt, đau hông lưng hoặc đột ngột không tiểu được: đến cấp cứu ngay.",
+}
 # Bài viết nào gợi ý bài tự kiểm tra nào
 QUIZ_FOR_ARTICLE = {"tiet-nieu/phi-dai-tuyen-tien-liet": "tuyen-tien-liet",
                     "tiet-nieu/viem-tuyen-tien-liet": "tuyen-tien-liet",
@@ -1255,22 +1265,37 @@ def quiz_pages():
                      f'<span class="qc-meta">{n} câu, khoảng 2 phút</span></a>')
         fs = []
         total = len(q["qs"])
+        qmin = sum(min(v for _, v in opts) for _, opts in q["qs"])
+        qmax = quiz_max(q)
         for i, (text, opts) in enumerate(q["qs"], 1):
             scale_cls = " q-scale" if len(opts) > 7 else ""
-            o = "".join(f'<label class="q-opt"><input type="radio" name="q{i}" value="{v}" required><span>{html.escape(t)}</span></label>'
+            o = "".join(f'<label class="q-opt"><input type="radio" name="q{i}" value="{v}" required><span><i aria-hidden="true"></i>{html.escape(t)}</span></label>'
                         for t, v in opts)
-            ends = ('<p class="q-ends"><span>Không ảnh hưởng</span><span>Rất nhiều</span></p>' if scale_cls else "")
-            fs.append(f'<fieldset class="q" data-score><legend><span class="q-n">Câu {i}/{total}</span>{html.escape(text)}</legend>'
+            ends = ('<p class="q-ends"><span>0: không ảnh hưởng</span><span>10: rất nhiều</span></p>' if scale_cls else "")
+            fs.append(f'<fieldset class="q" data-score><legend><span class="q-n">Câu {i} trên {total}</span>{html.escape(text)}</legend>'
                       f'<div class="q-opts{scale_cls}">{o}</div>{ends}</fieldset>')
         if q.get("multi"):
             t, opts = q["multi"]
-            o = "".join(f'<label class="q-opt q-check"><input type="checkbox" name="luc" value="{html.escape(x)}"><span>{html.escape(x)}</span></label>' for x in opts)
-            fs.append(f'<fieldset class="q q-free"><legend><span class="q-n">Thêm, không tính điểm</span>{html.escape(t)}</legend><div class="q-opts">{o}</div></fieldset>')
+            o = "".join(f'<label class="q-opt q-check"><input type="checkbox" name="luc" value="{html.escape(x)}"><span><i aria-hidden="true"></i>{html.escape(x)}</span></label>' for x in opts)
+            fs.append(f'<fieldset class="q q-free"><legend><span class="q-n">Câu thêm, không tính điểm, có thể bỏ qua</span>{html.escape(t)}</legend><div class="q-opts">{o}</div></fieldset>')
         if q.get("extra"):
             t, opts = q["extra"]
-            o = "".join(f'<label class="q-opt"><input type="radio" name="qol" value="{v}"><span>{html.escape(x)}</span></label>' for x, v in opts)
-            fs.append(f'<fieldset class="q q-free"><legend><span class="q-n">Thêm, không tính điểm</span>{html.escape(t)}</legend><div class="q-opts">{o}</div></fieldset>')
+            o = "".join(f'<label class="q-opt"><input type="radio" name="qol" value="{v}"><span><i aria-hidden="true"></i>{html.escape(x)}</span></label>' for x, v in opts)
+            fs.append(f'<fieldset class="q q-free"><legend><span class="q-n">Câu thêm, không tính điểm, có thể bỏ qua</span>{html.escape(t)}</legend><div class="q-opts">{o}</div></fieldset>')
         bands = json.dumps([[a, b, t, d, lv] for a, b, t, d, lv in q["bands"]], ensure_ascii=False)
+        span = qmax - qmin + 1
+        segs = "".join(
+            f'<span class="g-seg lv-{lv}" style="flex:{(b - a + 1) / span:.4f}"><em>{a if a == b else f"{a}–{b}"}</em></span>'
+            for a, b, t, d, lv in sorted(q["bands"]))
+        legend = "".join(
+            f'<li class="lv-{lv}"><span class="g-dot"></span><b>{a if a == b else f"{a}–{b}"}</b> {html.escape(t)}</li>'
+            for a, b, t, d, lv in sorted(q["bands"]))
+        steps = "".join(
+            f'<li class="adv lv-{k}" data-adv="{k}"><span class="adv-n">{n}</span><div><p class="adv-t">{html.escape(t)}'
+            f'<span class="adv-you">Bạn đang ở mức này</span></p><p class="adv-d">{html.escape(d)}</p></div></li>'
+            for n, (k, t, d) in enumerate(ADVICE, 1))
+        alert = QUIZ_ALERT.get(q["slug"], "")
+        alert_html = f'<p class="qr-alert"><b>Đi cấp cứu ngay nếu:</b> {html.escape(alert.split(": ", 1)[0])}.</p>' if alert else ""
         others = "".join(f'<li><a href="{o["slug"]}.html">{o["short"]} ({o["scale"]})</a></li>' for o in QUIZZES if o is not q)
         body = f"""
 <div class="wrap"><nav class="crumbs" aria-label="Vị trí trang"><a href="../index.html">Trang chủ</a><span aria-hidden="true">/</span><a href="./">Tự kiểm tra</a></nav></div>
@@ -1278,26 +1303,38 @@ def quiz_pages():
 <header class="quiz-head">
 <h1 class="display-2">{html.escape(q["title"])}</h1>
 <p class="page-intro">{q["intro"]}</p>
+<ul class="quiz-how"><li>{total} câu tính điểm, mỗi câu chọn <b>một</b> đáp án đúng nhất với bạn.</li><li>Xong bấm <b>Xem kết quả</b> để biết điểm và nên làm gì tiếp.</li></ul>
 <p class="quiz-private">{ICON_LOCK}Câu trả lời chỉ được tính trên điện thoại hay máy tính của bạn, không gửi đi đâu và không lưu lại.</p>
 </header>
-<form class="quiz" data-quiz="{q["slug"]}" data-scale="{q["scale"]}" data-max="{quiz_max(q)}" data-bands='{html.escape(bands, quote=True)}' data-dv="{pk["dv"]}" novalidate>
+<form class="quiz" data-quiz="{q["slug"]}" data-scale="{q["scale"]}" data-min="{qmin}" data-max="{qmax}" data-bands='{html.escape(bands, quote=True)}' data-dv="{pk["dv"]}" novalidate>
+<div class="q-progress" aria-live="polite"><p><b data-qp-n>0</b> trên {total} câu đã trả lời</p><span class="qp-bar"><i data-qp-fill></i></span></div>
 {"".join(fs)}
-<p class="err" data-quiz-err hidden>Bạn còn câu chưa trả lời. Câu đó đã được đánh dấu.</p>
-<button class="btn btn-primary btn-lg" type="submit">Xem kết quả</button>
+<p class="err" data-quiz-err hidden>Bạn còn câu chưa trả lời. Câu đó đã được viền đỏ.</p>
+<button class="btn btn-primary btn-lg q-submit" type="submit">Xem kết quả</button>
 </form>
 <div class="quiz-result" data-quiz-result hidden tabindex="-1">
-<p class="qr-label">Kết quả của bạn</p>
-<p class="qr-score"><b data-qr-score></b> / {quiz_max(q)} điểm</p>
-<h2 class="h3" data-qr-title></h2>
-<p data-qr-text></p>
+<div class="qr-head">
+<div class="qr-scorebox"><p class="qr-label">Điểm của bạn</p><p class="qr-score"><b data-qr-score></b><span>/ {qmax}</span></p></div>
+<div class="qr-levelbox"><p class="qr-label">Mức độ</p><h2 class="qr-title" data-qr-title></h2></div>
+</div>
+<div class="gauge" aria-hidden="true">
+<div class="g-bar">{segs}<span class="g-mark" data-qr-mark></span></div>
+</div>
+<ul class="g-legend">{legend}</ul>
+<p class="qr-text" data-qr-text></p>
 <p class="qr-extra" data-qr-extra hidden></p>
-<div class="btn-row">
-<a class="btn btn-primary" href="../dat-lich.html?dv={pk["dv"]}">{ICON_CAL}Đặt lịch khám</a>
-<button class="btn btn-zalo" type="button" data-qr-zalo>{ICON_CHAT}Gửi kết quả cho bác sĩ qua Zalo</button>
+<section class="advice" aria-label="Khuyến cáo">
+<h3 class="advice-h">Khuyến cáo cho bạn</h3>
+<ol class="advice-steps">{steps}</ol>
+</section>
+{alert_html}
+<div class="btn-row qr-actions">
+<a class="btn btn-primary btn-lg" href="../dat-lich.html?dv={pk["dv"]}">{ICON_CAL}Đặt lịch khám</a>
+<button class="btn btn-zalo btn-lg" type="button" data-qr-zalo>{ICON_CHAT}Gửi kết quả cho bác sĩ qua Zalo</button>
 </div>
 <p class="qr-copied" data-qr-copied hidden>Đã chép kết quả. Trong Zalo, bạn nhấn giữ ô chat và chọn Dán để gửi.</p>
 <p class="qr-note">Kết quả chỉ để tham khảo, không thay cho chẩn đoán của bác sĩ. Bạn chưa cần mua gói nào: khám lẻ {inline("[số tiền]")}, bác sĩ khám và tư vấn, chỉ làm xét nghiệm khi thật sự cần.</p>
-<button class="link-strong qr-again" type="button" data-qr-again>Làm lại</button>
+<button class="link-strong qr-again" type="button" data-qr-again>Làm lại bài</button>
 </div>
 <aside class="quiz-more"><p class="aside-title">Bài tự kiểm tra khác</p><ul>{others}</ul>
 <p class="aside-text">Đọc thêm: <a href="../{q["pk"]}/">{pk["name"]}</a></p></aside>

@@ -58,10 +58,32 @@
     var bands = JSON.parse(qf.getAttribute("data-bands"));
     var max = Number(qf.getAttribute("data-max"));
     var scaleName = qf.getAttribute("data-scale");
+    var min = Number(qf.getAttribute("data-min") || 0);
+    var scored = [].slice.call(qf.querySelectorAll("fieldset[data-score]"));
+    var progN = qf.querySelector("[data-qp-n]");
+    var progFill = qf.querySelector("[data-qp-fill]");
     var last = "";
+    function progress() {
+      var n = scored.filter(function (fs) { return fs.querySelector("input:checked"); }).length;
+      if (progN) progN.textContent = n;
+      if (progFill) progFill.style.width = (n / scored.length * 100) + "%";
+      return n;
+    }
     qf.addEventListener("change", function (e) {
       var fs = e.target.closest("fieldset");
-      if (fs) fs.classList.remove("is-missing");
+      if (!fs) return;
+      fs.classList.remove("is-missing");
+      fs.classList.toggle("is-done", !!fs.querySelector("input:checked"));
+      var n = progress();
+      if (n === scored.length) err.hidden = true;
+      /* Chọn xong một câu tính điểm thì đưa câu chưa trả lời kế tiếp lên giữa màn hình */
+      if (e.target.type === "radio" && fs.hasAttribute("data-score")) {
+        var next = scored.slice(scored.indexOf(fs) + 1).filter(function (x) { return !x.querySelector("input:checked"); })[0];
+        if (next) setTimeout(function () {
+          var r = next.getBoundingClientRect();
+          if (r.top > window.innerHeight * 0.6 || r.top < 80) next.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+        }, 180);
+      }
     });
     qf.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -77,6 +99,9 @@
       box.querySelector("[data-qr-title]").textContent = b[2];
       box.querySelector("[data-qr-text]").textContent = b[3];
       box.setAttribute("data-level", b[4]);
+      var mark = box.querySelector("[data-qr-mark]");
+      if (mark) mark.style.left = ((score - min + 0.5) / (max - min + 1) * 100) + "%";
+      box.querySelectorAll("[data-adv]").forEach(function (li) { li.classList.toggle("is-current", li.getAttribute("data-adv") === b[4]); });
       var luc = [].map.call(qf.querySelectorAll('input[name="luc"]:checked'), function (x) { return x.value; });
       var extra = box.querySelector("[data-qr-extra]");
       var hint = "";
@@ -94,7 +119,7 @@
       qf.hidden = true; box.hidden = false;
       box.querySelector("[data-qr-copied]").hidden = true;
       box.focus({ preventScroll: true });
-      window.scrollTo({ top: box.getBoundingClientRect().top + window.scrollY - 100, behavior: reduceMotion ? "auto" : "smooth" });
+      box.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
       track("lam_xong_tu_kiem_tra");
     });
     box.querySelector("[data-qr-zalo]").addEventListener("click", function () {
@@ -106,6 +131,8 @@
     });
     box.querySelector("[data-qr-again]").addEventListener("click", function () {
       qf.reset(); qf.hidden = false; box.hidden = true;
+      scored.forEach(function (fs) { fs.classList.remove("is-done", "is-missing"); });
+      progress();
       qf.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     });
   });
