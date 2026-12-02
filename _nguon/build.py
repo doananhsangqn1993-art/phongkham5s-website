@@ -4,6 +4,7 @@
 Chạy từ thư mục gốc của repo:  python3 _nguon/build.py
 Không cần cài thêm thư viện nào, chỉ cần Python 3.8 trở lên.
 """
+import hashlib
 import html
 import json
 import pathlib
@@ -338,6 +339,15 @@ def analytics_head():
             f"gtag('js',new Date());gtag('config','{gid}');</script>")
 
 
+def asset_v(rel):
+    """Số phiên bản theo nội dung tệp. Tệp đổi thì đường dẫn đổi, trình duyệt tải bản mới thay vì dùng bản cũ đã lưu."""
+    if rel == "assets/js/config.js":
+        data = json.dumps(CFG, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    else:
+        data = (ROOT / rel).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.md5(data).hexdigest()[:8]
+
+
 def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None):
     depth = path.count("/")
     r = "../" * depth
@@ -384,7 +394,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/css/style.css">
+<link rel="stylesheet" href="{r}assets/css/style.css?v={asset_v("assets/css/style.css")}">
 {ld_json(schema)}{analytics_head()}
 </head>
 <body class="{body_cls}">
@@ -436,8 +446,8 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 </div>
 </footer>
 {bottom}
-<script src="{r}assets/js/config.js"></script>
-<script src="{r}assets/js/main.js"></script>
+<script src="{r}assets/js/config.js?v={asset_v("assets/js/config.js")}"></script>
+<script src="{r}assets/js/main.js?v={asset_v("assets/js/main.js")}"></script>
 </body>
 </html>
 """
