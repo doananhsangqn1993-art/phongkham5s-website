@@ -832,3 +832,8 @@ a.quiz-aside:hover { color: var(--pine); background: var(--lamp-2); }
 .facade-grid .work-fig img { height: auto; aspect-ratio: 4 / 5; object-position: center; }
 @media (max-width: 900px) { .clinic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .facade-grid { gap: 10px; } .clinic-grid { gap: 10px; } .work-fig figcaption { font-size: 13px; } }
+
+/* Bản đồ cuối trang chủ */
+.fx-map { margin-top: clamp(32px, 5vw, 56px); }
+.fx-map iframe { display: block; width: 100%; height: clamp(280px, 34vw, 420px); border: 0; border-radius: var(--r-l); background: var(--pine-3); }
+.fx .link-strong { color: #fff; text-decoration-color: var(--lamp); }

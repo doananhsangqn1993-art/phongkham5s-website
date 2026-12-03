@@ -647,6 +647,16 @@ def work_gallery(r, n=3, cls="work-grid"):
     return f'<div class="{cls}">{figs}</div>' if figs else ""
 
 
+def map_iframe():
+    """Bản đồ Google nhúng theo địa chỉ, hoặc mã nhúng riêng trong thong-tin.json (ban_do_iframe)."""
+    custom = CFG.get("ban_do_iframe", "").strip()
+    if custom:
+        return custom
+    addr = rep("[địa chỉ]")
+    return (f'<iframe src="https://www.google.com/maps?q={quote(addr)}&amp;hl=vi&amp;z=16&amp;output=embed" '
+            f'title="Bản đồ đường đến {html.escape(CLINIC)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>')
+
+
 def home(chung):
     r = ""
     zx = NEWTAB
@@ -857,9 +867,10 @@ def home(chung):
 <div><dt>Điện thoại và Zalo</dt><dd><a href="{TEL_HREF}">{tel_show}</a></dd></div>
 <div><dt>Giấy phép hoạt động</dt><dd>Số {inline(LICENSE)}, Sở Y tế {inline("[tỉnh/thành]")} cấp</dd></div>
 </dl>
-<a class="link-strong" href="lien-he.html">Xem bản đồ, chỉ đường</a>
+<a class="link-strong" href="https://www.google.com/maps/dir/?api=1&amp;destination={quote(rep("[địa chỉ]"))}" target="_blank" rel="noopener">Chỉ đường từ chỗ bạn</a>
 </div>
 </div>
+<div class="wrap fx-map">{map_iframe()}</div>
 </section>
 """
     page("index.html", rep(seo[0]), rep(seo[1]), body, body_cls="home", schema=clinic_schema())
@@ -1030,8 +1041,7 @@ def lien_he(chung):
     addr = rep("[địa chỉ]")
     maps = "https://www.google.com/maps/search/?api=1&query=" + re.sub(r"\s+", "+", addr)
     if not iframe:
-        iframe = (f'<iframe src="https://www.google.com/maps?q={quote(addr)}&amp;hl=vi&amp;z=16&amp;output=embed" '
-                  f'title="Bản đồ đường đến {html.escape(CLINIC)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>')
+        iframe = map_iframe()
     map_html = f'<div class="map">{iframe}</div>'
     body = f"""
 <section class="wrap contact">
