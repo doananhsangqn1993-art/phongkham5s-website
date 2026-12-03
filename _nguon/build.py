@@ -620,14 +620,14 @@ WORK_PHOTOS = [
 
 
 CLINIC_PHOTOS = [
-    ("pk-mat-tien-dem.jpg", 1000, 1210, "Mặt tiền buổi tối, biển đèn xanh dễ nhận ra từ xa"),
+    ("pk-mat-tien-dem.jpg", 900, 1583, "Mặt tiền buổi tối, biển đèn xanh dễ nhận ra từ xa"),
     ("pk-le-tan.jpg", 960, 1200, "Quầy tiếp đón"),
     ("pk-phong-cho.jpg", 960, 1200, "Khu chờ sạch, thoáng"),
     ("pk-sieu-am.jpg", 960, 1200, "Phòng siêu âm riêng"),
 ]
 FACADE_PHOTOS = [
     ("pk-mat-tien.jpg", 1000, 1095, "Ban ngày: số 128 Đường số 29, ngay cạnh một nhà thuốc"),
-    ("pk-mat-tien-dem.jpg", 1000, 1210, "Buổi tối: biển đèn xanh Thận, Tiết niệu, Nam khoa"),
+    ("pk-mat-tien-dem.jpg", 900, 1583, "Buổi tối: biển đèn xanh Thận, Tiết niệu, Nam khoa"),
 ]
 
 

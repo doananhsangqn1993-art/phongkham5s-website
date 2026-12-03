@@ -837,3 +837,6 @@ a.quiz-aside:hover { color: var(--pine); background: var(--lamp-2); }
 .fx-map { margin-top: clamp(32px, 5vw, 56px); }
 .fx-map iframe { display: block; width: 100%; height: clamp(280px, 34vw, 420px); border: 0; border-radius: var(--r-l); background: var(--pine-3); }
 .fx .link-strong { color: #fff; text-decoration-color: var(--lamp); }
+
+/* Ảnh mặt tiền buổi tối cao hơn khung: giữ phần biển hiệu ở trên */
+.work-fig img[src$="pk-mat-tien-dem.jpg"] { object-position: center 2%; }
