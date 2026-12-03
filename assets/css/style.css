@@ -823,3 +823,12 @@ a.quiz-aside:hover { color: var(--pine); background: var(--lamp-2); }
   .work-grid-4 .work-fig:first-child { grid-column: auto; }
   .work-grid-4 .work-fig img, .work-grid-4 .work-fig:first-child img { height: auto; aspect-ratio: 4 / 3; }
 }
+
+/* Ảnh phòng khám */
+.clinic-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.clinic-grid .work-fig img { height: auto; aspect-ratio: 4 / 5; object-position: center; }
+.facade { margin-top: 0; padding-bottom: clamp(48px, 7vw, 88px); }
+.facade-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 900px; }
+.facade-grid .work-fig img { height: auto; aspect-ratio: 4 / 5; object-position: center; }
+@media (max-width: 900px) { .clinic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .facade-grid { gap: 10px; } .clinic-grid { gap: 10px; } .work-fig figcaption { font-size: 13px; } }

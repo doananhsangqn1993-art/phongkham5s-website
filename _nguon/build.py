@@ -619,6 +619,26 @@ WORK_PHOTOS = [
 ]
 
 
+CLINIC_PHOTOS = [
+    ("pk-mat-tien-dem.jpg", 1000, 1210, "Mặt tiền buổi tối, biển đèn xanh dễ nhận ra từ xa"),
+    ("pk-le-tan.jpg", 960, 1200, "Quầy tiếp đón"),
+    ("pk-phong-cho.jpg", 960, 1200, "Khu chờ sạch, thoáng"),
+    ("pk-sieu-am.jpg", 960, 1200, "Phòng siêu âm riêng"),
+]
+FACADE_PHOTOS = [
+    ("pk-mat-tien.jpg", 1000, 1095, "Ban ngày: số 128 Đường số 29, ngay cạnh một nhà thuốc"),
+    ("pk-mat-tien-dem.jpg", 1000, 1210, "Buổi tối: biển đèn xanh Thận, Tiết niệu, Nam khoa"),
+]
+
+
+def photo_grid(r, photos, cls):
+    figs = "".join(
+        f'<figure class="work-fig"><img src="{r}assets/img/{f}" width="{w}" height="{h}" loading="lazy" alt="{html.escape(c)}">'
+        f'<figcaption>{html.escape(c)}</figcaption></figure>'
+        for f, w, h, c in photos if (ROOT / "assets/img" / f).exists())
+    return f'<div class="{cls}">{figs}</div>' if figs else ""
+
+
 def work_gallery(r, n=3, cls="work-grid"):
     figs = "".join(
         f'<figure class="work-fig"><img src="{r}assets/img/{f}" width="{w}" height="{h}" loading="lazy" alt="{html.escape(c)}">'
@@ -639,11 +659,11 @@ def home(chung):
                 return f"assets/img/{key}.{ext}"
         return ""
 
-    hero_img = img_path("bac-si-2") or img_path("bac-si")
-    split_img = img_path("bac-si") or hero_img
+    hero_img = img_path("pk-bac-si") or img_path("bac-si-2") or img_path("bac-si")
+    split_img = img_path("pk-ban-kham") or img_path("bac-si") or hero_img
     hero_photo = (f'<img src="{hero_img}" alt="{html.escape(doc_name)} tại phòng khám" width="1000" height="1250">'
                   if hero_img else '')
-    split_photo = (f'<img src="{split_img}" alt="Chân dung {html.escape(doc_name)}" width="1000" height="1250" loading="lazy">'
+    split_photo = (f'<img src="{split_img}" alt="{html.escape(doc_name)} tại bàn khám, cạnh máy siêu âm" width="1000" height="1000" loading="lazy">'
                    if split_img else '')
 
     # Gói rẻ nhất để hiện trên thẻ giá ở đầu trang
@@ -790,6 +810,14 @@ def home(chung):
 <div class="cards3">{pr_html}
 <div class="pr pr-dark"><b>Còn băn khoăn điều gì?</b><p>Hỏi trước qua Zalo, không cần xưng tên. Phòng khám trả lời riêng cho bạn.</p><a class="btn btn-primary btn-sm" href="{ZALO_HREF}"{zx}>{ICON_CHAT}Nhắn Zalo</a></div>
 </div>
+</div>
+</section>
+
+<section class="sec" id="phong-kham">
+<div class="wrap">
+<div class="row-head"><h2 class="h2">Phòng khám của chúng tôi</h2><p>Ảnh chụp thật tại {inline("[Tên phòng khám]")}, {inline("[địa chỉ]")}. Mỗi lượt khám chỉ có bác sĩ và bạn trong phòng.</p></div>
+{photo_grid("", CLINIC_PHOTOS, "clinic-grid")}
+<p class="pk-note"><a class="link-strong" href="lien-he.html">Xem bản đồ và cách nhận biết phòng khám</a></p>
 </div>
 </section>
 
@@ -1019,6 +1047,10 @@ def lien_he(chung):
 <p class="note">Tư vấn qua Zalo để hướng dẫn bạn đi khám đúng chuyên khoa. Bác sĩ không chẩn đoán hay kê đơn qua tin nhắn. Nếu bạn đang đau dữ dội, sốt cao hoặc không tiểu được, hãy đến cấp cứu ngay.</p>
 </div>
 {map_html}
+</section>
+<section class="wrap work facade">
+<div class="row-head"><h2 class="h3">Nhận biết phòng khám</h2><p>Tìm biển xanh lá "Thận, Tiết niệu, Nam khoa" trên Đường số 29, ngay cạnh một nhà thuốc.</p></div>
+{photo_grid("", FACADE_PHOTOS, "facade-grid")}
 </section>
 """
     page("lien-he.html", f"Liên hệ, chỉ đường", f"Địa chỉ, giờ khám và số điện thoại của {CLINIC}.", body,
@@ -1571,6 +1603,7 @@ def khu_vuc():
 <p class="page-intro">{CLINIC} ở {html.escape(addr)}. Gần cho người ở {names}. Khám buổi tối đến 21 giờ và cả ngày cuối tuần.</p>
 <div class="btn-row"><a class="btn btn-primary" href="dat-lich.html">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-soft" href="{html.escape(dirs)}" target="_blank" rel="noopener">Chỉ đường từ chỗ bạn</a></div>
 </section>
+<section class="wrap work facade" style="margin-top:0">{photo_grid("", FACADE_PHOTOS, "facade-grid")}</section>
 <section class="wrap areas">{secs}</section>
 <section class="wrap block area-facts">
 <div class="note"><p><b>Tên địa danh:</b> từ ngày 1/7/2025 TP.HCM không còn cấp quận. Trang này vẫn dùng tên quận cũ cho dễ hình dung.</p></div>
