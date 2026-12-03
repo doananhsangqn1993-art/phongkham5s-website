@@ -659,11 +659,11 @@ def home(chung):
                 return f"assets/img/{key}.{ext}"
         return ""
 
-    hero_img = img_path("pk-bac-si") or img_path("bac-si-2") or img_path("bac-si")
-    split_img = img_path("pk-ban-kham") or img_path("bac-si") or hero_img
+    hero_img = img_path("bac-si-2") or img_path("bac-si")
+    split_img = img_path("bac-si") or hero_img
     hero_photo = (f'<img src="{hero_img}" alt="{html.escape(doc_name)} tại phòng khám" width="1000" height="1250">'
                   if hero_img else '')
-    split_photo = (f'<img src="{split_img}" alt="{html.escape(doc_name)} tại bàn khám, cạnh máy siêu âm" width="1000" height="1000" loading="lazy">'
+    split_photo = (f'<img src="{split_img}" alt="Chân dung {html.escape(doc_name)}" width="1000" height="1250" loading="lazy">'
                    if split_img else '')
 
     # Gói rẻ nhất để hiện trên thẻ giá ở đầu trang
