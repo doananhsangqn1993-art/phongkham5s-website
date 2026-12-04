@@ -6,6 +6,8 @@
   "form_endpoint": "",
   "_google_calendar": "Địa chỉ ứng dụng web Google Apps Script (dạng https://script.google.com/macros/s/.../exec). Có địa chỉ này thì lịch đặt tự vào Google Calendar. Xem README.",
   "google_calendar_url": "",
+  "_crm": "Địa chỉ app CRM (dạng https://phongkham5s-crm.<tên>.workers.dev). Có địa chỉ này thì mọi trang có khung chat tư vấn. Muốn lịch đặt và câu hỏi vào app, điền thêm google_calendar_url là địa chỉ này cộng /api/site.",
+  "crm_url": "",
   "phut_moi_luot": 30,
   "ten_mien": "https://tietnieu5s.com",
   "_ga4": "Mã đo lường Google Analytics 4, dạng G-XXXXXXXXXX. Để trống thì website không gắn công cụ đo lường nào.",

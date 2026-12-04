@@ -340,6 +340,14 @@ def analytics_head():
             f"gtag('js',new Date());gtag('config','{gid}');</script>")
 
 
+def crm_widget():
+    """Khung chat tư vấn của app CRM (repo phongkham5s-appCRM). Chỉ gắn khi đã điền crm_url trong thong-tin.json."""
+    url = CFG.get("crm_url", "").strip().rstrip("/")
+    if not re.fullmatch(r"https://[A-Za-z0-9.-]+(:\d+)?", url):
+        return ""
+    return f'\n<script src="{url}/widget.js" defer></script>'
+
+
 def asset_v(rel):
     """Số phiên bản theo nội dung tệp. Tệp đổi thì đường dẫn đổi, trình duyệt tải bản mới thay vì dùng bản cũ đã lưu."""
     if rel == "assets/js/config.js":
@@ -448,7 +456,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 </footer>
 {bottom}
 <script src="{r}assets/js/config.js?v={asset_v("assets/js/config.js")}"></script>
-<script src="{r}assets/js/main.js?v={asset_v("assets/js/main.js")}"></script>
+<script src="{r}assets/js/main.js?v={asset_v("assets/js/main.js")}"></script>{crm_widget()}
 </body>
 </html>
 """
