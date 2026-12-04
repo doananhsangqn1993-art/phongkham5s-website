@@ -4,7 +4,7 @@ window.SITE = {
   "telDisplay": "0343 063 063",
   "zalo": "https://zalo.me/0343063063",
   "formEndpoint": "",
-  "calendarEndpoint": "",
+  "calendarEndpoint": "https://phongkham5s-appcrm.doananhsangqn1993.workers.dev/api/site",
   "slotMinutes": 30,
   "clinic": "Phòng khám 5S",
   "address": "128 đường 29, Phường An Lạc, TP Hồ Chí Minh",
