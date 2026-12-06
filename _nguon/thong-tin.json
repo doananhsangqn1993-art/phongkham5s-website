@@ -23,6 +23,8 @@
     ]
   ],
   "giay_phep": "12880/HCM-GPHĐ",
+  "_moc_dia_chi": "Mốc dễ tìm, hiện dưới địa chỉ ở chân trang, trang Liên hệ, trang chủ, trang Khu vực.",
+  "moc_dia_chi": "Cách đường Tên Lửa 50m. Tên cũ: phường Bình Trị Đông B, quận Bình Tân.",
   "_khung_gio": "Khung giờ nhận đặt lịch. khung_gio dùng cho ngày thường, khung_gio_cuoi_tuan cho các ngày trong ngay_cuoi_tuan (0 là Chủ nhật, 6 là thứ Bảy).",
   "khung_gio": [
     "16:30",

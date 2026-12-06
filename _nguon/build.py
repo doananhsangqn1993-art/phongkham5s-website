@@ -138,6 +138,8 @@ ZALO_HREF = ZALO or "#zalo"
 NEWTAB = ' target="_blank" rel="noopener"' if ZALO else ""
 TEL_SHOW = rep(CFG.get("dien_thoai_hien_thi", "[số điện thoại]"))
 CLINIC = rep("[Tên phòng khám]")
+LANDMARK = CFG.get("moc_dia_chi", "").strip()
+LANDMARK_HTML = f'<br><span class="addr-note">{html.escape(LANDMARK)}</span>' if LANDMARK else ""
 HOURS = CFG.get("gio_kham") or [["Ngày thường", "[giờ]"], ["Cuối tuần", "[giờ]"]]
 LICENSE = CFG.get("giay_phep", "").strip() or "[số]"
 HOURS_LINES = "<br>".join(f"{inline(a)}: {inline(b)}" for a, b in HOURS)
@@ -442,7 +444,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 <div class="f-col f-main">
 <img class="f-logo" src="{r}assets/img/logo.jpg" width="120" height="120" alt="Logo {html.escape(CLINIC)}" loading="lazy">
 <p class="f-name">{inline("[Tên phòng khám]")}</p>
-<p>{inline("[Địa chỉ]")}.</p>
+<p>{inline("[Địa chỉ]")}.{f" {html.escape(LANDMARK)}" if LANDMARK else ""}</p>
 <p>{HOURS_TEXT}.</p>
 <p>Điện thoại và Zalo: <a href="{TEL_HREF}">{inline(TEL_SHOW)}</a></p>
 <div class="f-contact"><a class="btn btn-primary btn-sm" href="{r}dat-lich.html">Đặt lịch khám</a><a class="btn btn-zalo btn-sm" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Nhắn Zalo</a></div>
@@ -926,7 +928,7 @@ def home(chung):
 </div>
 <div class="visit">
 <dl>
-<div><dt>Địa chỉ</dt><dd>{inline("[địa chỉ]")}</dd></div>
+<div><dt>Địa chỉ</dt><dd>{inline("[địa chỉ]")}{LANDMARK_HTML}</dd></div>
 <div><dt>Giờ khám</dt><dd>{HOURS_LINES}</dd></div>
 <div><dt>Điện thoại và Zalo</dt><dd><a href="{TEL_HREF}">{tel_show}</a></dd></div>
 <div><dt>Giấy phép hoạt động</dt><dd>Số {inline(LICENSE)}, Sở Y tế {inline("[tỉnh/thành]")} cấp</dd></div>
@@ -1112,7 +1114,7 @@ def lien_he(chung):
 <div class="contact-text">
 <h1 class="display-2">Ghé phòng khám</h1>
 <dl class="contact-list">
-<div><dt>Địa chỉ</dt><dd>{inline("[địa chỉ]")}</dd></div>
+<div><dt>Địa chỉ</dt><dd>{inline("[địa chỉ]")}{LANDMARK_HTML}</dd></div>
 <div><dt>Giờ khám</dt><dd>{HOURS_LINES}</dd></div>
 <div><dt>Điện thoại và Zalo</dt><dd><a href="{TEL_HREF}">{inline(TEL_SHOW)}</a></dd></div>
 </dl>
@@ -1678,7 +1680,7 @@ def khu_vuc():
     body = f"""
 <section class="wrap page-hero">
 <h1 class="display-2">Khám tiết niệu, nam khoa gần Bình Tân</h1>
-<p class="page-intro">{CLINIC} ở {html.escape(addr)}. Gần cho người ở {names}. Khám buổi tối đến 21 giờ và cả ngày cuối tuần.</p>
+<p class="page-intro">{CLINIC} ở {html.escape(addr)}, {html.escape(LANDMARK[0].lower() + LANDMARK[1:]) if LANDMARK else ""} Gần cho người ở {names}. Khám buổi tối đến 21 giờ và cả ngày cuối tuần.</p>
 <div class="btn-row"><a class="btn btn-primary" href="dat-lich.html">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-soft" href="{html.escape(dirs)}" target="_blank" rel="noopener">Chỉ đường từ chỗ bạn</a></div>
 </section>
 <section class="wrap work facade" style="margin-top:0">{photo_grid("", FACADE_PHOTOS, "facade-grid")}</section>
