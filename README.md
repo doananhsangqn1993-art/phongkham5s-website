@@ -146,3 +146,14 @@ Nếu có tên miền như `phongkham.vn`: vào Settings > Pages, mục **Custom
 - **Đồng ý xử lý dữ liệu** ở form đặt lịch và trang `chinh-sach-bao-mat.html`, theo Nghị định 13/2023/NĐ-CP.
 - **Google Analytics 4**: điền `ga4_id` (dạng G-XXXXXXXXXX) rồi chạy lại `build.py`. Website đếm các sự kiện `bam_goi`, `bam_zalo`, `bam_dat_lich`, `dat_lich_xong`, `lam_xong_tu_kiem_tra`, `gui_cau_hoi`, và không gửi tên, số điện thoại hay điểm tự kiểm tra.
 - **`.htaccess`**: trên Hostinger, chặn truy cập vào `_nguon/`, `README.md`.
+
+## Bài viết chuẩn SEO
+
+Mỗi bài trong `_nguon/noi-dung/*.md` có thể thêm các dòng sau, ngay dưới dòng `Tiêu đề trang:`:
+
+- `Tiêu đề SEO:` là tiêu đề hiện trên Google, nên dài khoảng 40 đến 55 ký tự và chứa từ khóa chính.
+- `Mô tả:` là đoạn mô tả hiện dưới tiêu đề trên Google, dài khoảng 120 đến 155 ký tự.
+- `Duyệt: chờ bác sĩ` dùng cho bài chưa được bác sĩ đọc lại. Khi còn dòng này, trang không ghi "Bài viết được bác sĩ kiểm duyệt". Bác sĩ đọc xong thì **xóa dòng này** rồi chạy lại `build.py`.
+- Mục `### Câu hỏi thường gặp`, với câu hỏi in đậm `**...?**` và câu trả lời ở đoạn ngay sau, sẽ tự tạo dữ liệu FAQ cho Google.
+
+Muốn thêm bài mới: viết thêm một mục `## Tên bài` ở cuối tệp chuyên khoa, rồi thêm đường dẫn (slug) vào cuối danh sách `slugs` của chuyên khoa đó trong `PHAN_KHU` ở `build.py`. Thứ tự slug phải đúng thứ tự bài trong tệp.

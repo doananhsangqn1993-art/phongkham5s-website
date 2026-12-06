@@ -6,6 +6,10 @@ Mỗi bài là một trang riêng trên website, khoảng 400 đến 500 từ. C
 
 Tiêu đề trang: Són tiểu khi ho, khi cười, khi chạy: không phải cái giá bắt buộc sau sinh con
 
+Tiêu đề SEO: Tiểu không tự chủ, són tiểu ở phụ nữ
+
+Mô tả: Són tiểu khi ho, hắt hơi hay tiểu gấp không kịp đều điều trị được. Xác định loại són tiểu, tập sàn chậu đúng, có nhân viên nữ đi cùng.
+
 Chị không dám cười lớn. Mỗi lần hắt hơi là mỗi lần thót tim. Chị bỏ lớp aerobic, ngại đi chơi xa, túi xách lúc nào cũng có sẵn băng vệ sinh. Có chị vừa buồn tiểu đã phải chạy ngay, đôi khi không kịp.
 
 Nhiều chị nghĩ đây là chuyện bình thường sau sinh, hoặc là tuổi tác, nên chịu đựng nhiều năm và không nói với ai, kể cả bác sĩ. Thật ra tiểu không tự chủ rất hay gặp và có nhiều cách cải thiện, phần lớn không cần mổ.
@@ -42,6 +46,10 @@ Nút: Đặt lịch khám niệu nữ · Hỏi kín qua Zalo
 
 Tiêu đề trang: Đi đâu cũng phải tìm nhà vệ sinh trước: bàng quang của chị đang "làm việc quá sức"
 
+Tiêu đề SEO: Bàng quang tăng hoạt: tiểu gấp, tiểu nhiều lần
+
+Mô tả: Mắc tiểu gấp, đi tiểu nhiều lần cả ngày lẫn đêm có thể do bàng quang tăng hoạt. Nguyên nhân, tập luyện bàng quang và điều trị.
+
 Chị vừa đi tiểu xong, nửa tiếng sau lại buồn. Cảm giác buồn tiểu đến rất gấp, phải bỏ dở việc đang làm mà chạy. Đi họp, đi xe khách, đi chợ, việc đầu tiên là xem nhà vệ sinh ở đâu. Ban đêm thức dậy hai ba lần, sáng ra mệt rũ.
 
 Chị đã thử uống ít nước, đã uống thuốc viêm đường tiểu, nhưng xét nghiệm lại không thấy vi khuẩn. Có thể chị đang bị bàng quang tăng hoạt.
@@ -73,6 +81,10 @@ Nút: Đặt lịch khám · Tải mẫu nhật ký đi tiểu
 ## Viêm đường tiết niệu tái phát ở nữ
 
 Tiêu đề trang: Vừa uống xong kháng sinh lại bị: đến lúc tìm lý do, không chỉ chữa từng đợt
+
+Tiêu đề SEO: Viêm đường tiểu tái phát ở nữ: vì sao hay bị lại
+
+Mô tả: Viêm bàng quang tái đi tái lại cần cấy nước tiểu, tìm nguyên nhân và phòng tái phát, thay vì tự mua kháng sinh mỗi lần bị.
 
 Lại là cảm giác buốt rát quen thuộc. Lại chạy ra hiệu thuốc, lại một vỉ kháng sinh. Chị đã thuộc lòng các bước, chỉ không hiểu vì sao mình cứ bị hoài, có năm bốn năm lần. Có chị nhận ra mình hay bị sau khi gần gũi chồng, và bắt đầu sợ cả chuyện vợ chồng.
 
@@ -106,6 +118,10 @@ Nút: Đặt lịch khám niệu nữ · Hỏi kín qua Zalo
 
 Tiêu đề trang: Cảm giác nặng, như có gì sa xuống ở vùng kín: phát hiện sớm thì nhiều lựa chọn hơn
 
+Tiêu đề SEO: Sa tạng chậu, sa sinh dục ở phụ nữ
+
+Mô tả: Cảm giác có khối ở cửa mình, nặng vùng kín sau sinh có thể là sa tạng chậu. Mức độ sa, tập phục hồi, vòng nâng và khi nào cần mổ.
+
 Cuối ngày đứng bán hàng hay làm việc nhà, chị thấy nặng trĩu ở vùng kín, như có vật gì đè xuống. Khi tắm, chị sờ thấy một khối mềm mềm ở cửa mình, nằm nghỉ thì biến mất. Đi tiểu có lúc khó, tiểu xong vẫn thấy chưa hết, hoặc ngược lại là hay són.
 
 Chị ngại không dám nói, sợ đi khám thì bị bảo phải mổ. Nhiều chị để đến khi khối sa ra ngoài hẳn mới đi khám, lúc đó lựa chọn đã ít đi nhiều.
@@ -129,6 +145,61 @@ Với sa mức độ nhẹ và trung bình, chị được hướng dẫn tập 
 ### Điều chị nhận được
 
 Chị biết chính xác mình đang ở mức nào, không bị dọa dẫm và không bị khuyên mổ khi chưa cần. Một phác đồ tập phục hồi viết rõ để làm tại nhà. Chị được khám nhẹ nhàng, tôn trọng, và có thể dừng bất cứ lúc nào. Luôn có nhân viên nữ đi cùng trong lúc khám.
+
+Gói liên quan: Rối loạn tiểu tiện và sàn chậu nữ, [giá].
+
+Nút: Đặt lịch khám niệu nữ · Hỏi kín qua Zalo
+
+
+## Són tiểu sau sinh
+
+Tiêu đề trang: Són tiểu sau sinh không phải điều phải chịu đựng: tập đúng cách thường cải thiện rõ sau vài tháng
+
+Tiêu đề SEO: Són tiểu sau sinh: bao lâu thì hết, tập thế nào
+
+Mô tả: Són tiểu khi ho, cười, hắt hơi sau sinh rất thường gặp. Cách tập cơ sàn chậu đúng, khi nào cần khám, luôn có nhân viên nữ đi cùng khi khám.
+
+Duyệt: chờ bác sĩ
+
+Sau sinh, nhiều chị bị rỉ nước tiểu mỗi khi ho, hắt hơi, cười lớn hay bế con. Có chị ngại nên giấu, có chị nghĩ sinh con xong ai cũng vậy và chịu đựng nhiều năm.
+
+Són tiểu sau sinh rất thường gặp, nhưng không phải điều bình thường phải chấp nhận. Phần lớn cải thiện tốt nếu tập cơ sàn chậu đúng cách.
+
+### Vì sao bị són tiểu sau sinh
+
+Khi mang thai và sinh con, các cơ và dây chằng nâng đỡ bàng quang, niệu đạo bị kéo giãn. Sinh thường, con to, chuyển dạ kéo dài, sinh nhiều lần, có dùng dụng cụ hỗ trợ khi sinh làm nguy cơ cao hơn. Sinh mổ cũng có thể bị, vì thai kỳ đã tạo áp lực lên sàn chậu suốt nhiều tháng.
+
+### Bao lâu thì hết
+
+Nhiều chị tự cải thiện trong 3 tháng đầu sau sinh. Nếu sau 3 tháng vẫn còn rỉ, hoặc ngày càng nặng hơn, chị nên đi khám để được hướng dẫn tập đúng.
+
+### Tập cơ sàn chậu tại nhà
+
+Nằm ngửa, co gối. Siết cơ như đang nhịn tiểu và nhịn trung tiện, cảm giác kéo lên và vào trong, giữ 5 giây rồi thả 5 giây, tăng dần đến 10 giây. Làm 10 lần mỗi đợt, 3 đợt mỗi ngày. Không gồng bụng, không khép đùi, không nín thở. Kết quả thường thấy rõ sau 8 đến 12 tuần tập đều.
+
+Không nên tập bằng cách nhịn tiểu giữa dòng thường xuyên, vì dễ làm tiểu không hết.
+
+### Khi nào cần đi khám
+
+Còn rỉ nước tiểu sau 3 tháng; rỉ nhiều phải dùng băng vệ sinh hằng ngày; mắc tiểu gấp không kịp; cảm giác có khối ở cửa mình; tiểu buốt, tiểu ra máu.
+
+### Khám tại [Tên phòng khám]
+
+Bác sĩ hỏi về quá trình sinh, xác định loại són tiểu, khám sàn chậu nhẹ nhàng và siêu âm. Luôn có nhân viên nữ đi cùng trong lúc khám. Chị được hướng dẫn tập đúng cơ, có phác đồ tập tại nhà và hẹn đánh giá lại. Khi cần, có thêm thuốc hỗ trợ hoặc các phương pháp điều trị khác.
+
+### Câu hỏi thường gặp
+
+**Đang cho con bú có tập cơ sàn chậu được không?**
+
+Được. Tập cơ sàn chậu an toàn khi đang cho con bú, có thể bắt đầu nhẹ nhàng khi vết khâu không còn đau.
+
+**Sinh mổ có bị són tiểu không?**
+
+Ít hơn sinh thường nhưng vẫn có thể bị, vì áp lực của thai kỳ lên sàn chậu.
+
+**Són tiểu sau sinh có phải mổ không?**
+
+Phần lớn không. Tập đúng cách là điều trị đầu tiên và hiệu quả. Phẫu thuật chỉ đặt ra khi đã tập đúng nhiều tháng mà không cải thiện.
 
 Gói liên quan: Rối loạn tiểu tiện và sàn chậu nữ, [giá].
 

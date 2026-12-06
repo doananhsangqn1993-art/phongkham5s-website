@@ -6,6 +6,10 @@ Mỗi bài là một trang riêng trên website, khoảng 400 đến 500 từ. C
 
 Tiêu đề trang: Sỏi thận, sỏi niệu quản: biết sỏi lớn bao nhiêu rồi mới chọn cách chữa
 
+Tiêu đề SEO: Sỏi thận, sỏi niệu quản: khám và điều trị
+
+Mô tả: Sỏi thận gây đau hông lưng, tiểu ra máu. Khi nào sỏi tự ra, khi nào cần tán sỏi. Khám, siêu âm và tìm nguyên nhân để sỏi không tái phát.
+
 Cơn đau đến lúc nửa đêm. Đau quặn từ hông lưng lan xuống bụng dưới, nằm kiểu gì cũng không yên. Hoặc bạn không đau gì cả, chỉ đi khám sức khỏe và được báo "có sỏi thận".
 
 Từ đó bắt đầu những lời khuyên trái chiều. Người bảo uống nước râu ngô, người bảo uống thuốc tan sỏi mua trên mạng, người bảo phải mổ ngay. Bạn không biết tin ai.
@@ -46,6 +50,10 @@ Nút: Đặt lịch khám sỏi · Gửi kết quả siêu âm hỏi bác sĩ qu
 
 Tiêu đề trang: Tiểu buốt, tiểu rắt uống thuốc mãi không dứt: cần tìm đúng vi khuẩn và đúng nguyên nhân
 
+Tiêu đề SEO: Nhiễm trùng đường tiểu: tiểu buốt, tiểu rắt
+
+Mô tả: Tiểu buốt, tiểu rắt tái đi tái lại cần cấy nước tiểu để chọn đúng kháng sinh. Nguyên nhân, khi nào cần khám và cách phòng tái phát.
+
 Mỗi lần đi tiểu là mỗi lần buốt rát. Vừa tiểu xong lại buồn tiểu, đi thì chỉ ra vài giọt. Nước tiểu đục, có mùi, có khi lẫn máu. Bạn ra hiệu thuốc mua kháng sinh, uống vài ngày thì đỡ. Một thời gian sau, mọi thứ lặp lại.
 
 Mỗi đợt tự uống kháng sinh không đủ liều, không đúng loại là một lần vi khuẩn có cơ hội quen thuốc. Đến khi bệnh nặng thật, thuốc thông thường có thể không còn tác dụng.
@@ -81,6 +89,10 @@ Nút: Đặt lịch khám · Hỏi bác sĩ qua Zalo
 ## Phì đại lành tính tuyến tiền liệt
 
 Tiêu đề trang: Đêm dậy đi tiểu nhiều lần, tia tiểu yếu dần: đừng nghĩ đó chỉ là tuổi già
+
+Tiêu đề SEO: Phì đại tuyến tiền liệt: tiểu đêm, tia tiểu yếu
+
+Mô tả: Phì đại tuyến tiền liệt gây tiểu đêm, tiểu khó ở nam giới trên 50 tuổi. Khám, siêu âm, đo nước tiểu tồn lưu và các cách điều trị.
 
 Trước đây anh ngủ một mạch đến sáng. Bây giờ mỗi đêm phải dậy hai ba lần. Đứng trước bồn tiểu phải chờ một lúc mới tiểu được, tia tiểu yếu, tiểu xong vẫn thấy chưa hết. Đi đường xa là phải tính trước chỗ dừng.
 
@@ -118,6 +130,10 @@ Nút: Đặt lịch cho bản thân · Đặt lịch cho cha mẹ
 
 Tiêu đề trang: Đau tức vùng bẹn, tầng sinh môn kéo dài: đừng uống kháng sinh hết đợt này đến đợt khác
 
+Tiêu đề SEO: Viêm tuyến tiền liệt: đau tầng sinh môn kéo dài
+
+Mô tả: Viêm tuyến tiền liệt gây đau vùng bẹn, tầng sinh môn, tiểu buốt kéo dài. Phân biệt các dạng viêm và điều trị đúng thay vì uống kháng sinh mãi.
+
 Cảm giác tức nặng ở vùng giữa bìu và hậu môn, âm ỉ cả ngày. Ngồi lâu thì đau hơn. Có lúc đau lan xuống tinh hoàn, dương vật, hoặc đau sau khi xuất tinh. Đi tiểu nhiều lần, tiểu không thoải mái.
 
 Bạn đã đi khám vài nơi, uống vài đợt kháng sinh, đỡ một chút rồi lại như cũ. Bạn bắt đầu lo mình mắc bệnh gì nặng, lo ảnh hưởng chuyện vợ chồng, lo không có con. Nỗi lo lại khiến cơn đau rõ hơn.
@@ -152,6 +168,10 @@ Nút: Đặt lịch khám · Hỏi kín qua Zalo
 
 Tiêu đề trang: Ung thư tuyến tiền liệt giai đoạn sớm thường không gây triệu chứng. Chỉ có tầm soát mới phát hiện được.
 
+Tiêu đề SEO: Tầm soát ung thư tuyến tiền liệt, xét nghiệm PSA
+
+Mô tả: Ung thư tuyến tiền liệt giai đoạn sớm không có triệu chứng. Ai nên tầm soát, PSA cao có phải ung thư không, gói tầm soát giá trọn gói.
+
 Anh vẫn khỏe, đi tiểu bình thường, không đau ở đâu. Rồi một người bạn cùng tuổi được chẩn đoán ung thư tuyến tiền liệt khi bệnh đã lan. Anh bắt đầu tự hỏi: mình có nên kiểm tra không, kiểm tra cái gì, ở đâu.
 
 Hoặc anh đi khám sức khỏe công ty, thấy dòng "PSA cao" tô đậm trên kết quả, và cả tuần không ngủ ngon.
@@ -183,3 +203,260 @@ Phát hiện sớm giúp anh có nhiều lựa chọn điều trị hơn. Ngư�
 Gói liên quan: Tầm soát tuyến tiền liệt, [giá].
 
 Nút: Đặt gói tầm soát · Gửi kết quả PSA hỏi bác sĩ qua Zalo
+
+
+## Tiểu ra máu
+
+Tiêu đề trang: Tiểu ra máu, dù chỉ một lần và không đau, cũng cần tìm cho ra nguyên nhân
+
+Tiêu đề SEO: Tiểu ra máu: nguyên nhân và khi nào nguy hiểm
+
+Mô tả: Tiểu ra máu có thể do sỏi, nhiễm trùng, tuyến tiền liệt hay khối u bàng quang. Khi nào cần khám, khám gồm những gì, chi phí bao nhiêu.
+
+Duyệt: chờ bác sĩ
+
+Nước tiểu bỗng có màu hồng, đỏ hay nâu như nước trà đặc. Có người kèm đau buốt, có người không đau gì, đi tiểu vài lần sau thì nước tiểu trong lại và nghĩ là đã hết.
+
+Máu trong nước tiểu luôn có lý do. Phần lớn là bệnh lành tính và chữa được. Một số ít là dấu hiệu sớm của khối u ở bàng quang hay thận, và lúc đó phát hiện sớm có ý nghĩa rất lớn. Vì vậy tiểu ra máu không nên để tự hết rồi bỏ qua.
+
+### Những nguyên nhân hay gặp
+
+- Sỏi thận, sỏi niệu quản: thường kèm đau hông lưng từng cơn.
+- Nhiễm trùng đường tiểu: tiểu buốt, tiểu rắt, có khi sốt.
+- Phì đại tuyến tiền liệt ở nam giới lớn tuổi.
+- Vận động quá sức, chấn thương vùng hông lưng.
+- Khối u bàng quang, khối u thận: hay gặp hơn ở người trên 40 tuổi và người hút thuốc lá lâu năm, thường gây tiểu máu mà không đau.
+
+Một số thực phẩm như thanh long ruột đỏ, củ dền, hay vài loại thuốc làm nước tiểu đổi màu đỏ nhưng không phải máu. Xét nghiệm nước tiểu phân biệt được ngay.
+
+### Khi nào cần đi khám
+
+Bạn nên đặt lịch khám trong tuần nếu tiểu ra máu, kể cả khi chỉ một lần và đã hết. Cũng nên khám khi xét nghiệm nước tiểu định kỳ báo có hồng cầu.
+
+Đến cấp cứu ngay nếu tiểu ra máu cục, không tiểu được, hoặc kèm sốt cao, đau dữ dội.
+
+### Khám tại [Tên phòng khám]
+
+Bác sĩ hỏi kỹ máu xuất hiện ở đầu dòng, cuối dòng hay suốt dòng tiểu, có đau không, có hút thuốc không. Bạn được xét nghiệm nước tiểu và siêu âm thận, bàng quang, tuyến tiền liệt ngay trong buổi khám.
+
+Tùy kết quả, bác sĩ chỉ định thêm xét nghiệm chức năng thận, cấy nước tiểu, hoặc giới thiệu nội soi bàng quang, chụp CT khi cần loại trừ khối u. Bạn được giải thích vì sao cần làm từng xét nghiệm. Khám kèm siêu âm 200.000đ, xét nghiệm thêm được báo giá trước.
+
+### Câu hỏi thường gặp
+
+**Tiểu ra máu một lần rồi hết có cần đi khám không?**
+
+Có. Máu có thể xuất hiện rồi biến mất dù nguyên nhân vẫn còn, nhất là khối u bàng quang. Một lần khám và siêu âm giúp bạn yên tâm.
+
+**Tiểu ra máu không đau có nguy hiểm không?**
+
+Tiểu máu không đau ở người trên 40 tuổi, nhất là người hút thuốc, cần được kiểm tra kỹ bàng quang và thận. Phần lớn vẫn là nguyên nhân lành tính, nhưng không nên tự đoán.
+
+**Ăn thanh long xong nước tiểu đỏ có phải tiểu ra máu không?**
+
+Thường là không. Sắc tố trong thanh long ruột đỏ, củ dền làm nước tiểu đỏ trong một hai ngày. Nếu không chắc, xét nghiệm nước tiểu cho câu trả lời trong vài phút.
+
+Gói liên quan: Sỏi thận và chức năng thận, [giá].
+
+Nút: Đặt lịch khám tiết niệu · Gửi kết quả xét nghiệm hỏi bác sĩ qua Zalo
+
+## Tiểu đêm nhiều lần
+
+Tiêu đề trang: Đêm nào cũng dậy đi tiểu hai ba lần: nguyên nhân không chỉ nằm ở tuyến tiền liệt
+
+Tiêu đề SEO: Tiểu đêm nhiều lần: nguyên nhân và cách xử lý
+
+Mô tả: Tiểu đêm từ 2 lần trở lên làm mất ngủ. Nguyên nhân có thể do tuyến tiền liệt, bàng quang tăng hoạt, uống nước buổi tối, tiểu đường hay phù chân.
+
+Duyệt: chờ bác sĩ
+
+Thức dậy một lần trong đêm để đi tiểu là bình thường, nhất là sau 60 tuổi. Từ hai lần trở lên, giấc ngủ bị cắt vụn, sáng dậy mệt mỏi, người lớn tuổi còn dễ té ngã khi đi lại trong đêm.
+
+Nhiều người nghĩ tiểu đêm là chuyện tuổi già, phải chịu. Thật ra phần lớn trường hợp tìm được nguyên nhân và cải thiện được.
+
+### Vì sao bạn hay tiểu đêm
+
+Có ba nhóm lý do, và nhiều người có cùng lúc hai ba lý do:
+
+- Bàng quang chứa được ít: phì đại tuyến tiền liệt ở nam, bàng quang tăng hoạt, viêm đường tiểu, sỏi bàng quang.
+- Cơ thể làm ra nhiều nước tiểu về đêm: uống nhiều nước, trà, cà phê, rượu bia vào buổi tối; tiểu đường chưa kiểm soát tốt; phù chân, khi nằm xuống dịch trở về tuần hoàn và thành nước tiểu; uống thuốc lợi tiểu vào buổi chiều.
+- Ngủ không sâu: ngáy to, ngưng thở khi ngủ, mất ngủ. Thức giấc rồi mới thấy mắc tiểu.
+
+### Bạn có thể làm ngay
+
+Ghi nhật ký đi tiểu trong 3 ngày: giờ uống và lượng uống, giờ đi tiểu và lượng nước tiểu mỗi lần, đo bằng ca có vạch. Đây là thông tin rất có giá trị khi đi khám.
+
+Ngưng uống nước 2 giờ trước khi ngủ, bớt trà, cà phê sau buổi trưa, kê cao chân vào buổi chiều nếu bị phù, và đi tiểu ngay trước khi lên giường.
+
+### Khi nào cần đi khám
+
+Nên khám khi tiểu đêm từ 2 lần trở lên kéo dài hơn một tháng, hoặc kèm dòng tiểu yếu, tiểu gấp, tiểu buốt, khát nhiều, phù chân. Đến cấp cứu nếu không tiểu được, bụng dưới căng đau.
+
+### Khám tại [Tên phòng khám]
+
+Bác sĩ xem nhật ký đi tiểu nếu bạn có, khám, siêu âm thận, bàng quang, tuyến tiền liệt và đo lượng nước tiểu còn lại sau khi tiểu. Xét nghiệm nước tiểu, đường huyết khi cần. Từ đó điều trị đúng nhóm nguyên nhân: thuốc cho tuyến tiền liệt hay bàng quang, chỉnh giờ uống thuốc lợi tiểu, hoặc giới thiệu khám tim mạch, hô hấp khi nghi ngờ. Khám kèm siêu âm 200.000đ.
+
+### Câu hỏi thường gặp
+
+**Tiểu đêm mấy lần là bệnh?**
+
+Từ hai lần mỗi đêm trở lên, kéo dài và làm bạn mệt vào ban ngày, thì nên đi khám tìm nguyên nhân.
+
+**Phụ nữ tiểu đêm có phải do tuyến tiền liệt không?**
+
+Không, phụ nữ không có tuyến tiền liệt. Ở nữ hay gặp bàng quang tăng hoạt, viêm đường tiểu, sa tạng chậu, hoặc do uống nhiều nước buổi tối.
+
+**Có nên uống ít nước cả ngày để đỡ tiểu đêm không?**
+
+Không nên. Uống đủ nước vào ban ngày, chỉ hạn chế trong 2 giờ trước khi ngủ. Uống quá ít dễ bị sỏi và nhiễm trùng đường tiểu.
+
+Gói liên quan: Tầm soát tuyến tiền liệt, [giá].
+
+Nút: Đặt lịch khám · Hỏi bác sĩ qua Zalo
+
+## Nang thận
+
+Tiêu đề trang: Siêu âm báo có nang thận: phần lớn lành tính, chỉ cần biết đúng loại nang và theo dõi đúng
+
+Tiêu đề SEO: Nang thận có nguy hiểm không? Khi nào cần điều trị
+
+Mô tả: Nang thận đơn thuần rất hay gặp và thường lành tính. Khi nào nang chỉ cần theo dõi, khi nào cần chụp thêm hay can thiệp, theo bác sĩ tiết niệu.
+
+Duyệt: chờ bác sĩ
+
+Bạn đi khám sức khỏe, siêu âm bụng và nhận kết quả "nang thận trái 2 cm". Không đau, không triệu chứng gì, nhưng chữ "nang" làm nhiều người lo lắng.
+
+Tin tốt là nang thận đơn thuần rất hay gặp, càng lớn tuổi càng nhiều, và đa số không gây hại gì. Điều quan trọng là xác định đúng đó là nang đơn thuần hay nang phức tạp.
+
+### Nang thận là gì
+
+Nang thận là túi chứa dịch nằm trong thận. Nang đơn thuần có vách mỏng, dịch trong, hình tròn đều trên siêu âm. Loại này gần như không bao giờ trở thành ung thư.
+
+Nang phức tạp có vách dày, có vách ngăn bên trong, có phần đặc hoặc vôi hóa. Loại này cần chụp CT hoặc MRI để đánh giá kỹ hơn theo bảng phân loại Bosniak mà bác sĩ sử dụng.
+
+Bệnh thận đa nang là bệnh khác hẳn: cả hai thận có rất nhiều nang, thường di truyền trong gia đình, cần theo dõi chức năng thận và huyết áp lâu dài.
+
+### Khi nào cần đi khám chuyên khoa
+
+Khi siêu âm báo nang lớn trên 4 đến 5 cm, nang có vách hoặc có phần đặc, nhiều nang ở cả hai thận, hoặc bạn bị đau hông lưng, tiểu ra máu, huyết áp cao.
+
+### Khám và theo dõi tại [Tên phòng khám]
+
+Bác sĩ siêu âm lại để đo kích thước, xem vách và tính chất nang, kiểm tra chức năng thận bằng xét nghiệm máu và nước tiểu. Nang đơn thuần nhỏ, không triệu chứng thường chỉ cần siêu âm lại sau 6 đến 12 tháng. Nang lớn gây đau, chèn ép, hoặc nang phức tạp được giới thiệu chụp thêm và tư vấn các cách can thiệp. Khám kèm siêu âm 200.000đ.
+
+### Câu hỏi thường gặp
+
+**Nang thận có tự biến mất không?**
+
+Nang đơn thuần thường không tự mất, mà giữ nguyên hoặc lớn lên rất chậm trong nhiều năm. Điều đó không đáng lo nếu nang vẫn là nang đơn thuần.
+
+**Bị nang thận có cần kiêng ăn gì không?**
+
+Nang đơn thuần không cần chế độ ăn đặc biệt. Bạn nên ăn nhạt, uống đủ nước và kiểm soát huyết áp để bảo vệ thận nói chung.
+
+**Nang thận có phải mổ không?**
+
+Phần lớn không. Chỉ can thiệp khi nang gây đau, gây tắc nghẽn, nhiễm trùng, hoặc là nang phức tạp có nghi ngờ ác tính.
+
+Gói liên quan: Sỏi thận và chức năng thận, [giá].
+
+Nút: Đặt lịch siêu âm thận · Gửi kết quả siêu âm hỏi bác sĩ qua Zalo
+
+## Nước tiểu có bọt
+
+Tiêu đề trang: Nước tiểu nhiều bọt, lâu tan: có thể là đạm niệu, dấu hiệu sớm của bệnh thận
+
+Tiêu đề SEO: Nước tiểu có bọt: khi nào là dấu hiệu bệnh thận
+
+Mô tả: Nước tiểu có bọt mịn, lâu tan có thể do đạm niệu, hay gặp ở người tiểu đường, cao huyết áp. Cách phân biệt và các xét nghiệm cần làm.
+
+Duyệt: chờ bác sĩ
+
+Bọt trong bồn cầu không phải lúc nào cũng là bệnh. Tiểu mạnh, nhịn tiểu lâu, nước tiểu đậm vì uống ít nước đều có thể tạo bọt, và bọt tan sau một hai phút.
+
+Đáng lưu ý là bọt nhỏ, mịn như bọt xà phòng, ngày nào cũng có và lâu tan. Đó có thể là dấu hiệu nước tiểu có đạm, tức là bộ lọc của thận đang bị tổn thương.
+
+### Ai dễ bị đạm niệu
+
+Người tiểu đường, cao huyết áp lâu năm, béo phì, bệnh gút, người hay dùng thuốc giảm đau kháng viêm kéo dài, người có cha mẹ, anh chị em bị bệnh thận. Bệnh thận giai đoạn đầu gần như không có triệu chứng, nên đạm niệu thường là dấu hiệu sớm nhất.
+
+### Kèm dấu hiệu nào thì nên khám sớm
+
+Phù mí mắt buổi sáng, phù chân, tiểu ít, tiểu ra máu, huyết áp tăng khó kiểm soát, mệt mỏi, chán ăn.
+
+### Khám tại [Tên phòng khám]
+
+Xét nghiệm nước tiểu tổng quát và tỉ lệ đạm trên creatinin niệu cho biết chính xác có đạm hay không và ở mức nào. Kèm xét nghiệm máu đo chức năng thận và siêu âm thận. Nếu có bệnh thận, bác sĩ hướng dẫn kiểm soát đường huyết, huyết áp, chế độ ăn và hẹn theo dõi. Trường hợp cần sinh thiết hay điều trị chuyên sâu sẽ được giới thiệu đến chuyên khoa thận ở bệnh viện.
+
+### Câu hỏi thường gặp
+
+**Nước tiểu có bọt buổi sáng có sao không?**
+
+Nước tiểu buổi sáng đậm đặc nên dễ có bọt. Nếu bọt tan nhanh và chỉ thỉnh thoảng mới có thì thường bình thường. Nếu ngày nào cũng có bọt mịn lâu tan, bạn nên xét nghiệm.
+
+**Xét nghiệm đạm niệu có cần nhịn ăn không?**
+
+Không cần. Tốt nhất lấy nước tiểu buổi sáng, phần giữa dòng, sau khi vệ sinh sạch.
+
+**Đạm niệu có chữa được không?**
+
+Phát hiện sớm và kiểm soát tốt nguyên nhân, nhất là tiểu đường và huyết áp, có thể làm giảm đạm niệu và làm chậm bệnh thận rất nhiều.
+
+Gói liên quan: Sỏi thận và chức năng thận, [giá].
+
+Nút: Đặt lịch xét nghiệm chức năng thận · Hỏi bác sĩ qua Zalo
+
+## Són tiểu sau mổ tuyến tiền liệt
+
+Tiêu đề trang: Són tiểu sau mổ tuyến tiền liệt: phần lớn sẽ cải thiện, nếu tập đúng và được theo dõi
+
+Tiêu đề SEO: Són tiểu sau mổ tuyến tiền liệt: bao lâu thì hết
+
+Mô tả: Són tiểu sau mổ cắt tuyến tiền liệt rất thường gặp và phần lớn cải thiện dần. Cách tập cơ sàn chậu đúng, khi nào cần khám lại.
+
+Duyệt: chờ bác sĩ
+
+Sau mổ tuyến tiền liệt, nhất là mổ cắt tận gốc vì ung thư, nhiều người bị rỉ nước tiểu khi ho, khi đứng dậy, phải dùng tã hay miếng lót. Có người lo lắng, có người ngại nói với ai, kể cả với bác sĩ đã mổ cho mình.
+
+Són tiểu sau mổ là chuyện thường gặp và phần lớn cải thiện dần trong những tháng đầu. Điều quan trọng là tập đúng cách từ sớm và được theo dõi.
+
+### Vì sao bị són tiểu sau mổ
+
+Tuyến tiền liệt nằm ngay dưới cổ bàng quang, sát cơ thắt niệu đạo, bộ phận giữ cho nước tiểu không rỉ ra. Khi cắt tuyến tiền liệt, vùng này bị tác động, và cơ thắt cần thời gian để hồi phục.
+
+Mức độ són tiểu tùy vào tuổi, cân nặng, tình trạng trước mổ, mức độ lan của bệnh và kỹ thuật mổ. Nhiều kỹ thuật được phát triển để giữ lại tối đa các cấu trúc quanh niệu đạo, giúp người bệnh kiểm soát đi tiểu sớm hơn. [Học vị] [Tên bác sĩ] thực hiện đề tài chuyên khoa II đánh giá hiệu quả kiểm soát đi tiểu sớm khi áp dụng kỹ thuật Hood trong phẫu thuật nội soi cắt tuyến tiền liệt tận gốc.
+
+### Bao lâu thì hồi phục
+
+Phần lớn người bệnh cải thiện rõ trong 3 tháng đầu và tiếp tục tốt lên đến khoảng 12 tháng. Một số ít còn són tiểu sau một năm, khi đó vẫn có những cách điều trị khác.
+
+### Tập cơ sàn chậu đúng cách
+
+Siết cơ như đang cố nhịn tiểu và nhịn trung tiện cùng lúc, giữ 5 đến 10 giây rồi thả lỏng 10 giây. Làm 10 lần mỗi đợt, 3 đợt mỗi ngày, ở các tư thế nằm, ngồi, đứng. Không gồng bụng, không nín thở, không siết mông.
+
+Nhiều người tập sai cơ nên tập mãi không tiến bộ. Bác sĩ có thể kiểm tra và hướng dẫn lại cho đúng.
+
+### Khi nào cần khám lại
+
+Són tiểu không cải thiện sau 3 tháng tập đều; tiểu khó, dòng tiểu yếu dần; tiểu buốt, tiểu ra máu hoặc sốt.
+
+### Khám và theo dõi tại [Tên phòng khám]
+
+Bác sĩ đánh giá mức độ són tiểu, xét nghiệm nước tiểu, siêu âm đo lượng nước tiểu còn lại, hướng dẫn tập cơ sàn chậu đúng và theo dõi tiến triển. Khi cần, bác sĩ kê thuốc hỗ trợ hoặc tư vấn các phương pháp điều trị són tiểu kéo dài tại bệnh viện.
+
+### Câu hỏi thường gặp
+
+**Són tiểu sau mổ tuyến tiền liệt bao lâu thì hết?**
+
+Phần lớn cải thiện rõ trong 3 tháng và tiếp tục tốt lên đến khoảng 1 năm. Tập cơ sàn chậu đều đặn giúp hồi phục nhanh hơn.
+
+**Mổ nội soi qua niệu đạo vì phì đại có bị són tiểu không?**
+
+Ít gặp hơn nhiều so với mổ cắt tận gốc. Một số người bị tiểu gấp hoặc rỉ ít nước tiểu trong vài tuần đầu rồi hết dần.
+
+**Tôi mổ ở bệnh viện khác, có khám theo dõi ở đây được không?**
+
+Được. Bạn mang theo giấy ra viện, kết quả giải phẫu bệnh và kết quả PSA gần nhất để bác sĩ nắm rõ.
+
+Gói liên quan: Tầm soát tuyến tiền liệt, [giá].
+
+Nút: Đặt lịch khám · Hỏi kín qua Zalo

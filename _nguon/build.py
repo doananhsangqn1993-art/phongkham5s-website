@@ -148,17 +148,21 @@ SERVICES = ["Tiết niệu", "Nam khoa", "Niệu nữ", "Bệnh lây qua đườ
 PHAN_KHU = {
     "tiet-nieu": dict(name="Tiết niệu", sec="Phân khu Tiết niệu tổng quát", file="tiet-nieu.md", dv=0, seo="Tiết niệu",
                       slugs=["soi-tiet-nieu", "nhiem-trung-duong-tiet-nieu", "phi-dai-tuyen-tien-liet",
-                             "viem-tuyen-tien-liet", "tam-soat-ung-thu-tuyen-tien-liet"]),
+                             "viem-tuyen-tien-liet", "tam-soat-ung-thu-tuyen-tien-liet",
+                             "tieu-ra-mau", "tieu-dem", "nang-than", "nuoc-tieu-co-bot",
+                             "son-tieu-sau-mo-tuyen-tien-liet"]),
     "nam-khoa": dict(name="Nam khoa", sec="Phân khu Nam khoa", file="nam-khoa.md", dv=1, seo="Nam khoa",
                      slugs=["roi-loan-cuong", "xuat-tinh-som", "giam-ham-muon", "bao-quy-dau",
                             "gian-tinh-mach-thung-tinh", "cong-duong-vat", "dau-tinh-hoan", "vo-sinh-nam",
-                            "man-duc-nam"]),
+                            "man-duc-nam", "kham-nam-khoa", "xuat-tinh-ra-mau", "tran-dich-mang-tinh-hoan"]),
     "nieu-nu": dict(name="Niệu nữ", sec="Phân khu Niệu nữ", file="nieu-nu.md", dv=2, seo="Niệu nữ",
-                    slugs=["tieu-khong-tu-chu", "bang-quang-tang-hoat", "viem-duong-tieu-tai-phat", "sa-tang-chau"]),
+                    slugs=["tieu-khong-tu-chu", "bang-quang-tang-hoat", "viem-duong-tieu-tai-phat", "sa-tang-chau",
+                           "son-tieu-sau-sinh"]),
     "benh-lay-qua-duong-tinh-duc": dict(name="Bệnh lây qua đường tình dục", sec=None,
                                         file="benh-lay-qua-duong-tinh-duc.md", dv=3,
                                         seo="Bệnh lây qua đường tình dục",
-                                        slugs=["benh-lau", "giang-mai", "sui-mao-ga", "benh-xa-hoi-khac"]),
+                                        slugs=["benh-lau", "giang-mai", "sui-mao-ga", "benh-xa-hoi-khac",
+                                               "hat-ngoc-duong-vat", "xet-nghiem-benh-xa-hoi"]),
 }
 
 PACKAGES = [  # (mã gói, từ khóa nhận diện trong câu "Gói liên quan"). Thứ tự quan trọng: cụ thể trước.
@@ -480,9 +484,15 @@ def parse_tab(md):
         if not p.startswith("## "):
             continue
         name, _, body = p.partition("\n")
-        a = dict(name=name[3:].strip(), headline="", pkg="", btns=[], body=[])
+        a = dict(name=name[3:].strip(), headline="", pkg="", btns=[], body=[], seo_title="", desc="", draft=False)
         for b in blocks(body):
-            if b.startswith("Tiêu đề trang:"):
+            if b.startswith("Tiêu đề SEO:"):
+                a["seo_title"] = b.split(":", 1)[1].strip()
+            elif b.startswith("Mô tả:"):
+                a["desc"] = b.split(":", 1)[1].strip()
+            elif b.startswith("Duyệt:"):
+                a["draft"] = "chờ" in b.lower()
+            elif b.startswith("Tiêu đề trang:"):
                 a["headline"] = b.split(":", 1)[1].strip().strip("*")
             elif b.startswith("Gói liên quan:"):
                 a["pkg"] = b.split(":", 1)[1].strip()
@@ -500,6 +510,44 @@ def pkg_card(text, r):
     return (f'<div class="pkg-card"><p class="pkg-label">Gói khám liên quan</p>'
             f'<p class="pkg-text">{inline(t)}</p>'
             f'<a class="link-strong" href="{r}goi-kham.html#{pid}">Xem các mục trong gói</a></div>')
+
+
+def faq_pairs(body):
+    """Lấy các cặp hỏi đáp trong mục "Câu hỏi thường gặp" của bài (câu hỏi in đậm, câu trả lời ở đoạn sau)."""
+    pairs, on, q = [], False, None
+    for b in body:
+        if b.startswith("#"):
+            on = "câu hỏi thường gặp" in b.lower()
+            continue
+        if not on:
+            continue
+        if b.startswith("**") and b.rstrip().endswith("**"):
+            q = txt(b.strip("*"))
+        elif q:
+            pairs.append((q, txt(b))); q = None
+    return pairs
+
+
+def article_schema(key, info, a, desc, body):
+    dom = CFG.get("ten_mien", "").strip().rstrip("/")
+    url = f"{dom}/{key}/{a['slug']}.html" if dom else ""
+    page_o = {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": txt(a["name"]),
+              "headline": txt(a["headline"]) or txt(a["name"]), "description": desc, "inLanguage": "vi",
+              "about": {"@type": "MedicalCondition", "name": txt(a["name"])},
+              "publisher": {"@type": "MedicalClinic", "name": CLINIC}}
+    if url:
+        page_o["url"] = url
+    if not a["draft"]:
+        page_o["reviewedBy"] = {"@type": "Physician", "name": txt("[Học vị, tên bác sĩ]")}
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Trang chủ", **({"item": dom + "/"} if dom else {})},
+        {"@type": "ListItem", "position": 2, "name": info["name"], **({"item": f"{dom}/{key}/"} if dom else {})},
+        {"@type": "ListItem", "position": 3, "name": txt(a["name"]), **({"item": url} if url else {})}]}
+    out = [page_o, crumbs]
+    qa = faq_pairs(body)
+    if qa:
+        out.append(faq_schema(qa))
+    return out
 
 
 def article_pages(md, key, info, overview):
@@ -523,6 +571,8 @@ def article_pages(md, key, info, overview):
         qz = QUIZ_FOR_ARTICLE.get(f"{key}/{a['slug']}")
         if qz:
             aside += quiz_aside(qz, r)
+        review = ("Nội dung để tham khảo, không thay cho việc khám trực tiếp." if a["draft"] else
+                  f'Bài viết được {inline("[Học vị] [Tên bác sĩ]")} kiểm duyệt. Nội dung để tham khảo, không thay cho việc khám trực tiếp.')
         body_html = f"""
 <div class="wrap">
 <nav class="crumbs" aria-label="Vị trí trang"><a href="../index.html">Trang chủ</a><span aria-hidden="true">/</span><a href="./">{info["name"]}</a></nav>
@@ -536,7 +586,7 @@ def article_pages(md, key, info, overview):
 <div class="prose">
 <div class="lead">{lead}</div>
 {main}
-<p class="review-note">Bài viết được {inline("[Học vị] [Tên bác sĩ]")} kiểm duyệt. Nội dung để tham khảo, không thay cho việc khám trực tiếp.</p>
+<p class="review-note">{review}</p>
 </div>
 <aside class="article-aside">{aside}</aside>
 </div>
@@ -547,8 +597,10 @@ def article_pages(md, key, info, overview):
 </section>
 """
         lead_txt = " ".join(b for b in body[:idx])
-        page(f"{key}/{a['slug']}.html", f"{a['name']}: {clean(a['headline']).rstrip('.')}"[:90],
-             first_sentences(lead_txt), body_html, active="chuyen-khoa")
+        title = txt(a["seo_title"]) if a["seo_title"] else f"{a['name']}: {clean(a['headline']).rstrip('.')}"[:90]
+        desc = txt(a["desc"]) if a["desc"] else first_sentences(lead_txt)
+        page(f"{key}/{a['slug']}.html", title, desc, body_html, active="chuyen-khoa",
+             schema=article_schema(key, info, a, desc, body[idx:]))
     return arts
 
 
@@ -1433,7 +1485,9 @@ QUIZ_FOR_ARTICLE = {"tiet-nieu/phi-dai-tuyen-tien-liet": "tuyen-tien-liet",
                     "nam-khoa/roi-loan-cuong": "cuong-duong", "nam-khoa/xuat-tinh-som": "xuat-tinh-som",
                     "nieu-nu/tieu-khong-tu-chu": "son-tieu", "nieu-nu/bang-quang-tang-hoat": "son-tieu",
                     "nam-khoa/gian-tinh-mach-thung-tinh": "gian-tinh-mach-thung-tinh", "nam-khoa/vo-sinh-nam": "gian-tinh-mach-thung-tinh",
-                    "nieu-nu/sa-tang-chau": "sa-sinh-duc"}
+                    "nieu-nu/sa-tang-chau": "sa-sinh-duc",
+                    "tiet-nieu/tieu-dem": "tuyen-tien-liet", "tiet-nieu/son-tieu-sau-mo-tuyen-tien-liet": "son-tieu",
+                    "nieu-nu/son-tieu-sau-sinh": "son-tieu"}
 
 
 def q_range(item):

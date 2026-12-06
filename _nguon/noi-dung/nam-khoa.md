@@ -6,6 +6,10 @@ Mỗi bài là một trang riêng trên website, khoảng 400 đến 500 từ. C
 
 Tiêu đề trang: "Yếu" không phải chuyện để giấu. Có khi đó là lời cảnh báo sớm của cơ thể.
 
+Tiêu đề SEO: Rối loạn cương dương: nguyên nhân và điều trị
+
+Mô tả: Cương yếu, khó giữ cương phần lớn điều trị được. Tìm nguyên nhân mạch máu, nội tiết, tâm lý và điều trị riêng với bác sĩ nam khoa.
+
 Lần đầu, anh nghĩ do mệt. Lần thứ hai, anh bắt đầu lo. Đến lần thứ ba, anh tìm cớ tránh gần vợ. Càng lo thì càng khó, và càng khó thì càng ngại nói ra.
 
 Nhiều anh chọn cách âm thầm mua thuốc trên mạng, loại quảng cáo "hiệu quả tức thì". Có lúc được, có lúc không. Thuốc không rõ nguồn gốc có thể chứa hoạt chất không ghi trên nhãn, và rất nguy hiểm nếu anh đang uống thuốc tim mạch. Quan trọng hơn, nguyên nhân thật vẫn chưa được tìm ra.
@@ -38,6 +42,10 @@ Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo, không cần xưng t�
 
 Tiêu đề trang: "Chưa kịp gì đã xong": chuyện rất nhiều đàn ông gặp, và có cách cải thiện
 
+Tiêu đề SEO: Xuất tinh sớm: nguyên nhân và cách điều trị
+
+Mô tả: Xuất tinh sớm là rối loạn tình dục hay gặp nhất và chữa được bằng tập luyện, thuốc, điều trị nguyên nhân. Khám kín với bác sĩ nam khoa.
+
 Anh muốn kéo dài thêm một chút mà không kiểm soát được. Xong rồi, anh thấy có lỗi với vợ, ngại nhìn mặt, ngại cả lần sau. Có anh bắt đầu tránh chuyện gần gũi, có anh thử đủ loại xịt, bôi, thuốc uống mua trên mạng.
 
 Xuất tinh sớm là rối loạn tình dục hay gặp nhất ở nam giới. Anh không hề đơn độc, và đây cũng không phải chuyện "yếu sinh lý" như nhiều người vẫn nghĩ.
@@ -69,6 +77,10 @@ Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo, không cần xưng t�
 ## Giảm ham muốn
 
 Tiêu đề trang: Không còn hứng thú chuyện vợ chồng: không phải lúc nào cũng do "hết yêu"
+
+Tiêu đề SEO: Giảm ham muốn ở nam giới: nguyên nhân
+
+Mô tả: Giảm ham muốn có thể do thiếu testosterone, căng thẳng, thuốc đang dùng hay bệnh nền. Xét nghiệm nội tiết và hướng xử trí phù hợp.
 
 Trước đây anh chủ động. Bây giờ tối về chỉ muốn ngủ, vợ gần thì anh viện cớ mệt. Anh vẫn thương vợ, nhưng cảm giác muốn gần gũi cứ nhạt dần mà không hiểu vì sao.
 
@@ -104,6 +116,10 @@ Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo
 
 Tiêu đề trang: Bao quy đầu viêm đi viêm lại? Một tiểu phẫu nhẹ nhàng, về trong ngày.
 
+Tiêu đề SEO: Bao quy đầu dài, hẹp, viêm: khi nào cần cắt
+
+Mô tả: Bao quy đầu dài, hẹp dễ viêm, đau khi quan hệ. Khi nào nên cắt, cắt bằng dao điện khâu chỉ tự tiêu, nghỉ bao lâu, kiêng bao lâu.
+
 Ngứa, rát, đỏ ở đầu dương vật. Có mùi dù đã vệ sinh kỹ. Mỗi lần quan hệ lại rát, có khi rỉ máu ở mép da. Bạn bôi thuốc thì đỡ, vài tuần sau lại bị.
 
 Nhiều anh sống chung với chuyện này hàng chục năm chỉ vì ngại đi khám, hoặc vì nghĩ cắt bao quy đầu là chuyện lớn, đau đớn, nghỉ việc lâu.
@@ -137,6 +153,10 @@ Nút: Đặt lịch khám bao quy đầu · Hỏi kín qua Zalo
 ## Giãn tĩnh mạch thừng tinh
 
 Tiêu đề trang: Bìu nặng tức khi đứng lâu, sờ thấy như "búi giun": khám để biết có cần can thiệp không
+
+Tiêu đề SEO: Giãn tĩnh mạch thừng tinh: dấu hiệu, điều trị
+
+Mô tả: Giãn tĩnh mạch thừng tinh gây nặng tức bìu, có thể ảnh hưởng tinh trùng. Siêu âm Doppler, khi nào theo dõi, khi nào cần can thiệp.
 
 Cuối ngày làm việc, nhất là sau khi đứng lâu hay chơi thể thao, anh thấy nặng tức âm ỉ ở bìu, thường bên trái. Nằm nghỉ thì đỡ. Khi tắm, anh sờ thấy phía trên tinh hoàn có những sợi ngoằn ngoèo mềm mềm.
 
@@ -174,6 +194,10 @@ Nút: Đặt lịch khám · Hỏi bác sĩ qua Zalo
 
 Tiêu đề trang: Dương vật cong khi cương, đau, sờ thấy cục cứng: khám sớm để biết có cần can thiệp không
 
+Tiêu đề SEO: Cong dương vật: bẩm sinh hay bệnh Peyronie
+
+Mô tả: Dương vật cong gây đau, khó quan hệ. Phân biệt cong bẩm sinh với bệnh Peyronie và các lựa chọn điều trị phù hợp.
+
 Vài tháng gần đây, anh thấy mỗi lần cương lại hơi đau, và dương vật bắt đầu cong về một phía, trước đây không như vậy. Sờ dọc thân dương vật thấy một mảng cứng như sẹo. Chuyện vợ chồng khó khăn hơn, anh lo bệnh sẽ nặng thêm, lo đó là khối u.
 
 Cũng có những anh trẻ thấy dương vật cong từ khi dậy thì, không đau, và âm thầm tự ti nhiều năm mà không dám hỏi ai có bình thường không.
@@ -205,6 +229,10 @@ Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo, không cần xưng t�
 ## Đau tinh hoàn
 
 Tiêu đề trang: Đau tinh hoàn: có loại để theo dõi, có loại phải đi viện trong vài giờ
+
+Tiêu đề SEO: Đau tinh hoàn: nguyên nhân, khi nào cấp cứu
+
+Mô tả: Đau tinh hoàn đột ngột có thể là xoắn tinh hoàn cần cấp cứu. Các nguyên nhân khác: viêm mào tinh, giãn tĩnh mạch, chấn thương.
 
 Cơn đau ở tinh hoàn khiến đàn ông nào cũng hoảng. Có người đau âm ỉ nhiều tuần, lúc có lúc không, nhưng ngại đi khám nên cứ chờ xem có tự hết. Có người sờ thấy một cục cứng nhỏ và không dám nghĩ tiếp.
 
@@ -244,6 +272,10 @@ Nút: Đặt lịch khám · Gọi [số điện thoại]
 
 Tiêu đề trang: Mong con đã lâu: người chồng cũng cần được kiểm tra, và việc này đơn giản hơn anh nghĩ
 
+Tiêu đề SEO: Vô sinh nam: tinh dịch đồ và điều trị
+
+Mô tả: Vợ chồng mong con trên 1 năm chưa có nên khám cả hai. Tinh dịch đồ, nội tiết, siêu âm bìu và hướng điều trị vô sinh nam.
+
 Cưới được hơn một năm mà vẫn chưa có tin vui. Vợ đã đi khám phụ khoa vài lần, uống thuốc, chịu áp lực từ hai bên gia đình. Còn anh thì chưa đi khám lần nào, một phần vì nghĩ mình khỏe, một phần vì ngại.
 
 Trên thực tế, ở khoảng một nửa số cặp vợ chồng hiếm muộn có nguyên nhân liên quan đến người chồng. Kiểm tra cho chồng thường nhanh, ít tốn kém hơn nhiều so với các xét nghiệm cho vợ, và có thể giúp cả hai đỡ mất nhiều tháng chờ đợi.
@@ -276,6 +308,10 @@ Nút: Đặt lịch xét nghiệm tinh dịch đồ · Hỏi bác sĩ qua Zalo
 
 Tiêu đề trang: Người mệt, dễ cáu, chuyện vợ chồng nhạt dần sau tuổi 40: kiểm tra nội tiết trước khi tự mua thuốc bổ
 
+Tiêu đề SEO: Mãn dục nam: thiếu testosterone tuổi trung niên
+
+Mô tả: Mệt mỏi, giảm ham muốn, giảm cơ, tăng mỡ bụng có thể do thiếu testosterone. Xét nghiệm và điều trị an toàn, có theo dõi.
+
 Anh vẫn đi làm, vẫn lo cho gia đình, nhưng thấy mình khác trước. Sáng dậy không tỉnh táo, chiều về là muốn nằm. Bụng to ra dù ăn không nhiều hơn. Dễ nóng nảy với vợ con. Chuyện gần gũi thưa dần, những lần cương buổi sáng cũng gần như không còn.
 
 Bạn bè mách uống rượu ngâm, thuốc bổ thận, hay mua testosterone trên mạng về tiêm. Trước khi làm bất cứ điều gì, anh nên biết cơ thể mình đang thiếu gì thật.
@@ -303,3 +339,159 @@ Anh biết mình có thiếu nội tiết thật hay không, dựa trên xét ng
 Gói liên quan: Nam khoa nâng cao (sinh lý và nội tiết), [giá].
 
 Nút: Đặt lịch đánh giá nội tiết · Hỏi bác sĩ qua Zalo
+
+
+## Khám nam khoa
+
+Tiêu đề trang: Đi khám nam khoa lần đầu: bác sĩ hỏi gì, khám gì, chi phí bao nhiêu
+
+Tiêu đề SEO: Khám nam khoa gồm những gì? Chi phí bao nhiêu
+
+Mô tả: Quy trình khám nam khoa từng bước, xét nghiệm thường làm, cách chuẩn bị. Khám lẻ 150.000đ, khám kèm siêu âm 200.000đ, báo giá trước.
+
+Duyệt: chờ bác sĩ
+
+Nhiều anh ngại đi khám nam khoa vì không biết sẽ bị hỏi gì, khám thế nào, có bị làm thêm xét nghiệm không cần thiết hay không. Chính sự mơ hồ đó khiến bệnh kéo dài nhiều năm.
+
+Biết trước quy trình giúp bạn bớt ngại và chuẩn bị đúng.
+
+### Khi nào nên đi khám nam khoa
+
+- Rối loạn cương, xuất tinh sớm, giảm ham muốn.
+- Đau, sưng, sờ thấy khối ở tinh hoàn hay bìu.
+- Bao quy đầu dài, hẹp, hay viêm.
+- Tiết dịch, nổi mụn, vết loét ở dương vật.
+- Vợ chồng quan hệ đều trên một năm mà chưa có con.
+- Trước khi kết hôn, muốn kiểm tra sức khỏe sinh sản.
+
+### Một buổi khám diễn ra thế nào
+
+1. Hỏi chuyện riêng: bác sĩ hỏi về triệu chứng, thời gian bị, bệnh nền, thuốc đang dùng, đời sống tình dục. Bạn có thể dùng tên gọi khác, thông tin được giữ kín.
+2. Khám: bác sĩ khám bộ phận sinh dục ngoài, tinh hoàn, thừng tinh, khám tuyến tiền liệt khi cần. Mỗi lượt khám chỉ có bác sĩ và bạn trong phòng.
+3. Siêu âm nếu cần: siêu âm tinh hoàn, bìu, siêu âm Doppler để xem mạch máu.
+4. Xét nghiệm khi thật sự cần: nước tiểu, nội tiết, tinh dịch đồ, xét nghiệm bệnh lây truyền. Bác sĩ giải thích vì sao cần và báo giá trước.
+5. Kết luận: bạn biết rõ mình bị gì, có những lựa chọn điều trị nào và chi phí ra sao.
+
+### Cần chuẩn bị gì
+
+Không cần nhịn ăn, trừ khi được dặn xét nghiệm máu buổi sáng. Nếu làm tinh dịch đồ, kiêng xuất tinh từ 2 đến 7 ngày. Mang theo kết quả xét nghiệm và đơn thuốc cũ nếu có. Vệ sinh bình thường, không cần cạo lông.
+
+### Chi phí
+
+Khám lẻ [số tiền], khám kèm siêu âm 200.000đ. Nếu muốn kiểm tra đầy đủ, có các gói nam khoa với giá trọn gói ghi rõ từng mục. Xét nghiệm thêm chỉ làm khi cần và được báo giá trước.
+
+### Câu hỏi thường gặp
+
+**Khám nam khoa có đau không?**
+
+Không. Khám bên ngoài và siêu âm hoàn toàn không đau. Khám tuyến tiền liệt chỉ hơi khó chịu trong vài giây và chỉ làm khi thật sự cần.
+
+**Ai là người khám cho tôi?**
+
+Người khám là [Học vị, tên bác sĩ], bác sĩ chuyên khoa Tiết niệu, Nam khoa. Bạn nói chuyện riêng với bác sĩ, không qua tư vấn viên.
+
+**Có bắt buộc làm xét nghiệm không?**
+
+Không. Nhiều trường hợp chỉ cần khám và siêu âm là đủ để kết luận. Xét nghiệm chỉ làm khi kết quả giúp thay đổi cách điều trị.
+
+Gói liên quan: Nam khoa cơ bản, [giá].
+
+Nút: Đặt lịch khám nam khoa · Hỏi kín qua Zalo
+
+## Xuất tinh ra máu
+
+Tiêu đề trang: Tinh dịch có máu: đáng sợ khi nhìn thấy, nhưng phần lớn là lành tính
+
+Tiêu đề SEO: Xuất tinh ra máu: nguyên nhân, có nguy hiểm không
+
+Mô tả: Tinh dịch màu hồng, đỏ hay nâu thường do viêm tuyến tiền liệt, viêm túi tinh. Khi nào cần khám kỹ, nhất là nam giới trên 40 tuổi.
+
+Duyệt: chờ bác sĩ
+
+Thấy tinh dịch có màu hồng, đỏ hay nâu sẫm, hầu hết các anh đều hoảng. Tin tốt là ở nam giới trẻ, xuất tinh ra máu phần lớn do nguyên nhân lành tính và tự hết sau vài tuần.
+
+Tuy vậy, nếu bị nhiều lần, kéo dài, hoặc bạn đã trên 40 tuổi, nên đi khám để loại trừ bệnh ở tuyến tiền liệt.
+
+### Nguyên nhân thường gặp
+
+- Viêm tuyến tiền liệt, viêm túi tinh, viêm niệu đạo, kể cả do bệnh lây qua đường tình dục.
+- Sau thủ thuật như sinh thiết tuyến tiền liệt.
+- Quan hệ hoặc thủ dâm quá mạnh, kiêng lâu ngày rồi xuất tinh.
+- Sỏi túi tinh, nang ống phóng tinh.
+- Ít gặp hơn: tăng huyết áp nặng, rối loạn đông máu, dùng thuốc chống đông, ung thư tuyến tiền liệt.
+
+### Khi nào cần đi khám
+
+Bị nhiều lần hoặc kéo dài trên một tháng; kèm tiểu buốt, tiểu ra máu, sốt, đau khi xuất tinh, đau tầng sinh môn; bạn trên 40 tuổi; hoặc có bạn tình mới, quan hệ không an toàn.
+
+### Khám tại [Tên phòng khám]
+
+Bác sĩ hỏi bệnh, đo huyết áp, khám bộ phận sinh dục và tuyến tiền liệt. Bạn được xét nghiệm nước tiểu, xét nghiệm bệnh lây truyền nếu có nguy cơ, siêu âm tuyến tiền liệt và túi tinh. Nam giới trên 40 tuổi được xét nghiệm PSA. Điều trị theo nguyên nhân: phần lớn là kháng sinh đúng loại, hoặc chỉ cần theo dõi.
+
+### Câu hỏi thường gặp
+
+**Xuất tinh ra máu có tự khỏi không?**
+
+Ở nam giới trẻ, một lần đơn lẻ thường tự hết sau vài tuần. Nếu lặp lại, bạn nên đi khám.
+
+**Có cần kiêng quan hệ không?**
+
+Không bắt buộc. Xuất tinh đều đặn còn giúp đẩy máu cũ ra ngoài. Nếu nghi bệnh lây truyền, nên dùng bao cao su cho đến khi có kết quả xét nghiệm.
+
+**Xuất tinh ra máu có phải ung thư không?**
+
+Rất hiếm, nhất là ở người dưới 40 tuổi. Ở người lớn tuổi, bác sĩ sẽ kiểm tra PSA và tuyến tiền liệt để loại trừ.
+
+Gói liên quan: Tầm soát tuyến tiền liệt, [giá].
+
+Nút: Đặt lịch khám nam khoa · Hỏi kín qua Zalo
+
+## Tràn dịch màng tinh hoàn
+
+Tiêu đề trang: Bìu một bên to dần mà không đau: có thể là tràn dịch màng tinh hoàn
+
+Tiêu đề SEO: Tràn dịch màng tinh hoàn: dấu hiệu, khi nào cần mổ
+
+Mô tả: Tràn dịch màng tinh hoàn làm bìu to dần, thường không đau. Siêu âm phân biệt với thoát vị bẹn, khối u. Khi nào theo dõi, khi nào cần mổ.
+
+Duyệt: chờ bác sĩ
+
+Một bên bìu to dần lên trong nhiều tháng, mềm, nặng, nhưng không đau. Nhiều anh ngại nên để đến khi bìu to hẳn mới đi khám.
+
+Thường đó là tràn dịch màng tinh hoàn: dịch tụ lại giữa hai lớp màng bao quanh tinh hoàn. Bệnh lành tính, nhưng cần siêu âm để chắc chắn không phải nguyên nhân khác.
+
+### Vì sao bị tràn dịch
+
+Ở người lớn, hay gặp sau viêm tinh hoàn, viêm mào tinh, chấn thương bìu, sau mổ vùng bẹn bìu, hoặc không rõ nguyên nhân. Ít gặp hơn, tràn dịch là phản ứng của một khối u tinh hoàn bên dưới, vì vậy luôn cần siêu âm.
+
+Ở trẻ nhỏ, tràn dịch thường do một ống thông nhỏ giữa ổ bụng và bìu chưa đóng lại, nhiều trường hợp tự hết trong 1 đến 2 năm đầu đời.
+
+### Dễ nhầm với bệnh gì
+
+Thoát vị bẹn: khối phồng to lên khi ho, rặn và xẹp khi nằm. Giãn tĩnh mạch thừng tinh: sờ thấy búi như búi giun. Nang mào tinh. Khối u tinh hoàn: cứng, chắc. Siêu âm phân biệt được các bệnh này trong vài phút.
+
+### Khi nào cần đi khám
+
+Khi thấy bìu to bất thường, sờ thấy khối, hoặc bìu nặng gây khó chịu. Đến cấp cứu ngay nếu đau bìu dữ dội đột ngột, bìu sưng đỏ kèm sốt.
+
+### Khám và điều trị tại [Tên phòng khám]
+
+Bác sĩ khám và siêu âm bìu ngay trong buổi để xác định dịch và kiểm tra tinh hoàn bên dưới. Tràn dịch ít, không khó chịu có thể theo dõi. Tràn dịch nhiều, gây nặng, vướng víu thường được điều trị bằng phẫu thuật nhỏ, bác sĩ tư vấn cụ thể và giới thiệu nơi thực hiện. Chọc hút dịch đơn thuần dễ tái phát nên ít được dùng. Khám kèm siêu âm 200.000đ.
+
+### Câu hỏi thường gặp
+
+**Tràn dịch màng tinh hoàn có tự hết không?**
+
+Ở trẻ nhỏ thường tự hết. Ở người lớn ít khi tự hết, nhưng nếu dịch ít và không khó chịu thì chỉ cần theo dõi.
+
+**Tràn dịch màng tinh hoàn có gây vô sinh không?**
+
+Thường không, vì dịch nằm ngoài tinh hoàn. Điều cần làm là tìm nguyên nhân như viêm hay khối u, vì những bệnh này mới có thể ảnh hưởng.
+
+**Mổ tràn dịch màng tinh hoàn có phải nằm viện lâu không?**
+
+Đây là phẫu thuật nhỏ, thời gian nằm viện ngắn. Bác sĩ sẽ giải thích cụ thể cách mổ, thời gian nghỉ và tái khám cho trường hợp của bạn.
+
+Gói liên quan: Nam khoa cơ bản, [giá].
+
+Nút: Đặt lịch siêu âm bìu · Hỏi kín qua Zalo

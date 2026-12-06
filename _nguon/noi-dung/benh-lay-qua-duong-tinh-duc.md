@@ -6,6 +6,10 @@ Mỗi bài là một trang riêng trên website. Trên web nên gọi phân khu 
 
 Tiêu đề trang: Tiểu buốt, ra mủ sau một lần quan hệ: đừng tự mua kháng sinh, lậu ngày càng khó chữa
 
+Tiêu đề SEO: Bệnh lậu: dấu hiệu, xét nghiệm và điều trị
+
+Mô tả: Tiểu buốt, chảy mủ niệu đạo sau quan hệ có thể là bệnh lậu. Xét nghiệm PCR, điều trị đúng phác đồ, khám kín đáo.
+
 Vài ngày sau một lần quan hệ, anh thấy buốt rát khi đi tiểu. Buổi sáng có giọt dịch đục, vàng hoặc xanh ở đầu dương vật, dính cả vào quần lót. Anh hiểu chuyện gì đang xảy ra, nhưng không dám đi khám, không biết nói sao với vợ.
 
 Nhiều người ra hiệu thuốc mua kháng sinh uống vài ngày. Triệu chứng có thể bớt, nhưng vi khuẩn lậu hiện nay đã kháng nhiều loại thuốc uống thông thường. Bệnh âm thầm kéo dài, lây sang người khác và gây biến chứng.
@@ -39,6 +43,10 @@ Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo, không cần xưng t�
 ## Giang mai
 
 Tiêu đề trang: Vết loét không đau rồi tự lành: đó có thể là lúc giang mai dễ bị bỏ qua nhất
+
+Tiêu đề SEO: Bệnh giang mai: dấu hiệu, xét nghiệm, điều trị
+
+Mô tả: Giang mai giai đoạn đầu có vết loét không đau rồi tự lành, nhưng bệnh vẫn tiến triển. Xét nghiệm máu và điều trị khỏi được.
 
 Vài tuần sau một lần quan hệ, bạn thấy một vết loét nhỏ ở vùng kín hoặc quanh miệng. Không đau, không ngứa, bờ hơi cứng. Bạn chưa kịp quyết định có đi khám hay không thì vài tuần sau vết loét tự lành. Bạn thở phào và quên đi.
 
@@ -76,6 +84,10 @@ Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo
 
 Tiêu đề trang: Nốt lạ ở vùng kín: khám để biết có phải sùi không, xử lý kín đáo, theo dõi tái phát
 
+Tiêu đề SEO: Sùi mào gà: dấu hiệu và cách điều trị
+
+Mô tả: Sùi mào gà do HPV gây nốt sần ở vùng sinh dục, hậu môn. Phân biệt với hạt ngọc dương vật, điều trị và báo giá trước.
+
 Bạn phát hiện vài nốt nhỏ, mềm, màu hồng hoặc màu da ở dương vật, bìu, vùng kín hay quanh hậu môn. Có nốt liền nhau thành mảng sần sùi. Không đau, ít ngứa, nhưng bạn không ngủ được vì lo.
 
 Bạn tìm trên mạng, xem ảnh, càng xem càng hoảng. Có người tự mua thuốc bôi, có người tự cắt, tự đốt ở nhà, gây loét, nhiễm trùng và để lại sẹo.
@@ -112,6 +124,10 @@ Nút: Đặt lịch khám kín · Gửi ảnh hỏi bác sĩ qua Zalo
 
 Tiêu đề trang: Không có triệu chứng không có nghĩa là không bị: nhiều bệnh lây qua đường tình dục rất âm thầm
 
+Tiêu đề SEO: Bệnh xã hội: chlamydia, herpes, HIV, viêm gan B
+
+Mô tả: Nhiều bệnh lây qua đường tình dục không có triệu chứng. Xét nghiệm đúng thời điểm, điều trị kín đáo, PEP trong 72 giờ khi có nguy cơ HIV.
+
 Bạn không đau, không ra mủ, không có nốt lạ. Nhưng bạn vẫn băn khoăn về một lần quan hệ không dùng bao cao su, hay vừa biết bạn tình cũ có bệnh. Bạn không biết mình có nên đi xét nghiệm không, xét nghiệm gì, và lúc nào.
 
 Ngoài lậu, giang mai, sùi mào gà, còn nhiều bệnh lây qua đường tình dục khác. Khá nhiều bệnh không gây triệu chứng trong thời gian dài, chỉ xét nghiệm mới phát hiện.
@@ -140,6 +156,120 @@ Các bệnh do vi khuẩn và ký sinh trùng được điều trị tại phòn
 ### Điều bạn nhận được
 
 Một lần khám riêng để biết chắc tình trạng của mình, thay vì lo lắng và tự đoán. Gói tầm soát có giá trọn gói, kết quả được bác sĩ giải thích trực tiếp.
+
+Gói liên quan: Gói bệnh lây qua đường tình dục, [giá].
+
+Nút: Đặt lịch xét nghiệm kín · Hỏi bác sĩ qua Zalo, không cần xưng tên
+
+
+## Hạt ngọc dương vật hay sùi mào gà
+
+Tiêu đề trang: Nổi hạt nhỏ quanh đầu dương vật: phần lớn là hạt ngọc lành tính, không phải sùi mào gà
+
+Tiêu đề SEO: Hạt ngọc dương vật hay sùi mào gà? Cách phân biệt
+
+Mô tả: Hạt ngọc dương vật là những sẩn nhỏ đều nhau quanh rãnh quy đầu, lành tính, không lây. Cách phân biệt với sùi mào gà và khi nào cần khám.
+
+Duyệt: chờ bác sĩ
+
+Một ngày soi gương, bạn thấy một hay hai hàng hạt nhỏ li ti quanh vành đầu dương vật. Tìm trên mạng, hình nào cũng giống sùi mào gà, càng xem càng sợ.
+
+Rất nhiều trường hợp đó là hạt ngọc dương vật: hoàn toàn bình thường, không lây, không phải bệnh xã hội. Nhưng tự nhìn ảnh để đoán thì dễ nhầm, và nỗi sợ có thể khiến bạn mua thuốc bôi hay đi đốt không cần thiết.
+
+### Hạt ngọc dương vật là gì
+
+Là những sẩn nhỏ cỡ 1 đến 3 mm, màu da hoặc trắng hồng, xếp thành một đến vài hàng đều nhau vòng quanh rãnh quy đầu. Khá nhiều nam giới trưởng thành có hạt ngọc, nhất là người chưa cắt bao quy đầu. Hạt không đau, không ngứa, không lây và không cần điều trị.
+
+Một dạng lành tính khác là hạt Fordyce: những đốm nhỏ màu trắng vàng trên thân dương vật hoặc bìu, là tuyến bã nhờn bình thường.
+
+### Sùi mào gà khác thế nào
+
+Sùi mào gà do virus HPV gây ra và lây qua quan hệ tình dục. Nốt sùi mọc rải rác, không theo hàng, kích thước không đều, bề mặt sần sùi như súp lơ, có thể ở thân dương vật, bìu, hậu môn, và to dần, lan dần theo thời gian.
+
+| | Hạt ngọc dương vật | Sùi mào gà |
+|---|---|---|
+| Vị trí | Vòng quanh rãnh quy đầu | Bất kỳ đâu ở vùng sinh dục, hậu môn |
+| Hình dạng | Đều nhau, xếp thành hàng | Không đều, sần sùi, mọc rải rác |
+| Thay đổi | Gần như giữ nguyên nhiều năm | To dần, lan dần |
+| Lây | Không | Có, qua quan hệ tình dục |
+| Điều trị | Không cần | Cần điều trị và khám cả bạn tình |
+
+### Khi nào nên đi khám
+
+Khi bạn không chắc chắn; nốt mới mọc sau khi quan hệ với bạn tình mới; nốt to dần, rỉ máu, ngứa hoặc loét; có nốt ở hậu môn.
+
+### Khám tại [Tên phòng khám]
+
+Bác sĩ nhìn trực tiếp và soi kỹ dưới đèn, thường kết luận được ngay trong buổi khám. Nếu là hạt ngọc, bạn được giải thích rõ và không phải điều trị gì. Nếu là sùi mào gà, bác sĩ báo giá trước theo số lượng và vị trí nốt, và tư vấn xét nghiệm các bệnh lây truyền khác.
+
+### Câu hỏi thường gặp
+
+**Hạt ngọc dương vật có lây cho bạn tình không?**
+
+Không. Hạt ngọc không phải nhiễm trùng nên không lây.
+
+**Có nên đốt hay tẩy hạt ngọc không?**
+
+Không cần, vì hạt ngọc không ảnh hưởng sức khỏe. Can thiệp không cần thiết có thể gây đau, sẹo, nhiễm trùng.
+
+**Tự mua thuốc bôi trị sùi có được không?**
+
+Không nên. Bôi nhầm thuốc trị sùi lên hạt ngọc hay vùng da lành dễ gây bỏng, loét. Hãy để bác sĩ xác định trước.
+
+Gói liên quan: Gói bệnh lây qua đường tình dục, [giá].
+
+Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo, không cần xưng tên
+
+## Xét nghiệm bệnh xã hội
+
+Tiêu đề trang: Xét nghiệm bệnh xã hội: làm vào lúc nào để kết quả chính xác, và gồm những gì
+
+Tiêu đề SEO: Xét nghiệm bệnh xã hội: khi nào làm, gồm những gì
+
+Mô tả: Sau quan hệ không an toàn bao lâu thì xét nghiệm được HIV, giang mai, lậu, chlamydia? Xét nghiệm gồm những gì, kín đáo, báo giá trước.
+
+Duyệt: chờ bác sĩ
+
+Sau một lần quan hệ không an toàn, nhiều người mất ngủ vì lo. Có người đi xét nghiệm ngay hôm sau và yên tâm vì kết quả âm tính, trong khi lúc đó còn quá sớm để xét nghiệm phát hiện được bệnh.
+
+Mỗi bệnh có một giai đoạn cửa sổ, tức là khoảng thời gian từ lúc nhiễm đến lúc xét nghiệm phát hiện được. Làm đúng thời điểm mới có kết quả đáng tin.
+
+### Nên xét nghiệm vào lúc nào
+
+| Bệnh | Phát hiện được sau khoảng | Nên xét nghiệm lại |
+|---|---|---|
+| Lậu, chlamydia (PCR) | 1 đến 2 tuần | Khi có triệu chứng |
+| Giang mai | 3 đến 6 tuần | Sau 3 tháng |
+| HIV (xét nghiệm thế hệ 4) | 4 đến 6 tuần | Sau 3 tháng để chắc chắn |
+| Viêm gan B | 4 đến 6 tuần | Sau 3 tháng |
+
+Nếu vừa có nguy cơ cao nhiễm HIV, đừng chờ xét nghiệm: hãy dùng thuốc phòng lây nhiễm sau phơi nhiễm (PEP) càng sớm càng tốt, chậm nhất trong 72 giờ.
+
+### Xét nghiệm gồm những gì
+
+Tùy nguy cơ và triệu chứng, bác sĩ chọn xét nghiệm phù hợp: mẫu nước tiểu đầu dòng hoặc dịch niệu đạo, âm đạo để tìm lậu, chlamydia, mycoplasma, trichomonas bằng PCR; mẫu máu để xét nghiệm giang mai, HIV, viêm gan B, viêm gan C; và khám trực tiếp để phát hiện sùi mào gà, herpes.
+
+### Kín đáo thế nào
+
+Bạn có thể đăng ký bằng tên gọi khác. Tin nhắn xác nhận không ghi tên dịch vụ. Kết quả được bác sĩ giải thích trực tiếp cho bạn.
+
+### Chi phí
+
+Gói bệnh lây qua đường tình dục có giá trọn gói, ghi rõ từng mục xét nghiệm. Xét nghiệm lẻ được báo giá trước khi làm.
+
+### Câu hỏi thường gặp
+
+**Xét nghiệm có cần nhịn ăn không?**
+
+Không cần. Với mẫu nước tiểu, nên nhịn tiểu ít nhất 1 đến 2 giờ trước khi lấy mẫu.
+
+**Bạn tình có cần xét nghiệm không?**
+
+Nên. Nếu một người có bệnh mà người kia không điều trị, bệnh sẽ lây qua lại.
+
+**Không có triệu chứng có cần xét nghiệm không?**
+
+Có. Chlamydia, giang mai, HIV thường không có triệu chứng ở giai đoạn đầu.
 
 Gói liên quan: Gói bệnh lây qua đường tình dục, [giá].
 
