@@ -1735,14 +1735,20 @@ def bao_mat():
 <h2>Phòng khám nhận những thông tin nào</h2>
 <ul><li><b>Khi đặt lịch:</b> tên gọi (có thể là tên khác), số điện thoại, ngày giờ và chuyên khoa bạn chọn.</li>
 <li><b>Khi gửi câu hỏi cho bác sĩ:</b> nội dung câu hỏi, và số Zalo nếu bạn muốn nhận trả lời riêng.</li>
-<li><b>Khi làm bài tự kiểm tra:</b> không nhận gì. Điểm được tính ngay trên máy bạn.</li></ul>
+<li><b>Khi làm bài tự kiểm tra:</b> không nhận gì. Điểm được tính ngay trên máy bạn.</li>
+<li><b>Khi nhắn tin trong khung chat trên website, qua Facebook Messenger hoặc Zalo của phòng khám:</b> nội dung tin nhắn, tên hiển thị và mã người gửi mà Facebook hoặc Zalo cung cấp cho phòng khám, và số điện thoại nếu bạn để lại. Phòng khám không nhận mật khẩu, danh sách bạn bè hay thông tin nào khác trong tài khoản của bạn.</li></ul>
 <h2>Dùng để làm gì</h2>
-<p>Chỉ để gọi xác nhận, nhắc lịch và trả lời câu hỏi của bạn. Phòng khám không bán, không chia sẻ thông tin cho bên khác và không dùng để quảng cáo.</p>
+<p>Chỉ để tư vấn, gọi xác nhận, nhắc lịch và trả lời câu hỏi của bạn. Tin nhắn từ website, Messenger và Zalo được gom vào phần mềm chăm sóc khách hàng riêng của phòng khám, chạy trên máy chủ Cloudflare; chỉ nhân viên phòng khám đăng nhập mới xem được. Phòng khám không bán, không chia sẻ thông tin cho bên khác và không dùng để quảng cáo.</p>
 <p>Nếu bạn chọn "tin nhắn không ghi tên bệnh", mọi tin nhắn và cuộc gọi chỉ nói "lịch hẹn tại phòng khám".</p>
 <h2>Ai xem được, lưu bao lâu</h2>
 <p>Chỉ bác sĩ và nhân viên tiếp nhận của phòng khám. Lịch hẹn được lưu trong lịch làm việc của phòng khám. Thông tin đặt lịch của người không đến khám được xóa sau 6 tháng. Hồ sơ khám bệnh được lưu theo quy định của Luật Khám bệnh, chữa bệnh.</p>
 <h2>Quyền của bạn</h2>
 <p>Bạn có quyền xem, sửa, yêu cầu xóa thông tin của mình hoặc rút lại sự đồng ý bất cứ lúc nào. Chỉ cần gọi hoặc nhắn Zalo {inline(TEL_SHOW)}.</p>
+<h2 id="xoa-du-lieu">Cách yêu cầu xóa dữ liệu</h2>
+<p>Bạn có thể yêu cầu xóa toàn bộ tin nhắn và thông tin của mình, kể cả tin nhắn gửi qua Facebook Messenger hoặc Zalo:</p>
+<ol><li>Nhắn vào Fanpage hoặc Zalo của phòng khám câu "Xóa dữ liệu của tôi", hoặc gọi {inline(TEL_SHOW)}.</li>
+<li>Phòng khám xóa cuộc trò chuyện, tên, số điện thoại và lịch hẹn của bạn khỏi phần mềm trong vòng 7 ngày làm việc và nhắn lại để xác nhận.</li></ol>
+<p>Hồ sơ khám bệnh (nếu bạn đã đến khám) được giữ theo thời hạn mà Luật Khám bệnh, chữa bệnh bắt buộc.</p>
 <h2>Công cụ đo lường</h2>
 {ga_txt}
 <h2>Liên hệ</h2>
