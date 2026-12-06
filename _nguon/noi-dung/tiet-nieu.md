@@ -213,8 +213,6 @@ Tiêu đề SEO: Tiểu ra máu: nguyên nhân và khi nào nguy hiểm
 
 Mô tả: Tiểu ra máu có thể do sỏi, nhiễm trùng, tuyến tiền liệt hay khối u bàng quang. Khi nào cần khám, khám gồm những gì, chi phí bao nhiêu.
 
-Duyệt: chờ bác sĩ
-
 Nước tiểu bỗng có màu hồng, đỏ hay nâu như nước trà đặc. Có người kèm đau buốt, có người không đau gì, đi tiểu vài lần sau thì nước tiểu trong lại và nghĩ là đã hết.
 
 Máu trong nước tiểu luôn có lý do. Phần lớn là bệnh lành tính và chữa được. Một số ít là dấu hiệu sớm của khối u ở bàng quang hay thận, và lúc đó phát hiện sớm có ý nghĩa rất lớn. Vì vậy tiểu ra máu không nên để tự hết rồi bỏ qua.
@@ -266,8 +264,6 @@ Tiêu đề trang: Đêm nào cũng dậy đi tiểu hai ba lần: nguyên nhân
 Tiêu đề SEO: Tiểu đêm nhiều lần: nguyên nhân và cách xử lý
 
 Mô tả: Tiểu đêm từ 2 lần trở lên làm mất ngủ. Nguyên nhân có thể do tuyến tiền liệt, bàng quang tăng hoạt, uống nước buổi tối, tiểu đường hay phù chân.
-
-Duyệt: chờ bác sĩ
 
 Thức dậy một lần trong đêm để đi tiểu là bình thường, nhất là sau 60 tuổi. Từ hai lần trở lên, giấc ngủ bị cắt vụn, sáng dậy mệt mỏi, người lớn tuổi còn dễ té ngã khi đi lại trong đêm.
 
@@ -321,8 +317,6 @@ Tiêu đề SEO: Nang thận có nguy hiểm không? Khi nào cần điều tr�
 
 Mô tả: Nang thận đơn thuần rất hay gặp và thường lành tính. Khi nào nang chỉ cần theo dõi, khi nào cần chụp thêm hay can thiệp, theo bác sĩ tiết niệu.
 
-Duyệt: chờ bác sĩ
-
 Bạn đi khám sức khỏe, siêu âm bụng và nhận kết quả "nang thận trái 2 cm". Không đau, không triệu chứng gì, nhưng chữ "nang" làm nhiều người lo lắng.
 
 Tin tốt là nang thận đơn thuần rất hay gặp, càng lớn tuổi càng nhiều, và đa số không gây hại gì. Điều quan trọng là xác định đúng đó là nang đơn thuần hay nang phức tạp.
@@ -369,8 +363,6 @@ Tiêu đề SEO: Nước tiểu có bọt: khi nào là dấu hiệu bệnh th�
 
 Mô tả: Nước tiểu có bọt mịn, lâu tan có thể do đạm niệu, hay gặp ở người tiểu đường, cao huyết áp. Cách phân biệt và các xét nghiệm cần làm.
 
-Duyệt: chờ bác sĩ
-
 Bọt trong bồn cầu không phải lúc nào cũng là bệnh. Tiểu mạnh, nhịn tiểu lâu, nước tiểu đậm vì uống ít nước đều có thể tạo bọt, và bọt tan sau một hai phút.
 
 Đáng lưu ý là bọt nhỏ, mịn như bọt xà phòng, ngày nào cũng có và lâu tan. Đó có thể là dấu hiệu nước tiểu có đạm, tức là bộ lọc của thận đang bị tổn thương.
@@ -412,8 +404,6 @@ Tiêu đề trang: Són tiểu sau mổ tuyến tiền liệt: phần lớn sẽ
 Tiêu đề SEO: Són tiểu sau mổ tuyến tiền liệt: bao lâu thì hết
 
 Mô tả: Són tiểu sau mổ cắt tuyến tiền liệt rất thường gặp và phần lớn cải thiện dần. Cách tập cơ sàn chậu đúng, khi nào cần khám lại.
-
-Duyệt: chờ bác sĩ
 
 Sau mổ tuyến tiền liệt, nhất là mổ cắt tận gốc vì ung thư, nhiều người bị rỉ nước tiểu khi ho, khi đứng dậy, phải dùng tã hay miếng lót. Có người lo lắng, có người ngại nói với ai, kể cả với bác sĩ đã mổ cho mình.
 

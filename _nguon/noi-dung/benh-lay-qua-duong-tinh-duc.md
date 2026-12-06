@@ -170,8 +170,6 @@ Tiêu đề SEO: Hạt ngọc dương vật hay sùi mào gà? Cách phân biệ
 
 Mô tả: Hạt ngọc dương vật là những sẩn nhỏ đều nhau quanh rãnh quy đầu, lành tính, không lây. Cách phân biệt với sùi mào gà và khi nào cần khám.
 
-Duyệt: chờ bác sĩ
-
 Một ngày soi gương, bạn thấy một hay hai hàng hạt nhỏ li ti quanh vành đầu dương vật. Tìm trên mạng, hình nào cũng giống sùi mào gà, càng xem càng sợ.
 
 Rất nhiều trường hợp đó là hạt ngọc dương vật: hoàn toàn bình thường, không lây, không phải bệnh xã hội. Nhưng tự nhìn ảnh để đoán thì dễ nhầm, và nỗi sợ có thể khiến bạn mua thuốc bôi hay đi đốt không cần thiết.
@@ -227,8 +225,6 @@ Tiêu đề trang: Xét nghiệm bệnh xã hội: làm vào lúc nào để k�
 Tiêu đề SEO: Xét nghiệm bệnh xã hội: khi nào làm, gồm những gì
 
 Mô tả: Sau quan hệ không an toàn bao lâu thì xét nghiệm được HIV, giang mai, lậu, chlamydia? Xét nghiệm gồm những gì, kín đáo, báo giá trước.
-
-Duyệt: chờ bác sĩ
 
 Sau một lần quan hệ không an toàn, nhiều người mất ngủ vì lo. Có người đi xét nghiệm ngay hôm sau và yên tâm vì kết quả âm tính, trong khi lúc đó còn quá sớm để xét nghiệm phát hiện được bệnh.
 

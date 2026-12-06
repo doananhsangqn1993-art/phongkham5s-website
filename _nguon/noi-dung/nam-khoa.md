@@ -349,8 +349,6 @@ Tiêu đề SEO: Khám nam khoa gồm những gì? Chi phí bao nhiêu
 
 Mô tả: Quy trình khám nam khoa từng bước, xét nghiệm thường làm, cách chuẩn bị. Khám lẻ 150.000đ, khám kèm siêu âm 200.000đ, báo giá trước.
 
-Duyệt: chờ bác sĩ
-
 Nhiều anh ngại đi khám nam khoa vì không biết sẽ bị hỏi gì, khám thế nào, có bị làm thêm xét nghiệm không cần thiết hay không. Chính sự mơ hồ đó khiến bệnh kéo dài nhiều năm.
 
 Biết trước quy trình giúp bạn bớt ngại và chuẩn bị đúng.
@@ -406,8 +404,6 @@ Tiêu đề SEO: Xuất tinh ra máu: nguyên nhân, có nguy hiểm không
 
 Mô tả: Tinh dịch màu hồng, đỏ hay nâu thường do viêm tuyến tiền liệt, viêm túi tinh. Khi nào cần khám kỹ, nhất là nam giới trên 40 tuổi.
 
-Duyệt: chờ bác sĩ
-
 Thấy tinh dịch có màu hồng, đỏ hay nâu sẫm, hầu hết các anh đều hoảng. Tin tốt là ở nam giới trẻ, xuất tinh ra máu phần lớn do nguyên nhân lành tính và tự hết sau vài tuần.
 
 Tuy vậy, nếu bị nhiều lần, kéo dài, hoặc bạn đã trên 40 tuổi, nên đi khám để loại trừ bệnh ở tuyến tiền liệt.
@@ -453,8 +449,6 @@ Tiêu đề trang: Bìu một bên to dần mà không đau: có thể là tràn
 Tiêu đề SEO: Tràn dịch màng tinh hoàn: dấu hiệu, khi nào cần mổ
 
 Mô tả: Tràn dịch màng tinh hoàn làm bìu to dần, thường không đau. Siêu âm phân biệt với thoát vị bẹn, khối u. Khi nào theo dõi, khi nào cần mổ.
-
-Duyệt: chờ bác sĩ
 
 Một bên bìu to dần lên trong nhiều tháng, mềm, nặng, nhưng không đau. Nhiều anh ngại nên để đến khi bìu to hẳn mới đi khám.
 

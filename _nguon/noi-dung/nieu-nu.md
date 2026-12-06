@@ -159,8 +159,6 @@ Tiêu đề SEO: Són tiểu sau sinh: bao lâu thì hết, tập thế nào
 
 Mô tả: Són tiểu khi ho, cười, hắt hơi sau sinh rất thường gặp. Cách tập cơ sàn chậu đúng, khi nào cần khám, luôn có nhân viên nữ đi cùng khi khám.
 
-Duyệt: chờ bác sĩ
-
 Sau sinh, nhiều chị bị rỉ nước tiểu mỗi khi ho, hắt hơi, cười lớn hay bế con. Có chị ngại nên giấu, có chị nghĩ sinh con xong ai cũng vậy và chịu đựng nhiều năm.
 
 Són tiểu sau sinh rất thường gặp, nhưng không phải điều bình thường phải chấp nhận. Phần lớn cải thiện tốt nếu tập cơ sàn chậu đúng cách.
