@@ -402,9 +402,11 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 <meta property="og:title" content="{html.escape(full_title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
+{f'<meta property="og:image" content="{dom0}/assets/img/logo.jpg">' if dom0 else ''}
 <meta name="theme-color" content="#2E4824">
 {canon}
-<link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{r}assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
@@ -415,7 +417,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 <a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
 <header class="site-header">
 <div class="wrap header-in">
-<a class="logo" href="{r}index.html"><span class="logo-mark">{ICON_PLUS}</span><span class="logo-name">{inline("[Tên phòng khám]")}</span></a>
+<a class="logo" href="{r}index.html"><span class="logo-mark"><img src="{r}assets/img/logo-mark.png" width="40" height="40" alt=""></span><span class="logo-name">{inline("[Tên phòng khám]")}</span></a>
 <nav class="main-nav" aria-label="Điều hướng chính">{nav_html}</nav>
 <div class="header-actions">
 <a class="header-tel" href="{TEL_HREF}">{ICON_PHONE}{html.escape(TEL_SHOW)}</a>
@@ -438,6 +440,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 <footer class="site-footer">
 <div class="wrap footer-in">
 <div class="f-col f-main">
+<img class="f-logo" src="{r}assets/img/logo.jpg" width="120" height="120" alt="Logo {html.escape(CLINIC)}" loading="lazy">
 <p class="f-name">{inline("[Tên phòng khám]")}</p>
 <p>{inline("[Địa chỉ]")}.</p>
 <p>{HOURS_TEXT}.</p>
@@ -1265,6 +1268,8 @@ def clinic_schema():
         o["image"] = dom + "/assets/img/bac-si.jpg"
     if ZALO:
         o["sameAs"] = [ZALO]
+    if dom:
+        o["logo"] = dom + "/assets/img/logo.jpg"
     return o
 
 

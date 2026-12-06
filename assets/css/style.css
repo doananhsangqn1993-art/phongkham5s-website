@@ -840,3 +840,9 @@ a.quiz-aside:hover { color: var(--pine); background: var(--lamp-2); }
 
 /* Ảnh mặt tiền buổi tối cao hơn khung: giữ phần biển hiệu ở trên */
 .work-fig img[src$="pk-mat-tien-dem.jpg"] { object-position: center 2%; }
+
+/* Logo phòng khám */
+.logo-mark { width: 44px; height: 44px; background: #fff; overflow: hidden; }
+.logo-mark img { width: 40px; height: 40px; display: block; }
+.f-logo { width: 96px; height: 96px; border-radius: var(--r-m); background: #fff; display: block; margin-bottom: 14px; }
+@media (max-width: 900px) { .logo-mark { width: 40px; height: 40px; } .logo-mark img { width: 36px; height: 36px; } }
