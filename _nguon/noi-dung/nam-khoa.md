@@ -489,3 +489,78 @@ Thường không, vì dịch nằm ngoài tinh hoàn. Điều cần làm là tì
 Gói liên quan: Nam khoa cơ bản, [giá].
 
 Nút: Đặt lịch siêu âm bìu · Hỏi kín qua Zalo
+
+
+## Nữ hóa tuyến vú ở nam giới
+
+Tiêu đề trang: Ngực nam giới to lên, sờ thấy cục cứng dưới núm vú: thường lành tính, nhưng cần tìm đúng nguyên nhân
+
+Tiêu đề SEO: Nữ hóa tuyến vú ở nam: nguyên nhân, cách điều trị
+
+Mô tả: Vú to ở nam giới, sờ thấy cục dưới núm vú có thể do nữ hóa tuyến vú. Nguyên nhân từ nội tiết, thuốc, tuổi dậy thì. Khi nào tự hết, khi nào cần khám.
+
+Duyệt: chờ bác sĩ
+
+Ngực một hoặc hai bên to dần, sờ thấy một khối mềm hay hơi chắc ngay dưới núm vú, có khi căng đau khi chạm vào. Nhiều anh ngại cởi áo ở hồ bơi, ngại để vợ hay bạn gái thấy, và lo không biết có phải ung thư không.
+
+Tình trạng này gọi là nữ hóa tuyến vú (còn viết là nữ hoá tuyến vú): mô tuyến vú ở nam giới phát triển lớn hơn bình thường. Phần lớn là lành tính và có nguyên nhân rõ ràng. Tìm đúng nguyên nhân thì nhiều trường hợp tự nhỏ lại hoặc điều trị được.
+
+### Nữ hóa tuyến vú khác với ngực to do mỡ
+
+Ở người thừa cân, ngực to có thể chỉ do mỡ tích tụ, sờ thấy mềm đều, không có khối riêng dưới núm vú. Nữ hóa tuyến vú thật sự thì sờ thấy một đĩa mô chắc, đàn hồi, nằm ngay sau quầng vú. Siêu âm phân biệt được hai tình trạng này rất nhanh.
+
+### Vì sao nam giới bị nữ hóa tuyến vú
+
+Cơ thể nam giới luôn có cả hormone nam (testosterone) và một lượng nhỏ hormone nữ (estrogen). Khi cán cân lệch về phía estrogen, mô tuyến vú phát triển. Những lý do hay gặp:
+
+- Tuổi dậy thì: rất thường gặp ở bé trai 12 đến 16 tuổi, phần lớn tự hết sau 6 tháng đến 2 năm.
+- Tuổi trung niên và lớn tuổi: testosterone giảm dần theo tuổi.
+- Thuốc: một số thuốc điều trị tuyến tiền liệt, thuốc lợi tiểu spironolactone, một số thuốc dạ dày, thuốc tâm thần, thuốc kháng virus.
+- Thuốc tăng cơ, steroid đồng hóa dùng khi tập thể hình.
+- Uống nhiều rượu bia, bệnh gan, bệnh thận mạn, cường giáp.
+- Thiếu hụt testosterone do bệnh ở tinh hoàn.
+- Hiếm gặp: khối u ở tinh hoàn, tuyến thượng thận hoặc tuyến yên tiết hormone.
+
+### Khi nào cần đi khám
+
+Bạn nên đặt lịch khám nếu ngực to lên ở tuổi trưởng thành, to kéo dài quá 2 năm sau tuổi dậy thì, căng đau, hoặc to lên sau khi bắt đầu dùng một loại thuốc mới.
+
+Hãy khám sớm trong tuần nếu sờ thấy khối cứng chỉ ở một bên, khối dính chặt vào da hay thành ngực, da vùng vú bị lõm, núm vú tụt vào trong, chảy dịch hoặc máu ở núm vú, nổi hạch ở nách. Ung thư vú ở nam giới hiếm gặp, nhưng những dấu hiệu này cần được kiểm tra kỹ.
+
+### Khám tại [Tên phòng khám]
+
+Bác sĩ hỏi về các thuốc bạn đang dùng, thói quen uống rượu, tập thể hình, bệnh nền, rồi khám ngực và khám tinh hoàn. Bạn được siêu âm vú để xác định mô tuyến hay mỡ, kèm siêu âm tinh hoàn khi cần.
+
+Xét nghiệm máu được chỉ định theo từng trường hợp: hormone nam, hormone nữ, các hormone tuyến yên, chức năng gan, thận, tuyến giáp. Bác sĩ giải thích vì sao cần làm từng xét nghiệm và báo giá trước.
+
+### Điều trị thế nào
+
+Điều trị đi theo nguyên nhân tìm được: điều chỉnh hoặc đổi thuốc đang gây nữ hóa tuyến vú (không tự ý ngưng thuốc khi chưa hỏi bác sĩ), bổ sung testosterone khi thật sự thiếu, điều trị bệnh gan, tuyến giáp hay bệnh ở tinh hoàn.
+
+Ở tuổi dậy thì, phần lớn chỉ cần theo dõi. Nữ hóa tuyến vú mới xuất hiện, còn căng đau, có thể được bác sĩ cân nhắc dùng thuốc trong một thời gian. Nếu đã kéo dài trên một năm, mô tuyến thường đã xơ hóa và ít đáp ứng với thuốc. Khi đó, nếu ảnh hưởng nhiều đến thẩm mỹ và tâm lý, bác sĩ tư vấn phẫu thuật và giới thiệu nơi thực hiện.
+
+### Chi phí
+
+Khám lẻ [số tiền], khám kèm siêu âm 200.000đ. Xét nghiệm nội tiết làm khi cần và được báo giá trước. Gói nam khoa nâng cao đã bao gồm khám và các xét nghiệm nội tiết chính.
+
+### Câu hỏi thường gặp
+
+**Nữ hóa tuyến vú có tự hết không?**
+
+Ở tuổi dậy thì, phần lớn tự hết trong 6 tháng đến 2 năm. Ở người trưởng thành, nếu tìm và xử lý được nguyên nhân như thuốc hay rượu, ngực thường nhỏ lại. Nếu đã kéo dài trên một năm thì ít khi tự hết hoàn toàn.
+
+**Nữ hóa tuyến vú có phải ung thư không?**
+
+Không. Nữ hóa tuyến vú là tình trạng lành tính. Ung thư vú ở nam rất hiếm và thường là khối cứng ở một bên, dính vào da, có thể kèm chảy dịch núm vú. Khi có các dấu hiệu này, bạn nên đi khám sớm.
+
+**Tập gym có làm ngực nhỏ lại không?**
+
+Giảm cân và tập luyện giúp giảm phần mỡ ở ngực, nhưng không làm mất mô tuyến vú. Ngoài ra, thuốc tăng cơ, steroid dùng khi tập thể hình lại là một nguyên nhân gây nữ hóa tuyến vú.
+
+**Uống thuốc điều trị tuyến tiền liệt có bị nữ hóa tuyến vú không?**
+
+Một số thuốc điều trị tuyến tiền liệt có thể gây căng tức hoặc to ngực ở một số người. Nếu gặp tình trạng này, bạn báo bác sĩ để được điều chỉnh, không tự ý ngưng thuốc.
+
+Gói liên quan: Nam khoa nâng cao (sinh lý và nội tiết), [giá].
+
+Nút: Đặt lịch khám nam khoa · Hỏi kín qua Zalo
