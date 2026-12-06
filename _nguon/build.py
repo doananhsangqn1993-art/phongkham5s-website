@@ -849,7 +849,7 @@ def home(chung):
 <h2>{inline(doc_name)}</h2>
 <p class="role">Phó Trưởng khoa Ngoại Tiết niệu, Bệnh viện Nguyễn Trãi</p>
 <ul class="checks">
-<li>{ICON_CHECK}<span>Thạc sĩ Ngoại khoa, Đại học Y Dược TP.HCM. Bác sĩ chuyên khoa II, Đại học Y khoa Phạm Ngọc Thạch</span></li>
+<li>{ICON_CHECK}<span>Thạc sĩ Ngoại tiết niệu, Đại học Y Dược TP.HCM. Bác sĩ chuyên khoa II Ngoại tiết niệu - nam học, Đại học Y khoa Phạm Ngọc Thạch</span></li>
 <li>{ICON_CHECK}<span>Đề tài chuyên khoa II về phục hồi kiểm soát đi tiểu sau phẫu thuật nội soi cắt tuyến tiền liệt tận gốc</span></li>
 <li>{ICON_CHECK}<span>Chứng chỉ hành nghề số 056029/HCM-CCHN</span></li>
 </ul>

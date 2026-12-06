@@ -258,7 +258,7 @@ Chứng chỉ hành nghề số 056029/HCM-CCHN.
 
 ### Giới thiệu ngắn
 
-&#91;Học vị\] \[Tên bác sĩ\] tốt nghiệp bác sĩ đa khoa tại Đại học Y Dược Thành phố Hồ Chí Minh năm 2017, nhận bằng thạc sĩ Ngoại khoa tại trường năm 2020. Từ năm 2024 đến năm 2026, bác sĩ học chuyên khoa II tại Trường Đại học Y khoa Phạm Ngọc Thạch.
+&#91;Học vị\] \[Tên bác sĩ\] tốt nghiệp bác sĩ đa khoa tại Đại học Y Dược Thành phố Hồ Chí Minh năm 2017, nhận bằng thạc sĩ chuyên ngành Ngoại tiết niệu tại trường năm 2020. Từ năm 2024 đến năm 2026, bác sĩ học chuyên khoa II chuyên ngành Ngoại tiết niệu - nam học tại Trường Đại học Y khoa Phạm Ngọc Thạch.
 
 Bác sĩ làm bác sĩ điều trị tại Bệnh viện Nguyễn Trãi từ năm 2021, và từ tháng 7 năm 2023 là Phó Trưởng khoa Ngoại Tiết niệu. Công việc hằng ngày gồm khám, điều trị và phẫu thuật các bệnh tiết niệu, nam khoa và niệu nữ. Tại \[Tên phòng khám\], bác sĩ trực tiếp khám cho từng người bệnh.
 
@@ -268,8 +268,8 @@ Bác sĩ làm bác sĩ điều trị tại Bệnh viện Nguyễn Trãi từ nă
 | --- | --- | --- |
 | 7/2023 đến nay | Phó Trưởng khoa Ngoại Tiết niệu | Bệnh viện Nguyễn Trãi |
 | 1/2021 đến 6/2023 | Bác sĩ điều trị | Bệnh viện Nguyễn Trãi |
-| 2024 đến 2026 | Bác sĩ chuyên khoa II | Trường Đại học Y khoa Phạm Ngọc Thạch |
-| 2020 | Thạc sĩ Ngoại khoa | Đại học Y Dược Thành phố Hồ Chí Minh |
+| 2024 đến 2026 | Bác sĩ chuyên khoa II Ngoại tiết niệu - nam học | Trường Đại học Y khoa Phạm Ngọc Thạch |
+| 2020 | Thạc sĩ Ngoại tiết niệu | Đại học Y Dược Thành phố Hồ Chí Minh |
 | 2017 | Bác sĩ đa khoa | Đại học Y Dược Thành phố Hồ Chí Minh |
 
 ### Thế mạnh chuyên môn
