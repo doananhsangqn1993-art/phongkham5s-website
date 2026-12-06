@@ -499,8 +499,6 @@ Tiêu đề SEO: Nữ hóa tuyến vú ở nam: nguyên nhân, cách điều tr�
 
 Mô tả: Vú to ở nam giới, sờ thấy cục dưới núm vú có thể do nữ hóa tuyến vú. Nguyên nhân từ nội tiết, thuốc, tuổi dậy thì. Khi nào tự hết, khi nào cần khám.
 
-Duyệt: chờ bác sĩ
-
 Ngực một hoặc hai bên to dần, sờ thấy một khối mềm hay hơi chắc ngay dưới núm vú, có khi căng đau khi chạm vào. Nhiều anh ngại cởi áo ở hồ bơi, ngại để vợ hay bạn gái thấy, và lo không biết có phải ung thư không.
 
 Tình trạng này gọi là nữ hóa tuyến vú (còn viết là nữ hoá tuyến vú): mô tuyến vú ở nam giới phát triển lớn hơn bình thường. Phần lớn là lành tính và có nguyên nhân rõ ràng. Tìm đúng nguyên nhân thì nhiều trường hợp tự nhỏ lại hoặc điều trị được.
