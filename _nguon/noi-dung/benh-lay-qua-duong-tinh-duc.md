@@ -273,8 +273,6 @@ Nút: Đặt lịch xét nghiệm kín · Hỏi bác sĩ qua Zalo, không cần 
 
 ## Phơi nhiễm HIV: làm gì trong 72 giờ
 
-Duyệt: chờ bác sĩ duyệt
-
 Tiêu đề trang: Vừa có nguy cơ nhiễm HIV? Đừng chờ xét nghiệm, 72 giờ đầu là quan trọng nhất
 
 Tiêu đề SEO: Phơi nhiễm HIV: dùng thuốc PEP trong 72 giờ, xét nghiệm khi nào

@@ -589,8 +589,6 @@ Nút: Đặt lịch khám nam khoa · Hỏi kín qua Zalo
 
 ## Tinh dịch đồ
 
-Duyệt: chờ bác sĩ duyệt
-
 Tiêu đề trang: Tinh dịch đồ: một xét nghiệm đơn giản, nhiều điều cần biết để đọc đúng
 
 Tiêu đề SEO: Tinh dịch đồ: chuẩn bị, chỉ số bình thường theo WHO 2021
@@ -645,8 +643,6 @@ Gói liên quan: Nam khoa toàn diện (có tinh dịch đồ, phân mảnh DNA 
 Nút: Đặt lịch xét nghiệm tinh dịch đồ · Gửi kết quả hỏi bác sĩ qua Zalo
 
 ## Khám tiền hôn nhân cho nam
-
-Duyệt: chờ bác sĩ duyệt
 
 Tiêu đề trang: Khám tiền hôn nhân: một buổi sáng cho nhiều năm yên tâm
 

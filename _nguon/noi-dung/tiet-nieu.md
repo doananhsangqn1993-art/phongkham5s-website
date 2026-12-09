@@ -453,8 +453,6 @@ Nút: Đặt lịch khám · Hỏi kín qua Zalo
 
 ## Sỏi thận bao nhiêu mm thì tự ra được
 
-Duyệt: chờ bác sĩ duyệt
-
 Tiêu đề trang: Viên sỏi 4 mm và viên sỏi 8 mm là hai chuyện rất khác nhau
 
 Tiêu đề SEO: Sỏi thận bao nhiêu mm thì tự ra được? Khi nào phải can thiệp
@@ -509,8 +507,6 @@ Gói liên quan: Sỏi thận và chức năng thận, [giá].
 Nút: Đặt lịch khám tiết niệu · Gửi kết quả siêu âm hỏi bác sĩ qua Zalo
 
 ## Chỉ số PSA bao nhiêu là bình thường
-
-Duyệt: chờ bác sĩ duyệt
 
 Tiêu đề trang: PSA trên 4 chưa chắc là ung thư, dưới 4 chưa chắc là yên tâm
 
@@ -568,8 +564,6 @@ Gói liên quan: Tầm soát tuyến tiền liệt, [giá].
 Nút: Đặt lịch khám tuyến tiền liệt · Gửi kết quả PSA hỏi bác sĩ qua Zalo
 
 ## Cơn đau quặn thận
-
-Duyệt: chờ bác sĩ duyệt
 
 Tiêu đề trang: Đau hông lưng dữ dội, nằm ngồi kiểu gì cũng không đỡ: có thể là cơn đau quặn thận
 
