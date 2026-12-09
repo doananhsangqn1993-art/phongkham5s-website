@@ -11,7 +11,7 @@
   "phut_moi_luot": 30,
   "ten_mien": "https://tietnieu5s.com",
   "_ga4": "Mã đo lường Google Analytics 4, dạng G-XXXXXXXXXX. Để trống thì website không gắn công cụ đo lường nào.",
-  "ga4_id": "",
+  "ga4_id": "G-VZZSEWH6PQ",
   "_gtm": "Mã Google Tag Manager, dạng GTM-XXXXXXX. Có thể dùng thay hoặc cùng với ga4_id. Để trống thì không gắn.",
   "gtm_id": "",
   "_google_ads": "Mã thẻ Google Ads (AW-XXXXXXXXX) và nhãn chuyển đổi 'Đặt lịch' lấy trong Google Ads > Mục tiêu > Chuyển đổi. Có đủ hai mã thì mỗi lượt đặt lịch thành công được tính là một chuyển đổi.",
