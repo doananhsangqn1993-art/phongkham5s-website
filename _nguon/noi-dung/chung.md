@@ -554,10 +554,10 @@ Thông tin trên website để tham khảo, không thay cho việc khám trực 
 | Trang | Tiêu đề (dưới 60 ký tự) | Mô tả (dưới 155 ký tự) |
 | --- | --- | --- |
 | Trang chủ | Phòng khám Tiết niệu, Nam khoa An Lạc, Bình Tân – \[Tên phòng khám\] | Một bác sĩ, một người bệnh. Đặt theo khung giờ, có buổi tối. Gói khám giá trọn gói, hỏi kín qua Zalo. |
-| Tiết niệu | Khám sỏi thận, tiểu buốt, tuyến tiền liệt tại \[quận\] | Tiểu buốt, tiểu đêm, sỏi thận, tiểu khó. Khám để biết đúng nguyên nhân, theo dõi sau tán sỏi, tầm soát PSA. |
-| Nam khoa | Khám nam khoa kín đáo tại \[quận\] | Rối loạn cương, xuất tinh sớm, bao quy đầu, hiếm muộn, mãn dục nam. Khám riêng với bác sĩ chuyên khoa. |
-| Niệu nữ | Khám són tiểu, tiểu gấp ở phụ nữ tại \[quận\] | Són tiểu sau sinh, bàng quang tăng hoạt, viêm đường tiểu tái phát, sa tạng chậu nhẹ. Khám nhẹ nhàng, riêng tư. |
-| Gói khám | Gói tầm soát nam khoa, tuyến tiền liệt, niệu nữ | Bốn gói khám ghi rõ từng mục và giá trọn gói. Kết quả do bác sĩ chuyên khoa đọc và giải thích. |
-| Hồ sơ bác sĩ | \[Học vị\] \[Tên bác sĩ\], bác sĩ Tiết niệu | Quá trình đào tạo, công tác, thế mạnh chuyên môn và nghiên cứu của \[Tên bác sĩ\]. |
+| Tiết niệu | Khám sỏi thận, tiểu buốt, tuyến tiền liệt tại An Lạc, Bình Tân | Tiểu buốt, tiểu đêm, sỏi thận, tiểu khó. Khám để biết đúng nguyên nhân, theo dõi sau tán sỏi, tầm soát PSA. |
+| Nam khoa | Khám nam khoa kín đáo, có buổi tối tại An Lạc, Bình Tân | Rối loạn cương, xuất tinh sớm, bao quy đầu, hiếm muộn, mãn dục nam. Khám riêng với bác sĩ chuyên khoa. |
+| Niệu nữ | Khám són tiểu, tiểu gấp ở phụ nữ tại An Lạc, Bình Tân | Són tiểu sau sinh, bàng quang tăng hoạt, viêm đường tiểu tái phát, sa tạng chậu nhẹ. Khám nhẹ nhàng, riêng tư. |
+| Gói khám | Bảng giá gói khám nam khoa, tuyến tiền liệt, sỏi thận, niệu nữ | Các gói khám ghi rõ từng mục và giá trọn gói, không bắt buộc mua. Kết quả do bác sĩ chuyên khoa đọc và giải thích. |
+| Hồ sơ bác sĩ | \[Học vị\] \[Tên bác sĩ\], bác sĩ Tiết niệu, Nam khoa | Quá trình đào tạo, công tác, thế mạnh chuyên môn và nghiên cứu của \[Tên bác sĩ\]. |
 | Hỏi đáp | Hỏi đáp tiết niệu, nam khoa, niệu nữ | Câu trả lời ngắn, dễ hiểu từ bác sĩ chuyên khoa cho những thắc mắc hay gặp về tiểu tiện và sinh lý. |
-| Bệnh lây qua đường tình dục | Khám, xét nghiệm bệnh xã hội kín đáo tại \[quận\] | Lậu, giang mai, sùi mào gà, chlamydia, HIV. Xét nghiệm đúng thời điểm, kết quả giữ kín, bác sĩ chuyên khoa tư vấn. |
+| Bệnh lây qua đường tình dục | Xét nghiệm bệnh xã hội kín đáo tại An Lạc, Bình Tân | Lậu, giang mai, sùi mào gà, chlamydia, HIV. Xét nghiệm đúng thời điểm, kết quả giữ kín, bác sĩ chuyên khoa tư vấn. |

@@ -270,3 +270,60 @@ Có. Chlamydia, giang mai, HIV thường không có triệu chứng ở giai đo
 Gói liên quan: Gói bệnh lây qua đường tình dục, [giá].
 
 Nút: Đặt lịch xét nghiệm kín · Hỏi bác sĩ qua Zalo, không cần xưng tên
+
+## Phơi nhiễm HIV: làm gì trong 72 giờ
+
+Duyệt: chờ bác sĩ duyệt
+
+Tiêu đề trang: Vừa có nguy cơ nhiễm HIV? Đừng chờ xét nghiệm, 72 giờ đầu là quan trọng nhất
+
+Tiêu đề SEO: Phơi nhiễm HIV: dùng thuốc PEP trong 72 giờ, xét nghiệm khi nào
+
+Mô tả: Sau quan hệ không bao cao su hoặc bao cao su rách, thuốc PEP dùng càng sớm càng tốt, chậm nhất 72 giờ, giúp phòng lây nhiễm HIV. Lịch xét nghiệm sau phơi nhiễm.
+
+Quan hệ không dùng bao cao su với người không rõ tình trạng HIV, bao cao su bị rách, bị kim tiêm đâm. Cảm giác lo sợ sau đó rất thật, và nhiều người chọn cách chờ vài tuần rồi đi xét nghiệm.
+
+Chờ là bỏ lỡ cơ hội quan trọng nhất. Thuốc phòng lây nhiễm HIV sau phơi nhiễm, gọi tắt là PEP, giúp giảm mạnh nguy cơ nhiễm HIV nếu bắt đầu sớm.
+
+### PEP là gì
+
+PEP là phác đồ thuốc kháng HIV uống mỗi ngày trong 28 ngày. Thuốc cần được bắt đầu càng sớm càng tốt, tốt nhất trong vài giờ đầu, và chậm nhất trong vòng 72 giờ sau phơi nhiễm. Sau 72 giờ, PEP không còn được khuyến cáo.
+
+PEP phải được bác sĩ đánh giá và chỉ định. Trước khi dùng thuốc, bạn được xét nghiệm HIV để chắc chắn chưa nhiễm từ trước.
+
+### Ai nên dùng PEP
+
+- Quan hệ qua đường hậu môn hoặc âm đạo không dùng bao cao su, hoặc bao cao su rách, với người nhiễm HIV hoặc không rõ tình trạng.
+- Dùng chung kim tiêm.
+- Bị kim tiêm hay vật sắc nhọn dính máu đâm vào da.
+- Bị xâm hại tình dục.
+
+Nếu bạn không chắc tình huống của mình có cần PEP không, hãy gọi để được hỏi ngay, đừng tự quyết định.
+
+### Lịch xét nghiệm sau phơi nhiễm
+
+Bạn xét nghiệm HIV trước khi dùng PEP, sau đó xét nghiệm lại theo lịch nơi cấp thuốc hẹn, thường vào khoảng 1 tháng và 3 tháng sau phơi nhiễm. Xét nghiệm quá sớm có thể cho kết quả âm tính dù đã nhiễm.
+
+Cùng lúc, bạn nên được kiểm tra giang mai, viêm gan B và các bệnh lây qua đường tình dục khác. Phụ nữ lo mang thai ngoài ý muốn nên dùng biện pháp tránh thai khẩn cấp sớm.
+
+### [Tên phòng khám] hỗ trợ bạn thế nào
+
+Gọi ngay [số điện thoại], kể cả buổi tối. Bạn không cần nói tên. Phòng khám hỏi vài câu để đánh giá nguy cơ và chỉ bạn nơi gần nhất có PEP để bắt đầu thuốc sớm nhất có thể. Sau đó, bạn có thể đến phòng khám để được xét nghiệm các bệnh lây qua đường tình dục đúng thời điểm và theo dõi kín đáo.
+
+### Câu hỏi thường gặp
+
+**PEP có hiệu quả 100% không?**
+
+Không có biện pháp nào hiệu quả tuyệt đối. PEP giảm nguy cơ rất nhiều khi bắt đầu sớm và uống đủ 28 ngày, không bỏ liều.
+
+**Uống PEP có tác dụng phụ không?**
+
+Có thể buồn nôn, mệt, đau đầu nhẹ trong vài ngày đầu. Phần lớn tự hết. Đừng tự ngừng thuốc, hãy báo bác sĩ nếu khó chịu nhiều.
+
+**Đã quá 72 giờ thì làm gì?**
+
+PEP không còn được khuyến cáo. Bạn vẫn nên gặp bác sĩ để được tư vấn lịch xét nghiệm phù hợp và kiểm tra các bệnh lây truyền khác.
+
+Gói liên quan: Tầm soát bệnh lây qua đường tình dục, [giá].
+
+Nút: Gọi ngay · Hỏi kín qua Zalo

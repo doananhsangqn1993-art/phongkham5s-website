@@ -152,12 +152,13 @@ PHAN_KHU = {
                       slugs=["soi-tiet-nieu", "nhiem-trung-duong-tiet-nieu", "phi-dai-tuyen-tien-liet",
                              "viem-tuyen-tien-liet", "tam-soat-ung-thu-tuyen-tien-liet",
                              "tieu-ra-mau", "tieu-dem", "nang-than", "nuoc-tieu-co-bot",
-                             "son-tieu-sau-mo-tuyen-tien-liet"]),
+                             "son-tieu-sau-mo-tuyen-tien-liet",
+                             "soi-than-bao-nhieu-mm-tu-ra", "chi-so-psa", "con-dau-quan-than"]),
     "nam-khoa": dict(name="Nam khoa", sec="Phân khu Nam khoa", file="nam-khoa.md", dv=1, seo="Nam khoa",
                      slugs=["roi-loan-cuong", "xuat-tinh-som", "giam-ham-muon", "bao-quy-dau",
                             "gian-tinh-mach-thung-tinh", "cong-duong-vat", "dau-tinh-hoan", "vo-sinh-nam",
                             "man-duc-nam", "kham-nam-khoa", "xuat-tinh-ra-mau", "tran-dich-mang-tinh-hoan",
-                            "nu-hoa-tuyen-vu"]),
+                            "nu-hoa-tuyen-vu", "tinh-dich-do", "kham-tien-hon-nhan-nam"]),
     "nieu-nu": dict(name="Niệu nữ", sec="Phân khu Niệu nữ", file="nieu-nu.md", dv=2, seo="Niệu nữ",
                     slugs=["tieu-khong-tu-chu", "bang-quang-tang-hoat", "viem-duong-tieu-tai-phat", "sa-tang-chau",
                            "son-tieu-sau-sinh"]),
@@ -165,7 +166,8 @@ PHAN_KHU = {
                                         file="benh-lay-qua-duong-tinh-duc.md", dv=3,
                                         seo="Bệnh lây qua đường tình dục",
                                         slugs=["benh-lau", "giang-mai", "sui-mao-ga", "benh-xa-hoi-khac",
-                                               "hat-ngoc-duong-vat", "xet-nghiem-benh-xa-hoi"]),
+                                               "hat-ngoc-duong-vat", "xet-nghiem-benh-xa-hoi",
+                                               "phoi-nhiem-hiv-72-gio"]),
 }
 
 PACKAGES = [  # (mã gói, từ khóa nhận diện trong câu "Gói liên quan"). Thứ tự quan trọng: cụ thể trước.
@@ -1164,7 +1166,8 @@ def lien_he(chung):
 {photo_grid("", FACADE_PHOTOS, "facade-grid")}
 </section>
 """
-    page("lien-he.html", f"Liên hệ, chỉ đường", f"Địa chỉ, giờ khám và số điện thoại của {CLINIC}.", body,
+    page("lien-he.html", "Địa chỉ phòng khám tiết niệu, nam khoa ở An Lạc, Bình Tân",
+         f"{CLINIC}: 128 đường 29, phường An Lạc, cách đường Tên Lửa 50m. Giờ khám buổi tối và cuối tuần, chỉ đường, số điện thoại, Zalo.", body,
          active="lien-he", schema=clinic_schema())
 
 
@@ -1233,7 +1236,7 @@ def dat_lich():
 </form>
 </section>
 """
-    page("dat-lich.html", "Đặt lịch khám", "Chọn khung giờ khám tiết niệu, nam khoa, niệu nữ. Có buổi tối và cuối tuần, đặt bằng tên gọi khác được.",
+    page("dat-lich.html", "Đặt lịch khám tiết niệu, nam khoa, có buổi tối", "Chọn khung giờ khám tiết niệu, nam khoa, niệu nữ. Có buổi tối và cuối tuần, đặt bằng tên gọi khác được.",
          body, bar=False, body_cls="booking-page")
 
 

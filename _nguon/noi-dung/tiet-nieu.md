@@ -450,3 +450,169 @@ Phần lớn cải thiện rõ trong 3 tháng và tiếp tục tốt lên đến
 Gói liên quan: Tầm soát tuyến tiền liệt, [giá].
 
 Nút: Đặt lịch khám · Hỏi kín qua Zalo
+
+## Sỏi thận bao nhiêu mm thì tự ra được
+
+Duyệt: chờ bác sĩ duyệt
+
+Tiêu đề trang: Viên sỏi 4 mm và viên sỏi 8 mm là hai chuyện rất khác nhau
+
+Tiêu đề SEO: Sỏi thận bao nhiêu mm thì tự ra được? Khi nào phải can thiệp
+
+Mô tả: Sỏi dưới 5 mm phần lớn tự ra theo nước tiểu, sỏi trên 10 mm hiếm khi tự ra. Bác sĩ tiết niệu giải thích cách theo dõi và khi nào cần tán sỏi.
+
+Siêu âm báo có sỏi, câu hỏi đầu tiên của hầu hết mọi người là: viên sỏi này có tự đi ra được không, hay phải mổ, phải tán?
+
+Câu trả lời phụ thuộc chủ yếu vào ba điều: kích thước viên sỏi, sỏi đang nằm ở đâu, và sỏi có gây tắc nghẽn hay nhiễm trùng không.
+
+### Kích thước quyết định nhiều nhất
+
+- Sỏi dưới 5 mm: phần lớn tự ra theo nước tiểu trong vài tuần, nhất là khi sỏi đã xuống đoạn niệu quản gần bàng quang.
+- Sỏi từ 5 đến 10 mm: khả năng tự ra giảm rõ. Một số trường hợp vẫn ra được nếu được dùng thuốc giãn niệu quản theo đơn và theo dõi sát.
+- Sỏi trên 10 mm: hiếm khi tự ra. Thường cần tán sỏi ngoài cơ thể, tán sỏi nội soi hoặc lấy sỏi qua da, tùy vị trí.
+
+Sỏi nằm yên trong thận, không gây đau và không tắc, đôi khi chỉ cần theo dõi định kỳ. Sỏi đã rơi xuống niệu quản mới là lúc dễ gây cơn đau quặn và tắc nghẽn.
+
+### Khi nào chờ sỏi tự ra là hợp lý
+
+Khi sỏi nhỏ, cơn đau kiểm soát được bằng thuốc, không sốt, và thận không bị ứ nước nhiều. Trong thời gian chờ, bạn uống đủ nước để mỗi ngày đi tiểu khoảng 2 đến 2,5 lít, dùng thuốc theo đơn và tái khám đúng hẹn để siêu âm kiểm tra.
+
+Nếu sau khoảng 4 đến 6 tuần sỏi vẫn chưa ra, nên bàn với bác sĩ về việc can thiệp. Một viên sỏi nằm lâu trong niệu quản có thể làm thận ứ nước và giảm chức năng dù không còn đau nhiều.
+
+### Khi nào phải đi cấp cứu ngay
+
+- Đau quặn dữ dội, uống thuốc giảm đau không đỡ.
+- Sốt, rét run kèm đau hông lưng: dấu hiệu nhiễm trùng trên nền tắc nghẽn, rất nguy hiểm.
+- Tiểu rất ít hoặc không tiểu được.
+- Người chỉ có một thận, hoặc sỏi cả hai bên.
+
+### Khám tại [Tên phòng khám]
+
+Bác sĩ khám, siêu âm ngay trong buổi để biết sỏi to bao nhiêu, nằm ở đâu, thận có ứ nước không. Khi cần, bạn được chụp X-quang hệ tiết niệu và xét nghiệm chức năng thận. Bác sĩ cho biết nên chờ sỏi tự ra hay nên can thiệp, và nếu cần tán sỏi sẽ giới thiệu nơi thực hiện, theo dõi bạn trước và sau.
+
+### Câu hỏi thường gặp
+
+**Uống nhiều nước có làm sỏi to tự ra không?**
+
+Uống đủ nước giúp sỏi nhỏ dễ trôi xuống và hạn chế sỏi mới. Với sỏi to, uống thật nhiều nước không làm sỏi ra được mà còn có thể làm cơn đau nặng hơn khi đang tắc.
+
+**Thuốc nam, nước lá có làm tan sỏi không?**
+
+Chưa có bằng chứng thuốc nam làm tan sỏi canxi, loại sỏi hay gặp nhất. Một số người uống lâu ngày rồi phát hiện thận đã ứ nước nặng. Nếu muốn dùng, hãy vẫn siêu âm kiểm tra định kỳ.
+
+**Sỏi đã ra rồi có cần khám lại không?**
+
+Nên khám. Sỏi tiết niệu dễ tái phát. Xét nghiệm máu và nước tiểu giúp tìm nguyên nhân để phòng sỏi mới.
+
+Gói liên quan: Sỏi thận và chức năng thận, [giá].
+
+Nút: Đặt lịch khám tiết niệu · Gửi kết quả siêu âm hỏi bác sĩ qua Zalo
+
+## Chỉ số PSA bao nhiêu là bình thường
+
+Duyệt: chờ bác sĩ duyệt
+
+Tiêu đề trang: PSA trên 4 chưa chắc là ung thư, dưới 4 chưa chắc là yên tâm
+
+Tiêu đề SEO: Chỉ số PSA bao nhiêu là bình thường? Cách đọc kết quả
+
+Mô tả: PSA thường được xem là bình thường khi dưới 4 ng/mL, nhưng cần đọc theo tuổi, thể tích tuyến tiền liệt và tỉ lệ PSA tự do. Bác sĩ tiết niệu giải thích.
+
+PSA là một loại protein do tuyến tiền liệt tạo ra. Xét nghiệm PSA trong máu được dùng để tầm soát ung thư tuyến tiền liệt và theo dõi các bệnh tuyến tiền liệt.
+
+Nhiều anh cầm tờ kết quả thấy PSA 5,2 và mất ngủ cả tuần. Cũng có anh thấy PSA 3,8, nằm trong "giới hạn bình thường", rồi không khám lại nhiều năm. Cả hai cách hiểu đều chưa đúng.
+
+### Ngưỡng thường dùng
+
+Ngưỡng hay được in trên phiếu xét nghiệm là dưới 4 ng/mL. Tuy vậy, PSA bình thường tăng dần theo tuổi và theo kích thước tuyến tiền liệt, nên bác sĩ thường đọc kết quả theo tuổi:
+
+| Tuổi | PSA thường gặp |
+| --- | --- |
+| 40 đến 49 | dưới 2,5 ng/mL |
+| 50 đến 59 | dưới 3,5 ng/mL |
+| 60 đến 69 | dưới 4,5 ng/mL |
+| 70 đến 79 | dưới 6,5 ng/mL |
+
+Bảng này chỉ để tham khảo. Điều quan trọng hơn một con số là PSA thay đổi thế nào qua các lần xét nghiệm.
+
+### Vì sao PSA cao chưa chắc là ung thư
+
+PSA có thể tăng tạm thời do viêm tuyến tiền liệt, nhiễm trùng đường tiểu, phì đại tuyến tiền liệt, xuất tinh trong vòng 48 giờ trước khi lấy máu, đạp xe đường dài, hoặc vừa đặt ống thông tiểu, nội soi. Vì vậy khi PSA hơi cao, bác sĩ thường cho làm lại sau khi đã loại các yếu tố này.
+
+Ngược lại, người đang uống thuốc điều trị phì đại tuyến tiền liệt nhóm finasteride, dutasteride có PSA giảm khoảng một nửa. Nếu không tính đến điều này, kết quả có thể thấp giả tạo.
+
+### Các bước tiếp theo khi PSA cao
+
+Bác sĩ khám tuyến tiền liệt, siêu âm đo thể tích tuyến, có thể làm thêm PSA tự do. Tỉ lệ PSA tự do trên PSA toàn phần càng thấp thì càng cần kiểm tra kỹ. Khi nghi ngờ, bạn được chỉ định chụp cộng hưởng từ tuyến tiền liệt và sinh thiết nếu cần. Phần lớn người có PSA hơi cao không bị ung thư.
+
+### Khám tại [Tên phòng khám]
+
+Bạn mang theo các kết quả PSA cũ nếu có. Bác sĩ hỏi thuốc đang dùng, khám, siêu âm tuyến tiền liệt và giải thích kết quả theo tuổi, theo thể tích tuyến của bạn. Khi cần chụp cộng hưởng từ hay sinh thiết, bạn được giới thiệu nơi thực hiện và theo dõi tiếp.
+
+### Câu hỏi thường gặp
+
+**Bao nhiêu tuổi thì nên xét nghiệm PSA?**
+
+Nam giới từ 50 tuổi nên trao đổi với bác sĩ về tầm soát. Người có bố hoặc anh em trai bị ung thư tuyến tiền liệt nên bắt đầu sớm hơn, khoảng 45 tuổi.
+
+**Trước khi xét nghiệm PSA cần chuẩn bị gì?**
+
+Không cần nhịn ăn. Nên tránh xuất tinh và đạp xe đường dài trong 2 ngày trước khi lấy máu. Nếu đang bị sốt, tiểu buốt thì nên đợi khỏi hẳn rồi mới xét nghiệm.
+
+**PSA bình thường có cần làm lại không?**
+
+Có, theo lịch bác sĩ hẹn, thường từ 1 đến 2 năm một lần tùy tuổi và mức PSA ban đầu.
+
+Gói liên quan: Tầm soát tuyến tiền liệt, [giá].
+
+Nút: Đặt lịch khám tuyến tiền liệt · Gửi kết quả PSA hỏi bác sĩ qua Zalo
+
+## Cơn đau quặn thận
+
+Duyệt: chờ bác sĩ duyệt
+
+Tiêu đề trang: Đau hông lưng dữ dội, nằm ngồi kiểu gì cũng không đỡ: có thể là cơn đau quặn thận
+
+Tiêu đề SEO: Đau quặn thận: dấu hiệu sỏi niệu quản, khi nào cấp cứu
+
+Mô tả: Đau hông lưng dữ dội lan xuống bụng dưới, bẹn, buồn nôn thường do sỏi niệu quản. Cách phân biệt với đau lưng cơ, dấu hiệu phải cấp cứu.
+
+Cơn đau đến đột ngột ở một bên hông lưng, mạnh đến mức toát mồ hôi, buồn nôn. Bạn đổi tư thế liên tục, nằm cũng không yên, ngồi cũng không yên. Một lúc sau đau lan xuống bụng dưới, xuống bẹn, có người lan tới tinh hoàn hoặc môi lớn.
+
+Đây là kiểu đau rất điển hình của cơn đau quặn thận, thường do một viên sỏi rơi từ thận xuống niệu quản và làm tắc dòng nước tiểu.
+
+### Phân biệt với đau lưng thông thường
+
+- Đau lưng do cơ, cột sống: đau tăng khi cúi, xoay người, giảm khi nằm nghỉ đúng tư thế.
+- Đau quặn thận: đau từng cơn dữ dội, không phụ thuộc tư thế, hay kèm buồn nôn, tiểu rắt, nước tiểu hồng hoặc đỏ.
+
+Một số bệnh khác cũng gây đau giống vậy, như viêm ruột thừa, viêm túi mật, và ở phụ nữ là thai ngoài tử cung, xoắn nang buồng trứng. Vì vậy cơn đau dữ dội lần đầu cần được khám, không nên tự đoán.
+
+### Khi nào phải đi cấp cứu ngay
+
+- Đau kèm sốt, rét run.
+- Đau không giảm sau khi dùng thuốc giảm đau.
+- Không tiểu được hoặc tiểu rất ít.
+- Phụ nữ có thai, người chỉ có một thận.
+
+### Sau khi qua cơn đau
+
+Hết đau không có nghĩa là sỏi đã ra. Sỏi có thể vẫn nằm trong niệu quản, gây ứ nước thận âm thầm. Bạn nên siêu âm kiểm tra trong vài ngày, giữ lại sỏi nếu thấy sỏi ra theo nước tiểu để xét nghiệm thành phần.
+
+### Khám tại [Tên phòng khám]
+
+Bác sĩ khám và siêu âm ngay trong buổi để xem có sỏi, thận có ứ nước không. Bạn được xét nghiệm nước tiểu, kê thuốc giảm đau, thuốc hỗ trợ tống sỏi khi phù hợp, và hẹn theo dõi đến khi sỏi ra hoặc được can thiệp. Phòng khám mở buổi tối các ngày trong tuần và cả ngày cuối tuần. Nếu có dấu hiệu cấp cứu, hãy đến bệnh viện gần nhất.
+
+### Câu hỏi thường gặp
+
+**Đau quặn thận kéo dài bao lâu?**
+
+Mỗi cơn thường kéo dài từ vài chục phút đến vài giờ, có thể lặp lại trong nhiều ngày cho đến khi sỏi ra hoặc được xử trí.
+
+**Đang đau có nên uống thật nhiều nước không?**
+
+Không nên uống ồ ạt khi đang đau dữ dội, vì niệu quản đang tắc. Uống bình thường và đi khám để được dùng thuốc giảm đau phù hợp.
+
+Gói liên quan: Sỏi thận và chức năng thận, [giá].
+
+Nút: Đặt lịch khám tiết niệu · Hỏi bác sĩ qua Zalo

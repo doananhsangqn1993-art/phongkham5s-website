@@ -5,35 +5,39 @@
  },
  "bac-si.html": {
   "date": "2026-12-09",
-  "hash": "271294b29c0ba6c407cee7f5d508d395"
+  "hash": "bd7c1b41508ed8995f607c9b570afa09"
  },
  "benh-lay-qua-duong-tinh-duc/benh-lau.html": {
   "date": "2026-12-09",
-  "hash": "e73ae26b22f6488e798b6f6c81d4684e"
+  "hash": "797f0dc7f6620b9b658f82eaa0914400"
  },
  "benh-lay-qua-duong-tinh-duc/benh-xa-hoi-khac.html": {
   "date": "2026-12-09",
-  "hash": "d2aaf44762b60f94e132cce92ec52d92"
+  "hash": "f3aff0ae856d8e26366345ae87036f81"
  },
  "benh-lay-qua-duong-tinh-duc/giang-mai.html": {
   "date": "2026-12-09",
-  "hash": "2d86d31259c6d861c8896fdb1b25801f"
+  "hash": "3dd655a11c31441e71cdc9e81dc5b4a2"
  },
  "benh-lay-qua-duong-tinh-duc/hat-ngoc-duong-vat.html": {
   "date": "2026-12-09",
-  "hash": "fa39092245229c95bbe6be8b62f1daad"
+  "hash": "338337a606c597fa36fa52c50959b8b0"
  },
  "benh-lay-qua-duong-tinh-duc/index.html": {
   "date": "2026-12-09",
-  "hash": "e1c114ada913f0699763415763569fb8"
+  "hash": "fdb19e777601e1b5506493022da3e4a7"
+ },
+ "benh-lay-qua-duong-tinh-duc/phoi-nhiem-hiv-72-gio.html": {
+  "date": "2026-12-09",
+  "hash": "e648d620b0b37205eca0dcacffee61fb"
  },
  "benh-lay-qua-duong-tinh-duc/sui-mao-ga.html": {
   "date": "2026-12-09",
-  "hash": "15675941dfd8c1ad24e27a91d26eb574"
+  "hash": "6f7ac7eff3bc6aed283f88a8a843c169"
  },
  "benh-lay-qua-duong-tinh-duc/xet-nghiem-benh-xa-hoi.html": {
   "date": "2026-12-09",
-  "hash": "5a092eb28e5358adb75a23dc8ad8df74"
+  "hash": "6789525d4ded37091cb6af68d0e57be1"
  },
  "chinh-sach-bao-mat.html": {
   "date": "2026-12-09",
@@ -41,11 +45,11 @@
  },
  "dat-lich.html": {
   "date": "2026-12-09",
-  "hash": "c248749618ee46d4833ee14466dfbf13"
+  "hash": "ffc6b8ea83c89b1e2872a866c971b161"
  },
  "goi-kham.html": {
   "date": "2026-12-09",
-  "hash": "3cb7eccb68026969ed3deed90c89aca5"
+  "hash": "1b0622f88f8395da9651509369086ae2"
  },
  "hoi-dap.html": {
   "date": "2026-12-09",
@@ -61,63 +65,71 @@
  },
  "lien-he.html": {
   "date": "2026-12-09",
-  "hash": "e2f6d060fd6082d6bce3f39c8070568f"
+  "hash": "7e8b80eba8809fa38865b2103fafd61f"
  },
  "nam-khoa/bao-quy-dau.html": {
   "date": "2026-12-09",
-  "hash": "af1a215359b3625359a420884fbb8867"
+  "hash": "fca2e0aa4cd1e626d0fba35254ae13b0"
  },
  "nam-khoa/cong-duong-vat.html": {
   "date": "2026-12-09",
-  "hash": "d8a4d28a7fd9b887e5304bd8de05d6ec"
+  "hash": "1fb4407512b8540e0674c7bccdf6aa8f"
  },
  "nam-khoa/dau-tinh-hoan.html": {
   "date": "2026-12-09",
-  "hash": "f3d6bf92800911a7bed842a8e909fdb9"
+  "hash": "a2e90e9e0c050ef995130d2c9e6ba245"
  },
  "nam-khoa/giam-ham-muon.html": {
   "date": "2026-12-09",
-  "hash": "c8cc312409b8b704bbc9a58426c9da54"
+  "hash": "b1c0063dfe72371a2c394145dfb50edc"
  },
  "nam-khoa/gian-tinh-mach-thung-tinh.html": {
   "date": "2026-12-09",
-  "hash": "c486e7b2d7b45a78c46ef6eecc39f732"
+  "hash": "b4519471790739ffe8c5bf4acc5d40b8"
  },
  "nam-khoa/index.html": {
   "date": "2026-12-09",
-  "hash": "88166ab481f5f49caccda65d5f9ab7fa"
+  "hash": "b996a6ebcc6393801e3d1aca4041e8c6"
  },
  "nam-khoa/kham-nam-khoa.html": {
   "date": "2026-12-09",
-  "hash": "1aaaee28a225042004c58d9f6630fc4d"
+  "hash": "16664059a3500e2e60dfac34ad68468d"
+ },
+ "nam-khoa/kham-tien-hon-nhan-nam.html": {
+  "date": "2026-12-09",
+  "hash": "b720f694f23e3ed56758082b0ffc5636"
  },
  "nam-khoa/man-duc-nam.html": {
   "date": "2026-12-09",
-  "hash": "d959ef15335743715b9b0d3707aca2ce"
+  "hash": "9340ad24c7742de80ee8e6ae3c4a1972"
  },
  "nam-khoa/nu-hoa-tuyen-vu.html": {
   "date": "2026-12-09",
-  "hash": "c632ccf96449ecbdad536f32885401e2"
+  "hash": "6a56b035948d003f070f8f434f8fc703"
  },
  "nam-khoa/roi-loan-cuong.html": {
   "date": "2026-12-09",
-  "hash": "df65aaaa30b9fa3a228e4ca5bff6b8d0"
+  "hash": "90f2b373d3ab49ff98d81161c693a083"
+ },
+ "nam-khoa/tinh-dich-do.html": {
+  "date": "2026-12-09",
+  "hash": "6c195f20de2a7afa38e983e04f967629"
  },
  "nam-khoa/tran-dich-mang-tinh-hoan.html": {
   "date": "2026-12-09",
-  "hash": "6a1714c49731e85c2b0ffaeb4759fccf"
+  "hash": "1c6639b40fd6af0b8183ba86ea295b13"
  },
  "nam-khoa/vo-sinh-nam.html": {
   "date": "2026-12-09",
-  "hash": "8b6b79aa6b827eef32f0da535f550b8c"
+  "hash": "6be744811c4a6ad0b43a727e1a4a8cfc"
  },
  "nam-khoa/xuat-tinh-ra-mau.html": {
   "date": "2026-12-09",
-  "hash": "ba41866bdaadc9fd2ef5c001916674e9"
+  "hash": "013288da819323f4c5fee69d1a0ecd9a"
  },
  "nam-khoa/xuat-tinh-som.html": {
   "date": "2026-12-09",
-  "hash": "09d6eeec147b4bcbbeda67e0d574e84a"
+  "hash": "f84577e3826f339923531b389ca04f51"
  },
  "nieu-nu/bang-quang-tang-hoat.html": {
   "date": "2026-12-09",
@@ -125,7 +137,7 @@
  },
  "nieu-nu/index.html": {
   "date": "2026-12-09",
-  "hash": "0d810d35c4ec830e3c997b444a1ba897"
+  "hash": "23c93775aa4f17c10b015786ed3b29ed"
  },
  "nieu-nu/sa-tang-chau.html": {
   "date": "2026-12-09",
@@ -143,49 +155,61 @@
   "date": "2026-12-09",
   "hash": "cd5c1abf1e7dfa6c3fb2480eec6bf55b"
  },
+ "tiet-nieu/chi-so-psa.html": {
+  "date": "2026-12-09",
+  "hash": "443ae88bba3ce2c7f487f2b832fdd7d8"
+ },
+ "tiet-nieu/con-dau-quan-than.html": {
+  "date": "2026-12-09",
+  "hash": "c231194a48f3255b76871698d11109fc"
+ },
  "tiet-nieu/index.html": {
   "date": "2026-12-09",
-  "hash": "04e0a09ceba6be3e4ce91063c909ef34"
+  "hash": "9504f3a7c9ce2c719786cd643601fa9f"
  },
  "tiet-nieu/nang-than.html": {
   "date": "2026-12-09",
-  "hash": "3952608490307f24544de8aa5ed6bf65"
+  "hash": "9e96d3c9512f4530305f5049c83312de"
  },
  "tiet-nieu/nhiem-trung-duong-tiet-nieu.html": {
   "date": "2026-12-09",
-  "hash": "7df68dffcb32b9f9d7828b69b7ba45c2"
+  "hash": "281568b95f02275e971b2d22cf90f7f5"
  },
  "tiet-nieu/nuoc-tieu-co-bot.html": {
   "date": "2026-12-09",
-  "hash": "54b5e723a8a3f2d431670689157b0157"
+  "hash": "c3b1d74a9be6756fa173f691f493b08a"
  },
  "tiet-nieu/phi-dai-tuyen-tien-liet.html": {
   "date": "2026-12-09",
-  "hash": "dc1acaeb6658ad4953b20db2914ea871"
+  "hash": "68add2908532037d7e3f2db2b343ac8d"
+ },
+ "tiet-nieu/soi-than-bao-nhieu-mm-tu-ra.html": {
+  "date": "2026-12-09",
+  "hash": "96304f02163a68e762229935447c3066"
  },
  "tiet-nieu/soi-tiet-nieu.html": {
   "date": "2026-12-09",
-  "hash": "33244eff4803f4d97c4fe362487b93b0"
+  "hash": "7c0775aec7a1e2ea3a96b37db63984a8"
  },
  "tiet-nieu/son-tieu-sau-mo-tuyen-tien-liet.html": {
   "date": "2026-12-09",
-  "hash": "00d28a80bc0fe8c595a87d4f64985986"
+  "hash": "7b155253cf5d5016837d09d53799cb22"
  },
  "tiet-nieu/tam-soat-ung-thu-tuyen-tien-liet.html": {
   "date": "2026-12-09",
-  "hash": "c3a81b9e34dbe79821726d672e763db4"
+  "hash": "aec35ec31d47c18a0a8306529bbc4f95"
  },
  "tiet-nieu/tieu-dem.html": {
   "date": "2026-12-09",
-  "hash": "4a24529dab07c3bb72455f9af86f561f"
+  "hash": "9f4d521e4d8de71c0a5e90876bd53832"
  },
  "tiet-nieu/tieu-ra-mau.html": {
   "date": "2026-12-09",
-  "hash": "069206ffa971fe9118ec99d961b1bbae"
+  "hash": "ef5d89c7f29fc39ce1db034f19c45a90"
  },
  "tiet-nieu/viem-tuyen-tien-liet.html": {
   "date": "2026-12-09",
-  "hash": "cbd913d1daca998efc698fa4a55f4c86"
+  "hash": "954c31e27b78cd69f597202fa3f75f73"
  },
  "tu-kiem-tra/cuong-duong.html": {
   "date": "2026-12-09",

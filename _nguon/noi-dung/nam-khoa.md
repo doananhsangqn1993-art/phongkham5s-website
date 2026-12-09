@@ -562,3 +562,109 @@ Một số thuốc điều trị tuyến tiền liệt có thể gây căng tứ
 Gói liên quan: Nam khoa nâng cao (sinh lý và nội tiết), [giá].
 
 Nút: Đặt lịch khám nam khoa · Hỏi kín qua Zalo
+
+## Tinh dịch đồ
+
+Duyệt: chờ bác sĩ duyệt
+
+Tiêu đề trang: Tinh dịch đồ: một xét nghiệm đơn giản, nhiều điều cần biết để đọc đúng
+
+Tiêu đề SEO: Tinh dịch đồ: chuẩn bị, chỉ số bình thường theo WHO 2021
+
+Mô tả: Tinh dịch đồ đánh giá số lượng, di động, hình dạng tinh trùng. Cách chuẩn bị, giá trị tham chiếu theo WHO 2021 và khi nào cần làm lại.
+
+Tinh dịch đồ là xét nghiệm đầu tiên khi hai vợ chồng mong con mà chưa có, khi khám tiền hôn nhân, hoặc khi theo dõi giãn tĩnh mạch thừng tinh. Xét nghiệm không đau, nhưng kết quả dễ bị hiểu sai nếu chuẩn bị chưa đúng hoặc chỉ nhìn một lần.
+
+### Chuẩn bị trước khi xét nghiệm
+
+- Kiêng xuất tinh từ 2 đến 7 ngày. Kiêng quá ngắn hay quá dài đều làm kết quả kém chính xác.
+- Lấy mẫu bằng cách tự kích thích, vào lọ vô trùng phòng khám cấp. Không dùng bao cao su thường hay chất bôi trơn, vì có thể làm chết tinh trùng.
+- Lấy trọn mẫu. Nếu lỡ làm rơi phần đầu, hãy báo nhân viên, vì phần đầu chứa nhiều tinh trùng nhất.
+- Nếu vừa sốt cao trong 2 đến 3 tháng gần đây, hãy báo bác sĩ, vì sốt có thể làm tinh dịch đồ xấu tạm thời.
+
+### Chỉ số tham chiếu theo WHO 2021
+
+| Chỉ số | Giới hạn dưới tham chiếu |
+| --- | --- |
+| Thể tích tinh dịch | 1,4 mL |
+| Mật độ tinh trùng | 16 triệu/mL |
+| Tổng số tinh trùng | 39 triệu mỗi lần xuất tinh |
+| Tỉ lệ di động chung | 42% |
+| Tỉ lệ di động tiến tới | 30% |
+| Tỉ lệ sống | 54% |
+| Hình dạng bình thường | 4% |
+
+Kết quả thấp hơn các mức này không có nghĩa là không thể có con, và cao hơn cũng chưa bảo đảm có con. Đây là mốc giúp bác sĩ biết cần tìm hiểu thêm ở đâu.
+
+### Kết quả bất thường thì làm gì
+
+Tinh trùng mất khoảng hai đến ba tháng để hình thành, và chất lượng dao động giữa các lần lấy mẫu. Vì vậy một kết quả bất thường thường được làm lại, sau vài tuần đến ba tháng tùy trường hợp, trước khi kết luận.
+
+Khi kết quả bất thường lặp lại, bác sĩ khám tìm nguyên nhân: giãn tĩnh mạch thừng tinh, nội tiết, viêm nhiễm, thuốc đang dùng, thói quen hút thuốc, rượu bia, nhiệt độ cao. Nhiều nguyên nhân điều chỉnh được.
+
+### Xét nghiệm tại [Tên phòng khám]
+
+Anh lấy mẫu trong phòng riêng tại phòng khám. Bác sĩ đọc kết quả cùng anh, khám và siêu âm bìu khi cần, giải thích kết quả có ảnh hưởng đến chuyện con cái không và bước tiếp theo là gì. Nếu vợ chồng cần hỗ trợ sinh sản, anh được giới thiệu nơi phù hợp.
+
+### Câu hỏi thường gặp
+
+**Lấy mẫu ở nhà rồi mang đến được không?**
+
+Được trong một số trường hợp, nếu mang đến trong vòng một giờ và giữ ấm gần nhiệt độ cơ thể. Lấy mẫu tại phòng khám vẫn cho kết quả đáng tin cậy hơn.
+
+**Tinh dịch đồ có biết được chuyện xuất tinh sớm hay yếu sinh lý không?**
+
+Không. Tinh dịch đồ đánh giá khả năng sinh sản, không đánh giá chức năng cương hay thời gian quan hệ.
+
+Gói liên quan: Nam khoa toàn diện (có tinh dịch đồ, phân mảnh DNA tinh trùng), [giá].
+
+Nút: Đặt lịch xét nghiệm tinh dịch đồ · Gửi kết quả hỏi bác sĩ qua Zalo
+
+## Khám tiền hôn nhân cho nam
+
+Duyệt: chờ bác sĩ duyệt
+
+Tiêu đề trang: Khám tiền hôn nhân: một buổi sáng cho nhiều năm yên tâm
+
+Tiêu đề SEO: Khám tiền hôn nhân cho nam gồm những gì
+
+Mô tả: Khám tiền hôn nhân cho nam gồm khám nam khoa, xét nghiệm bệnh lây truyền, viêm gan B, thiếu máu di truyền và tinh dịch đồ khi cần. Chuẩn bị gì, khám ở đâu.
+
+Nhiều cặp đôi nghĩ khám tiền hôn nhân là thủ tục, hoặc ngại vì sợ "nghi ngờ nhau". Thật ra đây là cách đơn giản để hai người cùng bắt đầu cuộc sống chung với đầy đủ thông tin, nhất là khi muốn có con sớm.
+
+### Khám tiền hôn nhân cho nam gồm những gì
+
+- Khám nam khoa: bộ phận sinh dục, tinh hoàn, bao quy đầu, phát hiện giãn tĩnh mạch thừng tinh, tinh hoàn ẩn hay bất thường khác.
+- Xét nghiệm bệnh lây qua đường tình dục: HIV, giang mai, viêm gan B, viêm gan C, và các tác nhân khác khi cần.
+- Kháng thể viêm gan B: nếu chưa có kháng thể, nên tiêm vắc xin trước khi cưới để bảo vệ vợ và con.
+- Công thức máu, nhóm máu: giúp phát hiện dấu hiệu gợi ý bệnh thiếu máu di truyền (thalassemia), bệnh khá phổ biến ở Việt Nam. Nếu cả hai vợ chồng cùng mang gen, con có nguy cơ mắc bệnh nặng.
+- Đường huyết, chức năng gan, thận: kiểm tra sức khỏe chung.
+- Tinh dịch đồ: nên làm nếu hai người muốn có con sớm, hoặc anh từng bị quai bị sau tuổi dậy thì, từng mổ vùng bẹn bìu.
+
+Bác sĩ chỉ đề nghị những mục phù hợp với anh, không bắt buộc làm hết.
+
+### Nên khám khi nào
+
+Tốt nhất khoảng 3 đến 6 tháng trước ngày cưới, đủ thời gian tiêm vắc xin, điều trị nếu phát hiện bệnh và làm lại xét nghiệm khi cần.
+
+### Chuẩn bị
+
+Nhịn ăn sáng nếu có xét nghiệm đường huyết, mỡ máu. Kiêng xuất tinh từ 2 đến 7 ngày nếu làm tinh dịch đồ. Mang theo sổ tiêm chủng, kết quả xét nghiệm cũ nếu có.
+
+### Khám tại [Tên phòng khám]
+
+Anh khám riêng với bác sĩ, có thể đi cùng vợ sắp cưới nếu muốn. Kết quả được bác sĩ giải thích trực tiếp, chỉ anh được nhận. Phòng khám nhận khám buổi tối các ngày trong tuần và cả ngày cuối tuần, phù hợp với người đi làm.
+
+### Câu hỏi thường gặp
+
+**Khám tiền hôn nhân có bắt buộc không?**
+
+Không bắt buộc, nhưng được khuyến khích. Nhiều bệnh không có triệu chứng và chỉ xét nghiệm mới phát hiện.
+
+**Kết quả có bị báo cho người khác không?**
+
+Không. Kết quả chỉ giao cho chính anh. Anh tự quyết định có chia sẻ với người kia hay không.
+
+Gói liên quan: Tầm soát nam khoa, ba mức Cơ bản, Nâng cao, Toàn diện, [giá]. Xét nghiệm bệnh lây truyền làm thêm theo nhu cầu, báo giá trước.
+
+Nút: Đặt lịch khám tiền hôn nhân · Hỏi bác sĩ qua Zalo
