@@ -839,7 +839,7 @@ a.quiz-aside:hover { color: var(--pine); background: var(--lamp-2); }
 .fx .link-strong { color: #fff; text-decoration-color: var(--lamp); }
 
 /* Ảnh mặt tiền buổi tối cao hơn khung: giữ phần biển hiệu ở trên */
-.work-fig img[src$="pk-mat-tien-dem.jpg"] { object-position: center 2%; }
+.work-fig img[src*="pk-mat-tien-dem."] { object-position: center 2%; }
 
 /* Logo phòng khám */
 .logo-mark { width: 44px; height: 44px; background: #fff; overflow: hidden; }

@@ -507,10 +507,20 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 </body>
 </html>
 """
+    doc = use_webp(doc)
     out = ROOT / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(re.sub(r"\n{3,}", "\n\n", doc), encoding="utf-8")
     WRITTEN.append(path)
+
+
+def use_webp(doc):
+    """Ảnh trong thẻ <img> dùng bản .webp (nhẹ hơn khoảng một nửa) nếu có cùng tên trong assets/img.
+    Bản .jpg vẫn giữ cho ảnh chia sẻ và dữ liệu có cấu trúc. Tạo bản webp: python3 _nguon/webp.py"""
+    def fix(m):
+        name = m.group(2)
+        return m.group(1) + name + (".webp" if (ROOT / "assets/img" / (name + ".webp")).exists() else m.group(3))
+    return re.sub(r'(src="[^"]*assets/img/)([A-Za-z0-9_-]+)(\.(?:jpe?g|png))', fix, doc)
 
 
 WRITTEN = []
@@ -848,7 +858,7 @@ def home(chung):
 <a class="btn btn-soft btn-lg" style="color:#fff;border-color:rgba(255,255,255,.3)" href="{TEL_HREF}">{ICON_PHONE}Gọi {tel_show}</a>
 </div>
 <div class="hx-ask"><span><small>Ngại nói trực tiếp?</small>Hỏi kín qua Zalo, không cần xưng tên</span><a class="btn btn-white btn-sm" href="{ZALO_HREF}"{zx}><span style="color:var(--zalo);display:inline-flex">{ICON_CHAT}</span>Nhắn Zalo</a></div>
-<div class="hx-doc">{f'<img src="{hero_img}" alt="" width="44" height="44">' if hero_img else ''}<div><b>{inline(doc_name)}</b><span>Phó Trưởng khoa Ngoại Tiết niệu, Bệnh viện Nguyễn Trãi</span></div></div>
+<div class="hx-doc">{f'<img src="{img_path("bac-si-2-nho") or hero_img}" alt="" width="44" height="44">' if hero_img else ''}<div><b>{inline(doc_name)}</b><span>Phó Trưởng khoa Ngoại Tiết niệu, Bệnh viện Nguyễn Trãi</span></div></div>
 </div>
 <div class="hx-visual">
 <figure class="hx-photo" style="margin:0">{hero_photo}<figcaption>{inline("[Tên phòng khám]")}, {inline("[quận]")}</figcaption></figure>

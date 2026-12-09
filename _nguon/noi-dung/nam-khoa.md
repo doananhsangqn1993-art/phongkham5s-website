@@ -116,9 +116,9 @@ Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo
 
 Tiêu đề trang: Bao quy đầu viêm đi viêm lại? Một tiểu phẫu nhẹ nhàng, về trong ngày.
 
-Tiêu đề SEO: Bao quy đầu dài, hẹp, viêm: khi nào cần cắt
+Tiêu đề SEO: Cắt bao quy đầu: khi nào cần, chi phí, kiêng bao lâu
 
-Mô tả: Bao quy đầu dài, hẹp dễ viêm, đau khi quan hệ. Khi nào nên cắt, cắt bằng dao điện khâu chỉ tự tiêu, nghỉ bao lâu, kiêng bao lâu.
+Mô tả: Bao quy đầu dài, hẹp dễ viêm, đau khi quan hệ. Khi nào nên cắt, chi phí gồm những gì, cắt dao điện khâu chỉ tự tiêu, nghỉ và kiêng bao lâu.
 
 Ngứa, rát, đỏ ở đầu dương vật. Có mùi dù đã vệ sinh kỹ. Mỗi lần quan hệ lại rát, có khi rỉ máu ở mép da. Bạn bôi thuốc thì đỡ, vài tuần sau lại bị.
 
@@ -147,6 +147,30 @@ Vài ngày đầu sẽ ê đau và hơi sưng, thuốc giảm đau theo đơn gi
 ### Điều bạn nhận được
 
 Người cắt cho bạn là bác sĩ chuyên khoa Tiết niệu. Giá trọn gói được báo trước, đã gồm khám, thủ thuật, thuốc về nhà và các lần tái khám, không phát sinh. Bạn đặt được khung giờ cuối tuần để có thời gian nghỉ, và hỏi bác sĩ qua Zalo trong những ngày hồi phục.
+
+### Cắt bao quy đầu giá bao nhiêu
+
+Chi phí cắt bao quy đầu ở các nơi chênh nhau khá nhiều, vì mỗi nơi tính khác nhau: có nơi chỉ báo giá thủ thuật rồi cộng thêm tiền thuốc, tiền thay băng, tiền tái khám; có nơi tính thêm "phương pháp mới" với giá cao gấp nhiều lần. Khi hỏi giá, bạn nên hỏi rõ giá đó đã gồm những gì.
+
+Tại [Tên phòng khám], bạn khám trước với bác sĩ, phí khám 150.000đ. Nếu cần cắt, bác sĩ báo một giá trọn gói trước khi làm, gồm thủ thuật, thuốc tê, thuốc mang về và các lần tái khám đến khi lành. Bạn đồng ý mới làm, không có khoản phát sinh. Nếu muốn biết giá trước khi đến, bạn có thể nhắn Zalo, không cần xưng tên.
+
+### Câu hỏi thường gặp
+
+**Cắt bao quy đầu có đau không?**
+
+Trong lúc làm bạn được gây tê tại chỗ nên chỉ thấy đau lúc tiêm thuốc tê. Sau khi hết thuốc tê, vài ngày đầu ê đau và hơi sưng, thuốc giảm đau theo đơn giúp dễ chịu.
+
+**Bao lâu thì đi làm và quan hệ lại được?**
+
+Đa số đi làm việc văn phòng sau 2 đến 3 ngày. Nên kiêng quan hệ và thủ dâm khoảng 4 đến 6 tuần, đến khi bác sĩ kiểm tra và báo vết mổ đã lành.
+
+**Người lớn tuổi mới cắt có muộn không?**
+
+Không. Người trưởng thành ở mọi lứa tuổi đều cắt được nếu có chỉ định. Người tiểu đường hay đang dùng thuốc chống đông cần báo bác sĩ trước để chuẩn bị phù hợp.
+
+**Cắt bao quy đầu có làm giảm khoái cảm không?**
+
+Phần lớn nam giới không thấy thay đổi đáng kể. Một số người thấy kiểm soát xuất tinh tốt hơn và quan hệ thoải mái hơn vì không còn đau rát do viêm.
 
 Nút: Đặt lịch khám bao quy đầu · Hỏi kín qua Zalo
 
