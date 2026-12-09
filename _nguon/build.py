@@ -338,13 +338,44 @@ def ld_json(objs):
 
 
 def analytics_head():
-    """Google Analytics 4. Chỉ gắn khi đã điền ga4_id trong thong-tin.json."""
+    """Công cụ đo lường. Chỉ gắn phần nào đã điền mã trong thong-tin.json:
+    gtm_id (GTM-XXXXXXX), ga4_id (G-XXXXXXXXXX), google_ads_id (AW-XXXXXXXXX) và
+    google_ads_nhan_dat_lich (nhãn chuyển đổi đặt lịch, dạng AbC-dEfGhIj)."""
+    gtm = CFG.get("gtm_id", "").strip()
     gid = CFG.get("ga4_id", "").strip()
-    if not re.fullmatch(r"G-[A-Z0-9]+", gid):
+    aw = CFG.get("google_ads_id", "").strip()
+    label = CFG.get("google_ads_nhan_dat_lich", "").strip()
+    gid = gid if re.fullmatch(r"G-[A-Z0-9]+", gid) else ""
+    aw = aw if re.fullmatch(r"AW-\d+", aw) else ""
+    out = ""
+    if re.fullmatch(r"GTM-[A-Z0-9]+", gtm):
+        out += ("<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+                "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+                "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
+                f"}})(window,document,'script','dataLayer','{gtm}');</script>\n")
+    if gid or aw:
+        cfg = "".join(f"gtag('config','{x}');" for x in (gid, aw) if x)
+        out += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid or aw}"></script>\n'
+                "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+                f"gtag('js',new Date());{cfg}</script>\n")
+    if aw and re.fullmatch(r"[A-Za-z0-9_-]+", label):
+        out += f"<script>window.ADS_DAT_LICH='{aw}/{label}';</script>\n"
+    return out
+
+
+def gtm_body():
+    gtm = CFG.get("gtm_id", "").strip()
+    if not re.fullmatch(r"GTM-[A-Z0-9]+", gtm):
         return ""
-    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>\n'
-            "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-            f"gtag('js',new Date());gtag('config','{gid}');</script>")
+    return (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={gtm}" height="0" width="0" '
+            'style="display:none;visibility:hidden"></iframe></noscript>\n')
+
+
+def home_href(r):
+    """Đường dẫn về trang chủ, trỏ thẳng vào thư mục gốc cho khớp với canonical."""
+    if r.startswith("http"):
+        return r
+    return r or "./"
 
 
 def crm_widget():
@@ -370,7 +401,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
     dom0 = CFG.get("ten_mien", "").strip().rstrip("/")
     if path == "404.html" and dom0:
         r = dom0 + "/"
-    nav = [("Chuyên khoa", f"{r}index.html#chuyen-khoa", "chuyen-khoa"),
+    nav = [("Chuyên khoa", f"{home_href(r)}#chuyen-khoa", "chuyen-khoa"),
            ("Gói khám", f"{r}goi-kham.html", "goi-kham"),
            ("Tự kiểm tra", f"{r}tu-kiem-tra/", "tu-kiem-tra"),
            ("Bác sĩ", f"{r}bac-si.html", "bac-si"),
@@ -404,7 +435,11 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 <meta property="og:title" content="{html.escape(full_title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
-{f'<meta property="og:image" content="{dom0}/assets/img/logo.jpg">' if dom0 else ''}
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="{html.escape(CLINIC)}">
+{f'<meta property="og:url" content="{dom0}/{path.replace("index.html", "")}">' if dom0 and path != "404.html" else ''}
+{f'<meta property="og:image" content="{dom0}/assets/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if dom0 else ''}
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2E4824">
 {canon}
 <link rel="icon" href="{r}assets/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -416,10 +451,10 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 {ld_json(schema)}{analytics_head()}
 </head>
 <body class="{body_cls}">
-<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+{gtm_body()}<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
 <header class="site-header">
 <div class="wrap header-in">
-<a class="logo" href="{r}index.html"><span class="logo-mark"><img src="{r}assets/img/logo-mark.png" width="40" height="40" alt=""></span><span class="logo-name">{inline("[Tên phòng khám]")}</span></a>
+<a class="logo" href="{home_href(r)}"><span class="logo-mark"><img src="{r}assets/img/logo-mark.png" width="40" height="40" alt=""></span><span class="logo-name">{inline("[Tên phòng khám]")}</span></a>
 <nav class="main-nav" aria-label="Điều hướng chính">{nav_html}</nav>
 <div class="header-actions">
 <a class="header-tel" href="{TEL_HREF}">{ICON_PHONE}{html.escape(TEL_SHOW)}</a>
@@ -581,7 +616,7 @@ def article_pages(md, key, info, overview):
                   f'Bài viết được {inline("[Học vị] [Tên bác sĩ]")} kiểm duyệt. Nội dung để tham khảo, không thay cho việc khám trực tiếp.')
         body_html = f"""
 <div class="wrap">
-<nav class="crumbs" aria-label="Vị trí trang"><a href="../index.html">Trang chủ</a><span aria-hidden="true">/</span><a href="./">{info["name"]}</a></nav>
+<nav class="crumbs" aria-label="Vị trí trang"><a href="../">Trang chủ</a><span aria-hidden="true">/</span><a href="./">{info["name"]}</a></nav>
 </div>
 <article class="wrap article">
 <header class="article-head">
@@ -658,7 +693,7 @@ def overview_page(key, info, chung, arts):
     seo = SEO.get(info["seo"], (f"{info['name']}", ""))
     body = f"""
 <section class="wrap pk-hero pk-{key}">
-<nav class="crumbs" aria-label="Vị trí trang"><a href="../index.html">Trang chủ</a><span aria-hidden="true">/</span><span>{info["name"]}</span></nav>
+<nav class="crumbs" aria-label="Vị trí trang"><a href="../">Trang chủ</a><span aria-hidden="true">/</span><span>{info["name"]}</span></nav>
 <h1 class="display-2">{inline(h1)}</h1>
 <div class="pk-intro">{render(BR2.join(intro))}</div>
 {buttons(btns or ["Đặt lịch khám"], r, info["dv"])}
@@ -805,7 +840,7 @@ def home(chung):
 <div class="hx-text">
 <span class="chip-tag on-dark" style="width:max-content">{ICON_CHECK}Bác sĩ chuyên khoa khám trực tiếp</span>
 <h1>Khó nói không có nghĩa là phải chịu đựng.</h1>
-<p class="hx-sub">Phòng khám chuyên Tiết niệu, Nam khoa và Niệu nữ. Mỗi lượt khám chỉ có bác sĩ và bạn trong phòng. Đặt theo khung giờ, đến là được khám.</p>
+<p class="hx-sub">Phòng khám chuyên Tiết niệu, Nam khoa và Niệu nữ tại phường An Lạc (Bình Tân cũ), TP.HCM. Mỗi lượt khám chỉ có bác sĩ và bạn trong phòng. Đặt theo khung giờ, đến là được khám.</p>
 <div class="hx-cta">
 <a class="btn btn-primary btn-lg" href="dat-lich.html">{ICON_CAL}Đặt lịch khám</a>
 <a class="btn btn-soft btn-lg" style="color:#fff;border-color:rgba(255,255,255,.3)" href="{TEL_HREF}">{ICON_PHONE}Gọi {tel_show}</a>
@@ -1187,7 +1222,7 @@ def dat_lich():
 <div class="done-card"><p class="muted">Đã giữ chỗ</p><p class="done-slot" id="done-slot"></p><p class="done-day" id="done-day"></p></div>
 <h2 class="h3">Đã giữ chỗ cho bạn</h2>
 <p class="muted">Phòng khám sẽ gọi để xác nhận lịch. Muốn đổi giờ, bạn gọi {inline(TEL_SHOW)} hoặc nhắn Zalo.</p>
-<div class="btn-row"><a class="btn btn-primary gcal-link" href="#" target="_blank" rel="noopener">{ICON_CAL}Thêm vào Google Calendar của bạn</a><a class="btn btn-outline" href="index.html">Về trang chủ</a></div>
+<div class="btn-row"><a class="btn btn-primary gcal-link" href="#" target="_blank" rel="noopener">{ICON_CAL}Thêm vào Google Calendar của bạn</a><a class="btn btn-outline" href="./">Về trang chủ</a></div>
 </div>
 <div class="b-step" id="b-manual" hidden>
 <div class="done-card"><p class="muted">Còn một bước</p><p class="done-slot" id="man-slot"></p><p class="done-day" id="man-day"></p></div>
@@ -1216,14 +1251,32 @@ def config_js():
         "window.SITE = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
 
 
+def lastmod_map():
+    """Ngày sửa gần nhất của từng trang, cho sitemap. Lưu dấu nội dung trong _nguon/lastmod.json;
+    trang nào đổi nội dung thì lấy ngày dựng hôm nay, trang không đổi giữ ngày cũ."""
+    import datetime
+    f = SRC / "lastmod.json"
+    old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    today = datetime.date.today().isoformat()
+    new = {}
+    for p in WRITTEN:
+        h = hashlib.md5(re.sub(r"\?v=[0-9a-f]{8}", "", (ROOT / p).read_text(encoding="utf-8")).encode("utf-8")).hexdigest()
+        prev = old.get(p)
+        new[p] = {"hash": h, "date": prev["date"] if prev and prev.get("hash") == h else today}
+    f.write_text(json.dumps(new, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return {p: v["date"] for p, v in new.items()}
+
+
 def extras():
     dom = CFG.get("ten_mien", "").strip().rstrip("/")
     page("404.html", "Không tìm thấy trang", "Trang bạn tìm không có trên website.",
          f"""<section class="wrap page-hero"><h1 class="display-2">Không tìm thấy trang này</h1>
 <p class="page-intro">Có thể đường dẫn đã đổi. Bạn về trang chủ hoặc đặt lịch khám trực tiếp.</p>
-<div class="btn-row"><a class="btn btn-primary" href="{(CFG.get("ten_mien", "").strip().rstrip("/") or ".") + "/index.html"}">Về trang chủ</a></div></section>""")
+<div class="btn-row"><a class="btn btn-primary" href="{(CFG.get("ten_mien", "").strip().rstrip("/") or ".") + "/"}">Về trang chủ</a></div></section>""")
     if dom:
-        urls = "".join(f"<url><loc>{dom}/{p.replace('index.html', '')}</loc></url>" for p in WRITTEN if p != "404.html")
+        lm = lastmod_map()
+        urls = "".join(f"<url><loc>{dom}/{p.replace('index.html', '')}</loc><lastmod>{lm[p]}</lastmod></url>"
+                       for p in WRITTEN if p != "404.html")
         (ROOT / "sitemap.xml").write_text(
             f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n',
             encoding="utf-8")
@@ -1268,10 +1321,21 @@ def clinic_schema():
     if dom:
         o["url"] = dom + "/"
         o["image"] = dom + "/assets/img/bac-si.jpg"
-    if ZALO:
-        o["sameAs"] = [ZALO]
+    same = [ZALO] if ZALO else []
+    same += [u.strip() for u in CFG.get("lien_ket_khac", []) if u.strip().startswith("http")]
+    if same:
+        o["sameAs"] = same
     if dom:
         o["logo"] = dom + "/assets/img/logo.jpg"
+    toa_do = CFG.get("toa_do", {}) or {}
+    if toa_do.get("lat") and toa_do.get("lng"):
+        o["geo"] = {"@type": "GeoCoordinates", "latitude": toa_do["lat"], "longitude": toa_do["lng"]}
+    areas = CFG.get("khu_vuc_phuc_vu", [])
+    if areas:
+        o["areaServed"] = [{"@type": "Place", "name": a} for a in areas]
+    o["medicalSpecialty"] = ["Urologic"]
+    o["employee"] = {"@type": "Physician", "name": plain(rep("[Học vị, tên bác sĩ]")),
+                     **({"url": dom + "/bac-si.html"} if dom else {})}
     return o
 
 
@@ -1582,7 +1646,7 @@ def quiz_pages():
         alert_html = f'<p class="qr-alert"><b>Đi cấp cứu ngay nếu:</b> {html.escape(alert.split(": ", 1)[0])}.</p>' if alert else ""
         others = "".join(f'<li><a href="{o["slug"]}.html">{o["short"]} ({o["scale"]})</a></li>' for o in QUIZZES if o is not q)
         body = f"""
-<div class="wrap"><nav class="crumbs" aria-label="Vị trí trang"><a href="../index.html">Trang chủ</a><span aria-hidden="true">/</span><a href="./">Tự kiểm tra</a></nav></div>
+<div class="wrap"><nav class="crumbs" aria-label="Vị trí trang"><a href="../">Trang chủ</a><span aria-hidden="true">/</span><a href="./">Tự kiểm tra</a></nav></div>
 <section class="wrap quiz-wrap">
 <header class="quiz-head">
 <h1 class="display-2">{html.escape(q["title"])}</h1>

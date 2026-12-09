@@ -12,6 +12,11 @@
   "ten_mien": "https://tietnieu5s.com",
   "_ga4": "Mã đo lường Google Analytics 4, dạng G-XXXXXXXXXX. Để trống thì website không gắn công cụ đo lường nào.",
   "ga4_id": "",
+  "_gtm": "Mã Google Tag Manager, dạng GTM-XXXXXXX. Có thể dùng thay hoặc cùng với ga4_id. Để trống thì không gắn.",
+  "gtm_id": "",
+  "_google_ads": "Mã thẻ Google Ads (AW-XXXXXXXXX) và nhãn chuyển đổi 'Đặt lịch' lấy trong Google Ads > Mục tiêu > Chuyển đổi. Có đủ hai mã thì mỗi lượt đặt lịch thành công được tính là một chuyển đổi.",
+  "google_ads_id": "",
+  "google_ads_nhan_dat_lich": "",
   "gio_kham": [
     [
       "Thứ hai đến thứ sáu",
@@ -25,6 +30,20 @@
   "giay_phep": "12880/HCM-GPHĐ",
   "_moc_dia_chi": "Mốc dễ tìm, hiện dưới địa chỉ ở chân trang, trang Liên hệ, trang chủ, trang Khu vực.",
   "moc_dia_chi": "Cách đường Tên Lửa 50m. Tên cũ: phường Bình Trị Đông B, quận Bình Tân.",
+  "_toa_do": "Tọa độ phòng khám lấy từ Google Maps (bấm chuột phải vào ghim, dòng đầu là vĩ độ, kinh độ). Để trống thì bỏ qua.",
+  "toa_do": {
+    "lat": "",
+    "lng": ""
+  },
+  "_lien_ket_khac": "Đường dẫn hồ sơ chính thức của phòng khám: Google Maps, Facebook, YouTube, TikTok... Giúp Google nhận ra đây là cùng một phòng khám.",
+  "lien_ket_khac": [],
+  "khu_vuc_phuc_vu": [
+    "Bình Tân",
+    "Quận 6",
+    "Quận 8",
+    "Bình Chánh",
+    "Phường An Lạc"
+  ],
   "_khung_gio": "Khung giờ nhận đặt lịch. khung_gio dùng cho ngày thường, khung_gio_cuoi_tuan cho các ngày trong ngay_cuoi_tuan (0 là Chủ nhật, 6 là thứ Bảy).",
   "khung_gio": [
     "16:30",

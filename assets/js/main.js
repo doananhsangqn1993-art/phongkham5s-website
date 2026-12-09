@@ -28,7 +28,15 @@
 
   /* Đo lường: chỉ đếm số lần bấm, không gửi tên, số điện thoại hay nội dung sức khỏe */
   function track(name) {
-    try { if (typeof window.gtag === "function") window.gtag("event", name); } catch (e) {}
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", name);
+        if (name === "dat_lich_xong" && window.ADS_DAT_LICH) window.gtag("event", "conversion", { send_to: window.ADS_DAT_LICH });
+      }
+      /* Cho Google Tag Manager: tạo trình kích hoạt "Sự kiện tùy chỉnh" theo đúng tên sự kiện */
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: name });
+    } catch (e) {}
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a");

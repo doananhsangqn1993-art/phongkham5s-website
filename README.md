@@ -145,6 +145,9 @@ Nếu có tên miền như `phongkham.vn`: vào Settings > Pages, mục **Custom
 - **Dữ liệu có cấu trúc** (schema.org): MedicalClinic ở trang chủ, Liên hệ và Khu vực; Physician ở trang Bác sĩ; FAQPage ở trang Hỏi đáp. Kiểm tra tại search.google.com/test/rich-results.
 - **Đồng ý xử lý dữ liệu** ở form đặt lịch và trang `chinh-sach-bao-mat.html`, theo Nghị định 13/2023/NĐ-CP.
 - **Google Analytics 4**: điền `ga4_id` (dạng G-XXXXXXXXXX) rồi chạy lại `build.py`. Website đếm các sự kiện `bam_goi`, `bam_zalo`, `bam_dat_lich`, `dat_lich_xong`, `lam_xong_tu_kiem_tra`, `gui_cau_hoi`, và không gửi tên, số điện thoại hay điểm tự kiểm tra.
+- **Google Tag Manager**: điền `gtm_id` (dạng GTM-XXXXXXX). Mỗi sự kiện ở trên cũng được đẩy vào `dataLayer`, trong GTM tạo trình kích hoạt "Sự kiện tùy chỉnh" đúng tên sự kiện. Nếu đã gắn GA4 bằng `ga4_id` thì đừng gắn thêm thẻ GA4 trong GTM, kẻo đếm đôi.
+- **Google Ads**: điền `google_ads_id` (AW-XXXXXXXXX) và `google_ads_nhan_dat_lich` (nhãn của chuyển đổi Đặt lịch). Mỗi lượt đặt lịch thành công được báo về Google Ads là một chuyển đổi.
+- **SEO địa phương**: điền `toa_do` (vĩ độ, kinh độ lấy từ Google Maps) và `lien_ket_khac` (link Google Maps, Facebook, YouTube... của phòng khám) để dữ liệu có cấu trúc đầy đủ hơn. Sitemap tự ghi ngày sửa của từng trang, lưu trong `_nguon/lastmod.json`.
 - **`.htaccess`**: trên Hostinger, chặn truy cập vào `_nguon/`, `README.md`.
 
 ## Bài viết chuẩn SEO

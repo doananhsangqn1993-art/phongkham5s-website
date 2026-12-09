@@ -553,7 +553,7 @@ Thông tin trên website để tham khảo, không thay cho việc khám trực 
 
 | Trang | Tiêu đề (dưới 60 ký tự) | Mô tả (dưới 155 ký tự) |
 | --- | --- | --- |
-| Trang chủ | \[Tên phòng khám\]: Tiết niệu, Nam khoa, Niệu nữ | Một bác sĩ, một người bệnh. Đặt theo khung giờ, có buổi tối. Gói khám giá trọn gói, hỏi kín qua Zalo. |
+| Trang chủ | Phòng khám Tiết niệu, Nam khoa An Lạc, Bình Tân – \[Tên phòng khám\] | Một bác sĩ, một người bệnh. Đặt theo khung giờ, có buổi tối. Gói khám giá trọn gói, hỏi kín qua Zalo. |
 | Tiết niệu | Khám sỏi thận, tiểu buốt, tuyến tiền liệt tại \[quận\] | Tiểu buốt, tiểu đêm, sỏi thận, tiểu khó. Khám để biết đúng nguyên nhân, theo dõi sau tán sỏi, tầm soát PSA. |
 | Nam khoa | Khám nam khoa kín đáo tại \[quận\] | Rối loạn cương, xuất tinh sớm, bao quy đầu, hiếm muộn, mãn dục nam. Khám riêng với bác sĩ chuyên khoa. |
 | Niệu nữ | Khám són tiểu, tiểu gấp ở phụ nữ tại \[quận\] | Són tiểu sau sinh, bàng quang tăng hoạt, viêm đường tiểu tái phát, sa tạng chậu nhẹ. Khám nhẹ nhàng, riêng tư. |
