@@ -171,6 +171,7 @@ PHAN_KHU = {
 }
 
 PACKAGES = [  # (mã gói, từ khóa nhận diện trong câu "Gói liên quan"). Thứ tự quan trọng: cụ thể trước.
+    ("cat-bao-quy-dau", "bao quy đầu"),
     ("nam-khoa-co-ban", "nam khoa cơ bản"),
     ("nam-khoa-nang-cao", "nam khoa nâng cao"),
     ("nam-khoa-toan-dien", "nam khoa toàn diện"),

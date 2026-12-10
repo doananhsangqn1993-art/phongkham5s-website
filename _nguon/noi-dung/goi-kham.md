@@ -48,6 +48,19 @@ Gồm toàn bộ gói Nâng cao, thêm:
 - Xét nghiệm phân mảnh DNA tinh trùng
 - Sàng lọc HIV, viêm gan B, viêm gan C, giang mai
 
+## Cắt bao quy đầu trọn gói
+
+Mã: cat-bao-quy-dau
+Tóm tắt: Tiểu phẫu bao quy đầu, một giá trọn gói
+Dành cho: Nam giới bị dài, hẹp hoặc viêm bao quy đầu tái đi tái lại, đã được bác sĩ khám và tư vấn nên cắt.
+
+Gồm:
+- Khám với bác sĩ chuyên khoa Tiết niệu trước phẫu thuật
+- Xét nghiệm cần thiết trước phẫu thuật
+- Chi phí phẫu thuật cắt bao quy đầu
+- Thay băng trong 10 ngày
+- Thuốc uống sau phẫu thuật
+
 ## Tầm soát tuyến tiền liệt
 
 Mã: tam-soat-tuyen-tien-liet
