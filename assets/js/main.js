@@ -2,6 +2,26 @@
 (function () {
   "use strict";
   var SITE = window.SITE || {};
+  /* Nguồn khách: lưu nguồn gần nhất từ bên ngoài (UTM, quảng cáo, Google, Facebook, Zalo...) trong 30 ngày.
+     Gửi kèm lịch đặt và câu hỏi về CRM; khung chat CRM cũng đọc giá trị này (pk5_nguon). */
+  var nguon = (function () {
+    var KEY = "pk5_nguon", found = "";
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get("utm_source")) found = [q.get("utm_source"), q.get("utm_medium"), q.get("utm_campaign")].filter(Boolean).join(" / ");
+      else if (q.get("gclid")) found = "Quảng cáo Google";
+      else if (q.get("fbclid")) found = "Quảng cáo Facebook";
+      else if (document.referrer) {
+        var h = new URL(document.referrer).hostname.replace(/^www\./, "");
+        if (h && h !== location.hostname.replace(/^www\./, "")) found = /google\./.test(h) ? "Google" : /coccoc/.test(h) ? "Cốc Cốc" : /bing\./.test(h) ? "Bing" : /facebook|fb\.|messenger/.test(h) ? "Facebook" : /zalo/.test(h) ? "Zalo" : /tiktok/.test(h) ? "TikTok" : /youtube/.test(h) ? "YouTube" : h;
+      }
+      if (found) localStorage.setItem(KEY, JSON.stringify({ v: found.slice(0, 80), at: Date.now() }));
+    } catch (e) {}
+    return function () {
+      try { var k = JSON.parse(localStorage.getItem(KEY) || "null"); if (k && k.v && Date.now() - k.at < 30 * 864e5) return k.v; } catch (e) {}
+      return found || "Trực tiếp";
+    };
+  })();
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Menu trên điện thoại */
@@ -166,7 +186,7 @@
       errA.hidden = !!q;
       if (!q) { ask.cau_hoi.focus(); return; }
       ask.querySelector("[data-ask-fail]").hidden = true;
-      var data = { loai: "cau_hoi", cau_hoi: q, chuyen_khoa: ask.chuyen_khoa.value, zalo: ask.zalo.value.trim(), website: ask.website.value };
+      var data = { loai: "cau_hoi", cau_hoi: q, chuyen_khoa: ask.chuyen_khoa.value, zalo: ask.zalo.value.trim(), website: ask.website.value, nguon: nguon() };
       var btn = ask.querySelector('button[type="submit"]');
       var done = function (sel) {
         [].forEach.call(ask.children, function (el) { el.hidden = !el.hasAttribute(sel); });
@@ -475,7 +495,8 @@
       so_dien_thoai: phone.value.trim(),
       tin_nhan_kin: form.tin_nhan_kin.checked ? "Có" : "Không",
       website: form.website ? form.website.value : "",
-      dong_y: "Có"
+      dong_y: "Có",
+      nguon: nguon()
     };
     setGcal(c);
     document.getElementById("err-send").hidden = true;
