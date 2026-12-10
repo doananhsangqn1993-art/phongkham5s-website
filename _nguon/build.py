@@ -422,8 +422,8 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
                   f'<a class="qb" href="{TEL_HREF}">{ICON_PHONE}Gọi</a>'
                   f'<a class="qb qb-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Zalo</a>'
                   f'<a class="qb qb-main" href="{r}dat-lich.html">{ICON_CAL}Đặt lịch</a></nav>')
-    bottom += (f'<a class="zalo-float" href="{ZALO_HREF}"{NEWTAB} aria-label="Nhắn Zalo cho phòng khám, số {TEL_SHOW}">'
-               f'<i>{ICON_CHAT}</i><span>Hỏi kín qua Zalo<small>{html.escape(TEL_SHOW)}</small></span></a>')
+    bottom += (f'<a class="zalo-float" href="{ZALO_HREF}"{NEWTAB} aria-label="Nhắn Zalo chính thức của phòng khám">'
+               f'<i>{ICON_CHAT}</i><span>Hỏi kín qua Zalo<small>Zalo chính thức</small></span></a>')
     if bar:
         body_cls = (body_cls + " has-bar").strip()
     full_title = f"{title}" if CLINIC in title else f"{title} | {CLINIC}"
@@ -829,7 +829,7 @@ def home(chung):
     pk_cards.append(
         f'<a class="pk pk-dark" href="{ZALO_HREF}"{zx}><span class="pk-name">Chưa biết chọn gói nào?</span>'
         f'<span class="pk-who">Kể sơ qua tình trạng qua Zalo, phòng khám gợi ý gói phù hợp. Không cần xưng tên.</span>'
-        f'<span class="pk-bottom" style="border-color:rgba(255,255,255,.15)"><span class="pk-price" style="font-size:17px">Nhắn Zalo {tel_show}</span><span class="sp-plus" style="border-color:rgba(255,255,255,.3)">{ICON_CHAT}</span></span></a>')
+        f'<span class="pk-bottom" style="border-color:rgba(255,255,255,.15)"><span class="pk-price" style="font-size:17px">Nhắn Zalo phòng khám</span><span class="sp-plus" style="border-color:rgba(255,255,255,.3)">{ICON_CHAT}</span></span></a>')
 
     qa = [
         ("Tôi ngại, có thể hỏi trước mà không xưng tên không?", f"Có. Bạn nhắn Zalo hoặc gọi {TEL_SHOW}, kể sơ qua tình trạng. Phòng khám sẽ cho biết nên khám chuyên khoa nào và cần chuẩn bị gì."),
@@ -1164,6 +1164,7 @@ def lien_he(chung):
 <div><dt>Địa chỉ</dt><dd>{inline("[địa chỉ]")}{LANDMARK_HTML}</dd></div>
 <div><dt>Giờ khám</dt><dd>{HOURS_LINES}</dd></div>
 <div><dt>Điện thoại và Zalo</dt><dd><a href="{TEL_HREF}">{inline(TEL_SHOW)}</a></dd></div>
+<div><dt>Zalo chính thức</dt><dd><a href="{ZALO_HREF}"{NEWTAB}>Nhắn Zalo phòng khám</a></dd></div>
 </dl>
 <div class="btn-row"><a class="btn btn-primary" href="{html.escape(maps)}" target="_blank" rel="noopener">Chỉ đường</a><a class="btn btn-soft" href="{TEL_HREF}">Gọi ngay</a></div>
 <p class="muted">Ở Bình Tân, Quận 6, Quận 8 hay Bình Chánh? <a class="link-strong" href="khu-vuc.html">Xem khu vực phục vụ</a></p>

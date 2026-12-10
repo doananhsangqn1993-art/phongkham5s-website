@@ -2,7 +2,7 @@
 window.SITE = {
   "tel": "0343063063",
   "telDisplay": "0343 063 063",
-  "zalo": "https://zalo.me/0343063063",
+  "zalo": "https://zalo.me/651279210061900509",
   "formEndpoint": "",
   "calendarEndpoint": "https://phongkham5s-appcrm.doananhsangqn1993.workers.dev/api/site",
   "slotMinutes": 30,
