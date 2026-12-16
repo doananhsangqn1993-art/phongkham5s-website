@@ -10,7 +10,7 @@ Tiêu đề SEO: Thang điểm IPSS: 7 câu hỏi, cách tính điểm và ý ng
 
 Mô tả: Thang điểm IPSS đánh giá tiểu đêm, tiểu khó, dòng tiểu yếu ở nam giới. Tự làm 7 câu hỏi, xem cách tính điểm 0–35 và mức nhẹ, vừa, nặng.
 
-Duyệt: chờ bác sĩ duyệt
+Duyệt: đã duyệt
 
 ### Thang điểm IPSS là gì
 
