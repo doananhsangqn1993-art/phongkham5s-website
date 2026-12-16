@@ -1601,9 +1601,32 @@ def quiz_aside(slug, r):
             f'<span class="link-strong">Làm bài tự kiểm tra</span></a>')
 
 
+def load_quiz_guides():
+    """Đọc _nguon/noi-dung/tu-kiem-tra.md: bài giải thích dưới mỗi trang tự kiểm tra."""
+    f = ND / "tu-kiem-tra.md"
+    if not f.exists():
+        return {}
+    out = {}
+    for part in f.read_text(encoding="utf-8").split("\n## ")[1:]:
+        slug, _, body = part.partition("\n")
+        g = dict(seo_title="", desc="", draft=False, body=[])
+        for b in blocks(body):
+            if b.startswith("Tiêu đề SEO:"):
+                g["seo_title"] = b.split(":", 1)[1].strip()
+            elif b.startswith("Mô tả:"):
+                g["desc"] = b.split(":", 1)[1].strip()
+            elif b.startswith("Duyệt:"):
+                g["draft"] = "chờ" in b.lower()
+            else:
+                g["body"].append(b)
+        out[slug.strip()] = g
+    return out
+
+
 def quiz_pages():
     r = "../"
     cards = []
+    guides = load_quiz_guides()
     for q in QUIZZES:
         pk = PHAN_KHU[q["pk"]]
         n = len(q["qs"]) + (1 if q.get("extra") else 0) + (1 if q.get("multi") else 0)
@@ -1660,6 +1683,14 @@ def quiz_pages():
         alert = QUIZ_ALERT.get(q["slug"], "")
         alert_html = f'<p class="qr-alert"><b>Đi cấp cứu ngay nếu:</b> {html.escape(alert.split(": ", 1)[0])}.</p>' if alert else ""
         others = "".join(f'<li><a href="{o["slug"]}.html">{o["short"]} ({o["scale"]})</a></li>' for o in QUIZZES if o is not q)
+        g = guides.get(q["slug"])
+        guide_html = ""
+        if g:
+            review = ("Nội dung để tham khảo, không thay cho việc khám trực tiếp." if g["draft"] else
+                      f'Bài viết được {inline("[Học vị] [Tên bác sĩ]")} kiểm duyệt. Nội dung để tham khảo, không thay cho việc khám trực tiếp.')
+            g_md = "\n\n".join(g["body"])
+            guide_html = (f'<section class="prose quiz-guide">{render(g_md, shift=-1)}'
+                          f'<p class="review-note">{review}</p></section>')
         body = f"""
 <div class="wrap"><nav class="crumbs" aria-label="Vị trí trang"><a href="../">Trang chủ</a><span aria-hidden="true">/</span><a href="./">Tự kiểm tra</a></nav></div>
 <section class="wrap quiz-wrap">
@@ -1700,13 +1731,19 @@ def quiz_pages():
 <p class="qr-note">Kết quả chỉ để tham khảo, không thay cho chẩn đoán của bác sĩ. Bạn chưa cần mua gói nào: khám lẻ {inline("[số tiền]")}, khám kèm siêu âm {html.escape(POPULAR.get("gia", ""))}. Bác sĩ chỉ cho làm thêm xét nghiệm khi thật sự cần.</p>
 <button class="link-strong qr-again" type="button" data-qr-again>Làm lại bài</button>
 </div>
+{guide_html}
 <aside class="quiz-more"><p class="aside-title">Bài tự kiểm tra khác</p><ul>{others}</ul>
 <p class="aside-text">Đọc thêm: <a href="../{q["pk"]}/">{pk["name"]}</a></p></aside>
 </section>
 """
-        page(f"tu-kiem-tra/{q['slug']}.html", q["title"],
-             f"{q['short']}: {len(q['qs'])} câu hỏi, {scale_phrase(q)}, có kết quả ngay. Không cần để lại tên hay số điện thoại.",
-             body, active="tu-kiem-tra")
+        q_desc = f"{q['short']}: {len(q['qs'])} câu hỏi, {scale_phrase(q)}, có kết quả ngay. Không cần để lại tên hay số điện thoại."
+        q_schema = None
+        if g:
+            qa = faq_pairs(g["body"])
+            q_schema = [faq_schema(qa)] if qa else None
+        page(f"tu-kiem-tra/{q['slug']}.html", txt(g["seo_title"]) if g and g["seo_title"] else q["title"],
+             txt(g["desc"]) if g and g["desc"] else q_desc,
+             body, active="tu-kiem-tra", schema=q_schema)
     body = f"""
 <section class="wrap page-hero">
 <h1 class="display-2">Tự kiểm tra trước, đi khám sau</h1>
