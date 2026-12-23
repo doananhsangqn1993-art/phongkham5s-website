@@ -136,6 +136,8 @@ ZALO = CFG.get("zalo", "").strip()
 TEL_HREF = f"tel:{TEL}" if TEL else "tel:"
 ZALO_HREF = ZALO or "#zalo"
 NEWTAB = ' target="_blank" rel="noopener"' if ZALO else ""
+FACEBOOK = CFG.get("facebook", "").strip()
+FB_LINK = f'<a href="{html.escape(FACEBOOK)}" target="_blank" rel="noopener">{html.escape(FACEBOOK.split("://", 1)[-1].replace("www.", "").rstrip("/"))}</a>' if FACEBOOK.startswith("https://") else ""
 TEL_SHOW = rep(CFG.get("dien_thoai_hien_thi", "[số điện thoại]"))
 CLINIC = rep("[Tên phòng khám]")
 LANDMARK = CFG.get("moc_dia_chi", "").strip()
@@ -485,6 +487,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 <p>{inline("[Địa chỉ]")}.{f" {html.escape(LANDMARK)}" if LANDMARK else ""}</p>
 <p>{HOURS_TEXT}.</p>
 <p>Điện thoại và Zalo: <a href="{TEL_HREF}">{inline(TEL_SHOW)}</a></p>
+{f"<p>Fanpage: {FB_LINK}</p>" if FB_LINK else ""}
 <div class="f-contact"><a class="btn btn-primary btn-sm" href="{r}dat-lich.html">Đặt lịch khám</a><a class="btn btn-zalo btn-sm" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Nhắn Zalo</a></div>
 </div>
 <div class="f-col">
@@ -1166,6 +1169,7 @@ def lien_he(chung):
 <div><dt>Giờ khám</dt><dd>{HOURS_LINES}</dd></div>
 <div><dt>Điện thoại và Zalo</dt><dd><a href="{TEL_HREF}">{inline(TEL_SHOW)}</a></dd></div>
 <div><dt>Zalo chính thức</dt><dd><a href="{ZALO_HREF}"{NEWTAB}>Nhắn Zalo phòng khám</a></dd></div>
+{f"<div><dt>Fanpage Facebook</dt><dd>{FB_LINK}</dd></div>" if FB_LINK else ""}
 </dl>
 <div class="btn-row"><a class="btn btn-primary" href="{html.escape(maps)}" target="_blank" rel="noopener">Chỉ đường</a><a class="btn btn-soft" href="{TEL_HREF}">Gọi ngay</a></div>
 <p class="muted">Ở Bình Tân, Quận 6, Quận 8 hay Bình Chánh? <a class="link-strong" href="khu-vuc.html">Xem khu vực phục vụ</a></p>
