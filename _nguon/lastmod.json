@@ -61,35 +61,51 @@
  },
  "khu-vuc.html": {
   "date": "2026-12-23",
-  "hash": "81c9b60c1653eda29979adde21150e60"
+  "hash": "e2957e78a956d5896f0c9f4d8c0896a0"
  },
  "khu-vuc/cat-bao-quy-dau-binh-tan.html": {
   "date": "2026-12-23",
-  "hash": "037a3b26d2830c8375e20c695c94d86f"
+  "hash": "7f545c59a909c9dfea8121dd83e3ab65"
  },
  "khu-vuc/kham-nam-khoa-kcn-tan-tao.html": {
   "date": "2026-12-23",
-  "hash": "6d26bc128a0a4ea89b803243cc059f25"
+  "hash": "89d2300f855b7b5d39b94f2bfaf7856a"
  },
  "khu-vuc/kham-tiet-nieu-ngoai-gio-binh-tan.html": {
   "date": "2026-12-23",
-  "hash": "04a9a211688c3a0bae67b9d6035f3dc0"
+  "hash": "373572e149393cf43071f02f8e6d88cf"
  },
  "khu-vuc/phong-kham-nam-khoa-binh-chanh.html": {
   "date": "2026-12-23",
-  "hash": "4d4952e1a8ec3d875a76998eb1d741f9"
+  "hash": "d64b3e15e0f3fb87ded75b24dca77d81"
  },
  "khu-vuc/phong-kham-nam-khoa-binh-tan.html": {
   "date": "2026-12-23",
-  "hash": "35b85f396e33069e6aef14ac437a49f9"
+  "hash": "d4472bf5ac8678889039558185131365"
  },
  "khu-vuc/phong-kham-nam-khoa-quan-6.html": {
   "date": "2026-12-23",
-  "hash": "1b63f313cd97492f04fd383e5c372733"
+  "hash": "425058f47365f981cfb7222227cd4619"
  },
  "khu-vuc/phong-kham-nam-khoa-quan-8.html": {
   "date": "2026-12-23",
-  "hash": "af5f28f1bf3b5f204d2882068deac59a"
+  "hash": "9a4bc4e19a2935c3fe73fbd40445fbc4"
+ },
+ "khu-vuc/phong-kham-nam-khoa-ten-lua.html": {
+  "date": "2026-12-23",
+  "hash": "3a622b01a92b8a2e23e17ccc3db6657b"
+ },
+ "khu-vuc/phong-kham-nam-khoa-tinh-lo-10.html": {
+  "date": "2026-12-23",
+  "hash": "3d2ef34445ef3555b32fda986a7e10b9"
+ },
+ "khu-vuc/phong-kham-tiet-nieu-ten-lua.html": {
+  "date": "2026-12-23",
+  "hash": "9de83a41feda1ffe48217b163862e8c0"
+ },
+ "khu-vuc/phong-kham-tiet-nieu-tinh-lo-10.html": {
+  "date": "2026-12-23",
+  "hash": "4df9584b1608e6ab652d45b395c3c27c"
  },
  "lien-he.html": {
   "date": "2026-12-23",

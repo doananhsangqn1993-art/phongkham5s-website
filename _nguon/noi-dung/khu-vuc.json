@@ -160,6 +160,158 @@
       ],
       "lien_quan": ["tiet-nieu/soi-tiet-nieu.html", "tiet-nieu/tieu-dem.html", "tiet-nieu/phi-dai-tuyen-tien-liet.html", "tiet-nieu/con-dau-quan-than.html"],
       "duyet": "chờ bác sĩ duyệt"
+    },
+    {
+      "slug": "phong-kham-nam-khoa-ten-lua",
+      "loai": "khu-vuc",
+      "ten_ngan": "Đường Tên Lửa",
+      "seo_title": "Phòng khám nam khoa Tên Lửa, Bình Tân: khám kín, mở đến 21 giờ",
+      "desc": "Phòng khám nam khoa cách đường Tên Lửa 50 m, ở 128 đường 29, An Lạc. Khám rối loạn cương, xuất tinh sớm, bao quy đầu. Bác sĩ khám riêng, 150.000đ.",
+      "h1": "Phòng khám nam khoa gần đường Tên Lửa",
+      "intro": "Phòng khám 5S ở 128 đường 29, từ đường Tên Lửa rẽ vào 50 m. Anh khám riêng với bác sĩ, có thể đặt lịch bằng tên gọi khác, tin nhắn nhắc lịch không ghi tên bệnh.",
+      "noi": "Hai bên đường Tên Lửa, khu Aeon Mall Bình Tân, đường số 7, đường số 19 và các khu dân cư phường An Lạc",
+      "duong_di": "Từ Aeon Mall Bình Tân, anh đi đường Tên Lửa về hướng Tỉnh lộ 10, qua ngã tư đường số 7 thì đi thêm khoảng 400 m, rồi rẽ phải vào đường 29. Từ Aeon Mall tới phòng khám khoảng 2 km. Từ phía Tỉnh lộ 10 đi xuống thì rẽ trái vào đường 29. Buổi tối anh nhìn biển đèn xanh Thận, Tiết niệu, Nam khoa.",
+      "ly_do": [
+        "Rối loạn cương: bác sĩ hỏi theo bảng câu hỏi chuẩn, đo huyết áp, khi cần thì xét nghiệm đường huyết, mỡ máu, nội tiết tố nam. Điều trị theo nguyên nhân, không chỉ kê thuốc cương.",
+        "Xuất tinh sớm: tìm xem có kèm rối loạn cương hay viêm tuyến tiền liệt không, hướng dẫn cách tập tại nhà, dùng thuốc theo đơn khi cần.",
+        "Giá ghi sẵn: khám 150.000đ, gói nam khoa cơ bản 744.000đ, cắt bao quy đầu trọn gói 6.500.000đ cho cả vi phẫu và dao điện."
+      ],
+      "hoi_dap": [
+        [
+          "Phòng khám có nằm ngay mặt đường Tên Lửa không?",
+          "Không. Phòng khám ở số 128 đường 29, cách đường Tên Lửa 50 m."
+        ],
+        [
+          "Chuyện cương dương, xuất tinh sớm tôi ngại kể thì làm sao?",
+          "Anh làm bài tự kiểm tra trên web trước, kết quả tính ngay trên máy anh, không gửi đi đâu. Đến khám anh chỉ cần nói con số đó, bác sĩ hỏi tiếp. Người khám là bác sĩ, không qua tư vấn viên."
+        ],
+        [
+          "Có nên đưa vợ đi cùng không?",
+          "Tùy anh. Anh có thể đến một mình trước, sau đó mới quyết định. Nếu vợ cùng vào nghe, hai người dễ hiểu và hỗ trợ nhau hơn."
+        ]
+      ],
+      "lien_quan": [
+        "nam-khoa/roi-loan-cuong.html",
+        "nam-khoa/xuat-tinh-som.html",
+        "nam-khoa/giam-ham-muon.html",
+        "nam-khoa/kham-nam-khoa.html"
+      ],
+      "duyet": "chờ bác sĩ duyệt"
+    },
+    {
+      "slug": "phong-kham-nam-khoa-tinh-lo-10",
+      "loai": "khu-vuc",
+      "ten_ngan": "Tỉnh lộ 10",
+      "seo_title": "Phòng khám nam khoa Tỉnh lộ 10, Bình Tân: khám tối và cuối tuần",
+      "desc": "Từ Tỉnh lộ 10 rẽ vào đường Tên Lửa, đi khoảng 300 m là tới Phòng khám 5S. Khám đau tinh hoàn, giãn tĩnh mạch thừng tinh, bao quy đầu. Khám 150.000đ.",
+      "h1": "Phòng khám nam khoa gần Tỉnh lộ 10",
+      "intro": "Từ Tỉnh lộ 10, đoạn ngã tư với đường Bình Trị Đông, có đường Tên Lửa nối thẳng xuống đường 29. Phòng khám 5S ở số 128 đường 29. Bác sĩ khám và siêu âm ngay trong buổi, kể cả buổi tối.",
+      "noi": "Khu vực dọc Tỉnh lộ 10, đường Bình Trị Đông, Trương Phước Phan, Mã Lò, Lê Đình Cẩn và chợ Bà Hom",
+      "duong_di": "Từ phía đường Bà Hom, đi Tỉnh lộ 10 tới ngã tư với đường Bình Trị Đông thì rẽ trái vào đường Tên Lửa, đi khoảng 300 m rồi rẽ trái vào đường 29. Từ phía chợ Bà Hom, Tân Tạo thì đi đường Trần Văn Giàu, tiếp tới đường số 7, rẽ trái vào đường Tên Lửa, đi khoảng 400 m rồi rẽ phải vào đường 29. Bấm nút Chỉ đường để xem đường theo giao thông lúc đó.",
+      "ly_do": [
+        "Đau, tức tinh hoàn: bác sĩ khám bìu và vùng bẹn, siêu âm Doppler ngay trong buổi để biết có viêm, giãn tĩnh mạch hay khối bất thường không.",
+        "Giãn tĩnh mạch thừng tinh: đo mức độ giãn khi đứng và khi nằm. Anh đang mong con thì làm thêm tinh dịch đồ. Chưa cần mổ thì bác sĩ nói là chưa cần.",
+        "Dài, hẹp hay viêm bao quy đầu: khám trước rồi mới quyết định cắt. Giá trọn gói 6.500.000đ áp dụng cho cả vi phẫu và dao điện."
+      ],
+      "hoi_dap": [
+        [
+          "Tinh hoàn đau đột ngột, dữ dội thì có nên đặt lịch không?",
+          "Không. Đó có thể là xoắn tinh hoàn, cần mổ trong vài giờ đầu. Anh đến ngay cấp cứu của bệnh viện gần nhất có khoa ngoại, đừng chờ đến giờ phòng khám mở cửa."
+        ],
+        [
+          "Giãn tĩnh mạch thừng tinh có phải mổ không?",
+          "Không phải ai cũng cần mổ. Bác sĩ cân nhắc mổ khi đau ảnh hưởng sinh hoạt dù đã điều trị, hoặc khi vợ chồng hiếm muộn và tinh dịch đồ bất thường. Ca cần mổ, bác sĩ giới thiệu nơi thực hiện và theo dõi tiếp sau mổ."
+        ],
+        [
+          "Từ Tỉnh lộ 10 vào phòng khám bao xa?",
+          "Từ ngã tư Tỉnh lộ 10 với đường Bình Trị Đông, anh đi thêm khoảng 400 m là tới."
+        ]
+      ],
+      "lien_quan": [
+        "nam-khoa/dau-tinh-hoan.html",
+        "nam-khoa/gian-tinh-mach-thung-tinh.html",
+        "nam-khoa/bao-quy-dau.html",
+        "nam-khoa/tinh-dich-do.html"
+      ],
+      "duyet": "chờ bác sĩ duyệt"
+    },
+    {
+      "slug": "phong-kham-tiet-nieu-ten-lua",
+      "loai": "khu-vuc",
+      "ten_ngan": "Đường Tên Lửa",
+      "seo_title": "Phòng khám tiết niệu Tên Lửa, Bình Tân: tiểu đêm, tuyến tiền liệt",
+      "desc": "Phòng khám tiết niệu cách đường Tên Lửa 50 m. Khám tiểu đêm, tiểu khó, tuyến tiền liệt, có siêu âm tại chỗ. Tối và cuối tuần, con cháu đưa cha mẹ đi được.",
+      "h1": "Phòng khám tiết niệu gần đường Tên Lửa",
+      "intro": "Đêm dậy tiểu nhiều lần, tiểu yếu, tiểu xong vẫn thấy còn: nam giới lớn tuổi hay gặp mà ngại nói. Phòng khám 5S cách đường Tên Lửa 50 m, mở buổi tối và cuối tuần nên con cháu đi làm vẫn đưa cha mẹ đi khám được.",
+      "noi": "Đường Tên Lửa, khu Aeon Mall Bình Tân, đường Kinh Dương Vương và khu vực Bến xe Miền Tây",
+      "duong_di": "Từ Bến xe Miền Tây, đi đường Kinh Dương Vương rồi rẽ vào đường Tên Lửa, đi hết đoạn Aeon Mall, qua ngã tư đường số 7, thêm khoảng 400 m thì rẽ phải vào đường 29. Phòng khám ở số 128. Cha mẹ lớn tuổi khó đi bộ thì bạn nhắn Zalo trước, phòng khám chỉ chỗ dừng xe gần nhất.",
+      "ly_do": [
+        "Tuyến tiền liệt: hỏi triệu chứng theo bảng điểm chuẩn, siêu âm đo kích thước tuyến và lượng nước tiểu còn sót lại. Xét nghiệm PSA khi phù hợp.",
+        "Tiểu đêm: tìm nguyên nhân trước khi cho thuốc, vì không phải lúc nào cũng do tuyến tiền liệt.",
+        "Khám 150.000đ, khám kèm siêu âm 200.000đ. Gói tầm soát tuyến tiền liệt 900.000đ, không bắt buộc mua."
+      ],
+      "hoi_dap": [
+        [
+          "Tiểu đêm mấy lần thì nên đi khám?",
+          "Từ hai lần mỗi đêm trở lên, kéo dài và làm mệt vào ban ngày thì nên khám để tìm nguyên nhân."
+        ],
+        [
+          "Phì đại tuyến tiền liệt có phải ung thư không?",
+          "Không. Phì đại lành tính không phải ung thư. Hai bệnh có triệu chứng giống nhau và có thể cùng có, nên cần bác sĩ khám để phân biệt."
+        ],
+        [
+          "Muốn tiểu mà không tiểu được thì sao?",
+          "Nếu bụng dưới căng tức và không tiểu được, đưa người bệnh đến cấp cứu bệnh viện ngay, đừng chờ lịch khám."
+        ],
+        [
+          "Đi siêu âm có cần nhịn tiểu không?",
+          "Nên đến lúc buồn tiểu vừa phải để siêu âm bàng quang và tuyến tiền liệt rõ hơn."
+        ]
+      ],
+      "lien_quan": [
+        "tiet-nieu/phi-dai-tuyen-tien-liet.html",
+        "tiet-nieu/tieu-dem.html",
+        "tiet-nieu/chi-so-psa.html",
+        "tiet-nieu/viem-tuyen-tien-liet.html"
+      ],
+      "duyet": "chờ bác sĩ duyệt"
+    },
+    {
+      "slug": "phong-kham-tiet-nieu-tinh-lo-10",
+      "loai": "khu-vuc",
+      "ten_ngan": "Tỉnh lộ 10",
+      "seo_title": "Phòng khám tiết niệu Tỉnh lộ 10, Bình Tân: sỏi thận, tiểu buốt",
+      "desc": "Khám sỏi thận, tiểu buốt, tiểu ra máu gần Tỉnh lộ 10, Bình Tân. Siêu âm và xét nghiệm nước tiểu ngay trong buổi, mở đến 21 giờ. Khám 150.000đ.",
+      "h1": "Phòng khám tiết niệu gần Tỉnh lộ 10",
+      "intro": "Đau hông lưng, tiểu buốt, tiểu ra máu là những bệnh cần siêu âm và xét nghiệm nước tiểu mới biết nguyên nhân. Phòng khám 5S làm cả hai ngay trong buổi khám, cách ngã tư Tỉnh lộ 10 và Bình Trị Đông khoảng 400 m.",
+      "noi": "Khu vực dọc Tỉnh lộ 10, Bình Trị Đông, Trương Phước Phan, Tân Tạo và đường Trần Văn Giàu",
+      "duong_di": "Đang ở Tỉnh lộ 10 phía Bà Hom, bạn đi tới ngã tư với đường Bình Trị Đông, rẽ trái vào đường Tên Lửa rồi rẽ trái vào đường 29. Đang ở phía Tân Tạo, bạn theo đường Trần Văn Giàu và đường số 7, rẽ trái vào đường Tên Lửa rồi rẽ phải vào đường 29. Phòng khám ở số 128. Bấm nút Chỉ đường để xem đường theo giao thông lúc đó.",
+      "ly_do": [
+        "Sỏi tiết niệu: siêu âm xem sỏi ở đâu, lớn bao nhiêu, thận có ứ nước không. Sỏi nhỏ thì dùng thuốc hỗ trợ và hẹn siêu âm lại, sỏi lớn thì bác sĩ tư vấn cách tán và giới thiệu nơi làm.",
+        "Tiểu buốt, tiểu rắt: xét nghiệm nước tiểu trước, khi cần thì cấy để chọn đúng kháng sinh. Nam giới bị tiểu buốt còn được tìm nguyên nhân đi kèm.",
+        "Phụ nữ cũng khám ở đây: viêm đường tiểu tái phát, són tiểu, tiểu gấp. Khám kèm siêu âm 200.000đ."
+      ],
+      "hoi_dap": [
+        [
+          "Khi nào thì phải đi cấp cứu, không chờ khám?",
+          "Khi đau quặn hông lưng kèm sốt, ớn lạnh, nôn nhiều hoặc không tiểu được. Sỏi gây tắc kèm nhiễm trùng cần xử trí trong ngày ở bệnh viện."
+        ],
+        [
+          "Tiểu ra máu một lần rồi hết có cần khám không?",
+          "Có. Máu có thể hết dù nguyên nhân vẫn còn. Một lần khám và siêu âm giúp bạn biết chắc."
+        ],
+        [
+          "Tôi có kết quả siêu âm ở nơi khác rồi, có phải làm lại không?",
+          "Bạn mang theo hoặc gửi trước qua Zalo. Bác sĩ xem rồi mới quyết định có cần siêu âm lại hay không."
+        ]
+      ],
+      "lien_quan": [
+        "tiet-nieu/soi-tiet-nieu.html",
+        "tiet-nieu/nhiem-trung-duong-tiet-nieu.html",
+        "tiet-nieu/tieu-ra-mau.html",
+        "nieu-nu/viem-duong-tieu-tai-phat.html"
+      ],
+      "duyet": "chờ bác sĩ duyệt"
     }
   ]
 }
