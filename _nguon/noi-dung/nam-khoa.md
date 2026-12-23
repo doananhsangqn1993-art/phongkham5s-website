@@ -140,7 +140,7 @@ Hãy đến cấp cứu ngay nếu bao quy đầu đã tuột xuống mà không
 
 ### Tiểu phẫu tại [Tên phòng khám]
 
-Bác sĩ khám trước để đảm bảo không có viêm cấp hay bệnh kèm theo cần xử trí trước. Thủ thuật làm dưới gây tê tại chỗ, bạn tỉnh táo suốt quá trình. Phòng khám cắt bằng dao điện và khâu bằng chỉ tự tiêu nên không phải cắt chỉ, chú trọng đường cắt đều và đường khâu gọn để vết mổ lành đẹp. Phòng khám có làm cắt bao quy đầu vi phẫu, bác sĩ tư vấn cách làm phù hợp khi khám. Thời gian thủ thuật khoảng 30 phút, bạn nghỉ một lúc rồi về nhà trong ngày.
+Bác sĩ khám trước để đảm bảo không có viêm cấp hay bệnh kèm theo cần xử trí trước. Thủ thuật làm dưới gây tê tại chỗ, bạn tỉnh táo suốt quá trình. Phòng khám cắt bằng dao điện hoặc vi phẫu và khâu bằng chỉ tự tiêu nên không phải cắt chỉ, chú trọng đường cắt đều và đường khâu gọn để vết mổ lành đẹp. Bác sĩ tư vấn cách làm phù hợp khi khám. Thời gian thủ thuật khoảng 30 phút, bạn nghỉ một lúc rồi về nhà trong ngày.
 
 Vài ngày đầu sẽ ê đau và hơi sưng, thuốc giảm đau theo đơn giúp dễ chịu. Đa số có thể đi làm việc văn phòng sau 2 đến 3 ngày. Bạn cần kiêng quan hệ khoảng 4 đến 6 tuần cho đến khi bác sĩ báo đã lành. Quay lại ngay nếu chảy máu không cầm, sưng tăng dần, sốt hay không tiểu được.
 
@@ -159,6 +159,8 @@ Tại [Tên phòng khám], cắt bao quy đầu có giá trọn gói **6.500.000
 - Chi phí phẫu thuật
 - Thay băng trong 10 ngày
 - Thuốc uống
+
+Giá này áp dụng cho cả cắt vi phẫu và cắt bằng dao điện. Phòng khám không áp dụng BHYT.
 
 Bạn được khám trước, bác sĩ xác nhận có cần cắt hay không rồi mới làm. Không có khoản phát sinh ngoài giá trên. Có thắc mắc trước khi đến, bạn nhắn Zalo hỏi, không cần xưng tên.
 

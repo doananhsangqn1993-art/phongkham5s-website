@@ -618,9 +618,9 @@ def article_schema(key, info, a, desc, body):
 # Trang dịch vụ cần thấy giá, người khám và nút đặt lịch ngay màn hình đầu: (dòng giá, giải thích, chữ trên nút)
 QUICK = {
     "nam-khoa/bao-quy-dau": ("Trọn gói " + PRICES.get("cat-bao-quy-dau", "[giá]"),
-                             "Gồm khám, xét nghiệm, phẫu thuật, thay băng 10 ngày, thuốc uống", "Đặt lịch khám"),
+                             "Cả vi phẫu và dao điện. Gồm khám, xét nghiệm, phẫu thuật, thay băng 10 ngày, thuốc uống", "Đặt lịch khám"),
     "benh-lay-qua-duong-tinh-duc/benh-lau": ("Khám " + CFG["thay_the"]["[số tiền]"],
-                                             "Xét nghiệm báo giá trước, bạn đồng ý mới làm", "Đặt lịch khám kín"),
+                                             "Xét nghiệm lậu cơ bản 400.000đ, chuyên sâu 1.000.000đ. Bạn đồng ý mới làm", "Đặt lịch khám kín"),
 }
 MAPS_URL = next((u for u in CFG.get("lien_ket_khac", []) if "google.com/maps" in u), "")
 
@@ -1908,7 +1908,7 @@ def area_pages():
 <dl class="contact-list">
 <div><dt>Địa chỉ</dt><dd>{inline("[địa chỉ]")}{LANDMARK_HTML}</dd></div>
 <div><dt>Giờ khám</dt><dd>{HOURS_LINES}</dd></div>
-<div><dt>Chi phí</dt><dd>Khám {inline("[số tiền]")}. {html.escape(POPULAR.get("ten", ""))} {html.escape(POPULAR.get("gia", ""))}.{f" {html.escape(bk['name'])} {html.escape(PRICES.get('cat-bao-quy-dau', ''))}." if bk and PRICES.get('cat-bao-quy-dau') else ""} <a href="{r}goi-kham.html">Xem giá các gói</a></dd></div>
+<div><dt>Chi phí</dt><dd>Khám {inline("[số tiền]")}. {html.escape(POPULAR.get("ten", ""))} {html.escape(POPULAR.get("gia", ""))}.{f" {html.escape(bk['name'])} {html.escape(PRICES.get('cat-bao-quy-dau', ''))}." if bk and PRICES.get('cat-bao-quy-dau') else ""} Không áp dụng BHYT. <a href="{r}goi-kham.html">Xem giá các gói</a></dd></div>
 <div><dt>Người khám</dt><dd><a href="{r}bac-si.html">{inline("[Học vị, tên bác sĩ]")}</a>, {html.escape(txt("[bệnh viện]"))}</dd></div>
 <div><dt>Gần cho</dt><dd>{html.escape(a["noi"])}</dd></div>
 </dl>

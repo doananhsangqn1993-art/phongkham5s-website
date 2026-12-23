@@ -52,7 +52,7 @@ Có. Nếu chỉ một người điều trị, bệnh sẽ lây qua lây lại g
 
 **Khám bệnh lậu hết bao nhiêu?**
 
-Khám lẻ 150.000đ. Xét nghiệm được báo giá trước, anh đồng ý mới làm. Gói bệnh lây qua đường tình dục 2.160.000đ đã có PCR tìm lậu, chlamydia cùng HIV, giang mai, viêm gan B và C.
+Khám lẻ 150.000đ. Xét nghiệm lậu cơ bản 400.000đ, chuyên sâu 1.000.000đ. Bác sĩ khám rồi tư vấn nên làm loại nào, anh đồng ý mới làm. Phòng khám không áp dụng BHYT. Gói bệnh lây qua đường tình dục 2.160.000đ đã có PCR tìm lậu, chlamydia cùng HIV, giang mai, viêm gan B và C.
 
 Gói liên quan: Gói bệnh lây qua đường tình dục, [giá].
 
@@ -269,7 +269,7 @@ Bạn có thể đăng ký bằng tên gọi khác. Tin nhắn xác nhận khôn
 
 ### Chi phí
 
-Gói bệnh lây qua đường tình dục có giá trọn gói, ghi rõ từng mục xét nghiệm. Xét nghiệm lẻ được báo giá trước khi làm.
+Gói bệnh lây qua đường tình dục có giá trọn gói, ghi rõ từng mục xét nghiệm. Xét nghiệm lẻ được báo giá trước khi làm, trong đó xét nghiệm lậu cơ bản 400.000đ, chuyên sâu 1.000.000đ. Phòng khám không áp dụng BHYT.
 
 ### Câu hỏi thường gặp
 
