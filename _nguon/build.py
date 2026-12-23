@@ -1805,6 +1805,7 @@ def khu_vuc():
 </section>
 <section class="wrap work facade" style="margin-top:0">{photo_grid("", FACADE_PHOTOS, "facade-grid")}</section>
 <section class="wrap areas">{secs}</section>
+<section class="wrap more"><h2 class="h3">Xem theo khu vực và dịch vụ</h2><ul class="more-list">{area_link_list("")}</ul></section>
 <section class="wrap block area-facts">
 <div class="note"><p><b>Tên địa danh:</b> từ ngày 1/7/2025 TP.HCM không còn cấp quận. Trang này vẫn dùng tên quận cũ cho dễ hình dung.</p></div>
 <dl class="contact-list">
@@ -1819,6 +1820,87 @@ def khu_vuc():
     page("khu-vuc.html", "Khám tiết niệu, nam khoa gần Bình Tân, Quận 6, Quận 8, Bình Chánh",
          f"{CLINIC} tại phường An Lạc: khám tiết niệu, nam khoa, niệu nữ cho người ở Bình Tân, Quận 6, Quận 8, Bình Chánh, KCN Tân Tạo. Buổi tối và cuối tuần.",
          body, schema=clinic_schema())
+
+
+# ---------------------------------------------------------------- trang theo khu vực và dịch vụ tại chỗ
+
+def load_area_pages():
+    f = ND / "khu-vuc.json"
+    return json.loads(f.read_text(encoding="utf-8"))["trang"] if f.exists() else []
+
+
+AREA_PAGES = load_area_pages()
+
+
+def area_link_list(r, skip=None):
+    return "".join(f'<li><a href="{r}khu-vuc/{a["slug"]}.html">{html.escape(a["h1"])}</a></li>'
+                   for a in AREA_PAGES if a["slug"] != skip)
+
+
+def _page_title(rel):
+    """Tên bài có sẵn, đọc từ thẻ h1 của trang đã dựng."""
+    if "#" in rel and rel.split("#")[1] in PKG_BY_ID:
+        return "Gói " + PKG_BY_ID[rel.split("#")[1]]["name"][0].lower() + PKG_BY_ID[rel.split("#")[1]]["name"][1:]
+    f = ROOT / rel.split("#")[0]
+    if f.exists():
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", f.read_text(encoding="utf-8"), re.S)
+        if m:
+            return re.sub(r"<[^>]+>", "", m.group(1)).strip()
+    return rel
+
+
+def area_pages():
+    addr = rep("[địa chỉ]")
+    r = "../"
+    for a in AREA_PAGES:
+        origin = a["ten_ngan"] if a["loai"] == "khu-vuc" else ""
+        dirs = "https://www.google.com/maps/dir/?api=1&destination=" + quote(addr) + (
+            "&origin=" + quote(origin + ", TP Hồ Chí Minh") if origin else "")
+        why = "".join(f"<li>{inline(x)}</li>" for x in a["ly_do"])
+        faq = "".join(f'<details class="faq"><summary>{html.escape(q)}</summary><p>{inline(t)}</p></details>'
+                      for q, t in a["hoi_dap"])
+        rel = "".join(f'<li><a href="{r}{u}">{html.escape(_page_title(u))}</a></li>' for u in a["lien_quan"])
+        draft = "chờ" in a.get("duyet", "")
+        review = ("Nội dung để tham khảo, không thay cho việc khám trực tiếp." if draft else
+                  f'Nội dung được {inline("[Học vị] [Tên bác sĩ]")} kiểm duyệt. Nội dung để tham khảo, không thay cho việc khám trực tiếp.')
+        bk = PKG_BY_ID.get("cat-bao-quy-dau")
+        body = f"""
+<div class="wrap">
+<nav class="crumbs" aria-label="Vị trí trang"><a href="../">Trang chủ</a><span aria-hidden="true">/</span><a href="../khu-vuc.html">Khu vực phục vụ</a></nav>
+</div>
+<section class="wrap page-hero">
+<h1 class="display-2">{html.escape(a["h1"])}</h1>
+<p class="page-intro">{inline(a["intro"])}</p>
+<div class="btn-row"><a class="btn btn-primary" href="{r}dat-lich.html">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Hỏi kín qua Zalo</a><a class="btn btn-soft" href="{html.escape(dirs)}" target="_blank" rel="noopener">Chỉ đường</a></div>
+</section>
+<section class="wrap block area-facts">
+<dl class="contact-list">
+<div><dt>Địa chỉ</dt><dd>{inline("[địa chỉ]")}{LANDMARK_HTML}</dd></div>
+<div><dt>Giờ khám</dt><dd>{HOURS_LINES}</dd></div>
+<div><dt>Chi phí</dt><dd>Khám {inline("[số tiền]")}. {html.escape(POPULAR.get("ten", ""))} {html.escape(POPULAR.get("gia", ""))}.{f" {html.escape(bk['name'])} {html.escape(PRICES.get('cat-bao-quy-dau', ''))}." if bk and PRICES.get('cat-bao-quy-dau') else ""} <a href="{r}goi-kham.html">Xem giá các gói</a></dd></div>
+<div><dt>Người khám</dt><dd><a href="{r}bac-si.html">{inline("[Học vị, tên bác sĩ]")}</a>, {html.escape(txt("[bệnh viện]"))}</dd></div>
+<div><dt>Gần cho</dt><dd>{html.escape(a["noi"])}</dd></div>
+</dl>
+</section>
+<section class="wrap prose-page"><div class="prose">
+<h2>Đường đi</h2>
+<p>{inline(a["duong_di"])}</p>
+<div class="map">{map_iframe()}</div>
+<h2>Vì sao nhiều người chọn khám ở đây</h2>
+<ul>{why}</ul>
+<h2>Câu hỏi thường gặp</h2>
+<div class="faq-list" data-accordion>{faq}</div>
+<h2>Bài nên đọc trước khi đến</h2>
+<ul>{rel}</ul>
+<p class="review-note">{review}</p>
+</div></section>
+<section class="wrap more">
+<h2 class="h3">Khu vực và dịch vụ khác</h2>
+<ul class="more-list">{area_link_list(r, a["slug"])}</ul>
+</section>
+"""
+        page(f"khu-vuc/{a['slug']}.html", a["seo_title"], a["desc"], body,
+             schema=[clinic_schema(), faq_schema(a["hoi_dap"])])
 
 
 # ---------------------------------------------------------------- hỏi bác sĩ ẩn danh
@@ -1901,6 +1983,7 @@ def main():
     dat_lich()
     quiz_pages()
     khu_vuc()
+    area_pages()
     bao_mat()
     config_js()
     extras()
