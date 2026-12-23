@@ -36,6 +36,24 @@ Bác sĩ khám riêng cho anh, không hỏi han phán xét. Tin nhắn xác nh�
 
 Phòng khám nhận điều trị cho cả nam và nữ.
 
+### Câu hỏi thường gặp
+
+**Sau quan hệ bao lâu thì xét nghiệm lậu được?**
+
+Xét nghiệm PCR thường phát hiện được sau khoảng 1 đến 2 tuần. Nếu đã tiểu buốt hay ra mủ, anh đi khám ngay, không cần chờ.
+
+**Tự mua kháng sinh uống có hết lậu không?**
+
+Không nên. Triệu chứng có thể bớt nhưng vi khuẩn lậu đã kháng nhiều loại thuốc uống thông thường, bệnh có thể âm thầm kéo dài và lây cho người khác.
+
+**Vợ hoặc bạn tình có cần khám không?**
+
+Có. Nếu chỉ một người điều trị, bệnh sẽ lây qua lây lại giữa hai người. Phụ nữ bị lậu nhiều khi không thấy triệu chứng gì.
+
+**Khám bệnh lậu hết bao nhiêu?**
+
+Khám lẻ 150.000đ. Xét nghiệm được báo giá trước, anh đồng ý mới làm. Gói bệnh lây qua đường tình dục 2.160.000đ đã có PCR tìm lậu, chlamydia cùng HIV, giang mai, viêm gan B và C.
+
 Gói liên quan: Gói bệnh lây qua đường tình dục, [giá].
 
 Nút: Đặt lịch khám kín · Hỏi bác sĩ qua Zalo, không cần xưng tên

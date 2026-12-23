@@ -400,6 +400,14 @@ def asset_v(rel):
     return hashlib.md5(data).hexdigest()[:8]
 
 
+def dv_query(path):
+    """Từ bài trong một chuyên khoa bấm Đặt lịch thì biểu mẫu chọn sẵn đúng chuyên khoa đó."""
+    if path == "khu-vuc/cat-bao-quy-dau-binh-tan.html":
+        return "?dv=1"
+    info = PHAN_KHU.get(path.split("/")[0]) if "/" in path else None
+    return f"?dv={info['dv']}" if info else ""
+
+
 def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None):
     depth = path.count("/")
     r = "../" * depth
@@ -424,7 +432,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
         bottom = (f'<nav class="quickbar" aria-label="Liên hệ nhanh">'
                   f'<a class="qb" href="{TEL_HREF}">{ICON_PHONE}Gọi</a>'
                   f'<a class="qb qb-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Zalo</a>'
-                  f'<a class="qb qb-main" href="{r}dat-lich.html">{ICON_CAL}Đặt lịch</a></nav>')
+                  f'<a class="qb qb-main" href="{r}dat-lich.html{dv_query(path)}">{ICON_CAL}Đặt lịch</a></nav>')
     bottom += (f'<a class="zalo-float" href="{ZALO_HREF}"{NEWTAB} aria-label="Nhắn Zalo chính thức của phòng khám">'
                f'<i>{ICON_CHAT}</i><span>Hỏi kín qua Zalo<small>Zalo chính thức</small></span></a>')
     if bar:
@@ -607,6 +615,29 @@ def article_schema(key, info, a, desc, body):
     return out
 
 
+# Trang dịch vụ cần thấy giá, người khám và nút đặt lịch ngay màn hình đầu: (dòng giá, giải thích, chữ trên nút)
+QUICK = {
+    "nam-khoa/bao-quy-dau": ("Trọn gói " + PRICES.get("cat-bao-quy-dau", "[giá]"),
+                             "Gồm khám, xét nghiệm, phẫu thuật, thay băng 10 ngày, thuốc uống", "Đặt lịch khám"),
+    "benh-lay-qua-duong-tinh-duc/benh-lau": ("Khám " + CFG["thay_the"]["[số tiền]"],
+                                             "Xét nghiệm báo giá trước, bạn đồng ý mới làm", "Đặt lịch khám kín"),
+}
+MAPS_URL = next((u for u in CFG.get("lien_ket_khac", []) if "google.com/maps" in u), "")
+
+
+def quick_box(key, a, r, dv):
+    q = QUICK.get(f"{key}/{a['slug']}")
+    if not q:
+        return ""
+    rv = (f' · <a href="{html.escape(MAPS_URL)}" target="_blank" rel="noopener">Xem đánh giá trên Google Maps</a>' if MAPS_URL else "")
+    return f"""<div class="quick">
+<p class="quick-price"><b>{html.escape(q[0])}</b><span>{html.escape(q[1])}</span></p>
+<div class="quick-doc"><img src="{r}assets/img/bac-si-2-nho.webp" alt="{html.escape(rep("[Học vị, tên bác sĩ]"))}" width="56" height="56"><p><a href="{r}bac-si.html">{inline("[Học vị, tên bác sĩ]")}</a> trực tiếp khám{rv}</p></div>
+<div class="btn-row"><a class="btn btn-primary" href="{r}dat-lich.html?dv={dv}">{ICON_CAL}{q[2]}</a><a class="btn btn-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Hỏi kín qua Zalo</a></div>
+</div>
+"""
+
+
 def article_pages(md, key, info, overview):
     arts = parse_tab(md)
     assert len(arts) == len(info["slugs"]), (key, [a["name"] for a in arts])
@@ -638,7 +669,7 @@ def article_pages(md, key, info, overview):
 <header class="article-head">
 <h1>{inline(a["name"])}</h1>
 <p class="deck">{inline(a["headline"])}</p>
-</header>
+{quick_box(key, a, r, info["dv"])}</header>
 <div class="article-grid">
 <div class="prose">
 <div class="lead">{lead}</div>
@@ -1263,7 +1294,7 @@ def config_js():
                 clinic=CLINIC, address=rep("[địa chỉ]"),
                 slots=CFG.get("khung_gio", []), slotsWeekend=CFG.get("khung_gio_cuoi_tuan") or CFG.get("khung_gio", []),
                 weekend=CFG.get("ngay_cuoi_tuan", [0, 6]), eveningFrom=CFG.get("khung_gio_buoi_toi_tu", "17:00"),
-                days=int(CFG.get("so_ngay_dat_truoc", 7)), closed=CFG.get("ngay_nghi_trong_tuan", []),
+                days=int(CFG.get("so_ngay_dat_truoc", 7)), closed=CFG.get("ngay_nghi_trong_tuan", []), closedDates=CFG.get("ngay_nghi", []),
                 services=SERVICES)
     (ROOT / "assets/js/config.js").write_text(
         "/* Tệp này do _nguon/build.py tạo ra. Sửa trong _nguon/thong-tin.json rồi chạy lại build. */\n"
@@ -1871,7 +1902,7 @@ def area_pages():
 <section class="wrap page-hero">
 <h1 class="display-2">{html.escape(a["h1"])}</h1>
 <p class="page-intro">{inline(a["intro"])}</p>
-<div class="btn-row"><a class="btn btn-primary" href="{r}dat-lich.html">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Hỏi kín qua Zalo</a><a class="btn btn-soft" href="{html.escape(dirs)}" target="_blank" rel="noopener">Chỉ đường</a></div>
+<div class="btn-row"><a class="btn btn-primary" href="{r}dat-lich.html{dv_query("khu-vuc/" + a["slug"] + ".html")}">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Hỏi kín qua Zalo</a><a class="btn btn-soft" href="{html.escape(dirs)}" target="_blank" rel="noopener">Chỉ đường</a></div>
 </section>
 <section class="wrap block area-facts">
 <dl class="contact-list">
@@ -1886,7 +1917,7 @@ def area_pages():
 <h2>Đường đi</h2>
 <p>{inline(a["duong_di"])}</p>
 <div class="map">{map_iframe()}</div>
-<h2>Vì sao nhiều người chọn khám ở đây</h2>
+<h2>Khám ở đây có gì</h2>
 <ul>{why}</ul>
 <h2>Câu hỏi thường gặp</h2>
 <div class="faq-list" data-accordion>{faq}</div>

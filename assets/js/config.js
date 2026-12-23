@@ -52,6 +52,10 @@ window.SITE = {
   "eveningFrom": "17:00",
   "days": 7,
   "closed": [],
+  "closedDates": [
+    "2027-01-01",
+    "2027-01-02"
+  ],
   "services": [
     "Tiết niệu",
     "Nam khoa",

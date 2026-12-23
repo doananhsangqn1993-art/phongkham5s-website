@@ -226,7 +226,7 @@
     var opts = [];
     for (var k2 = 0; k2 < 14 && opts.length < 2; k2++) {
       var dd = new Date(); dd.setDate(dd.getDate() + k2);
-      if (closedT.indexOf(dd.getDay()) !== -1) continue;
+      if (closedT.indexOf(dd.getDay()) !== -1 || (SITE.closedDates || []).indexOf(iso(dd)) !== -1) continue;
       var free = slotsFor(dd).filter(function (t) { return k2 > 0 || toMin(t) > nowMin(); });
       if (!free.length) continue;
       var name = k2 === 0 ? "Hôm nay" : k2 === 1 ? "Ngày mai" : wdT[dd.getDay()];
@@ -331,11 +331,12 @@
 
   var params = new URLSearchParams(location.search);
   var wantDay = params.get("ngay");
-  var days = [];
+  var days = [], off = [];
   for (var k = 0, added = 0; added < nDays && k < 30; k++) {
     var d = new Date(); d.setDate(d.getDate() + k);
     if (closed.indexOf(d.getDay()) !== -1) continue;
     var info = dayLabel(d, k);
+    if ((SITE.closedDates || []).indexOf(info.iso) !== -1) { off.push(info.date); continue; }
     days.push(info);
     added++;
   }
@@ -346,6 +347,12 @@
     lab.innerHTML = '<input type="radio" name="ngay" value="' + info.iso + '"' + (info.iso === pick ? " checked" : "") + '><span><small>' + info.top + "</small><b>" + info.date + "</b></span>";
     daysBox.appendChild(lab);
   });
+  if (off.length) {
+    var offNote = document.createElement("p");
+    offNote.className = "hint";
+    offNote.textContent = "Phòng khám nghỉ ngày " + off.join(", ") + ".";
+    daysBox.parentNode.appendChild(offNote);
+  }
 
   function slotStart(iso, t) { return Date.parse(iso + "T" + t + ":00+07:00"); }
   function isTaken(iso, t) {

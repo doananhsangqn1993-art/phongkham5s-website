@@ -93,6 +93,8 @@
   "khung_gio_buoi_toi_tu": "17:00",
   "so_ngay_dat_truoc": 7,
   "ngay_nghi_trong_tuan": [],
+  "_ngay_nghi": "Các ngày nghỉ lễ, dạng năm-tháng-ngày. Trang đặt lịch không cho chọn những ngày này.",
+  "ngay_nghi": ["2027-01-01", "2027-01-02"],
   "ban_do_iframe": "",
   "thay_the": {
     "[Tên phòng khám]": "Phòng khám 5S",
