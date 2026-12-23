@@ -56,6 +56,7 @@ Có hai cách.
 - `giay_phep`: số giấy phép hoạt động
 - `khung_gio`, `khung_gio_cuoi_tuan`, `ngay_cuoi_tuan`: khung giờ nhận đặt lịch ngày thường, cuối tuần, và những ngày tính là cuối tuần (0 là Chủ nhật, 6 là thứ Bảy)
 - `so_ngay_dat_truoc`, `ngay_nghi_trong_tuan`: số ngày cho đặt trước, ngày nghỉ (0 là Chủ nhật, 1 là thứ Hai...)
+- `ngay_nghi`: ngày nghỉ lễ, dạng `2027-01-01`. Trang đặt lịch bỏ qua những ngày này và ghi chú cho khách biết
 - `thay_the`: bên trái là chữ trong ngoặc, bên phải là chữ thật. Ví dụ `"[Tên phòng khám]": "Phòng khám Tiết niệu An Khang"`
 - `gia_goi`: giá từng gói
 
