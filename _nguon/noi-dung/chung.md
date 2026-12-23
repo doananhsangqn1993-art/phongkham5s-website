@@ -104,6 +104,10 @@ Có. Bạn nhắn Zalo hoặc gọi \[số điện thoại\], kể sơ qua tình
 
 Không. Bạn có thể khám lẻ với phí khám \[số tiền\], hoặc khám kèm siêu âm 200.000đ. Gói khám dành cho ai muốn tầm soát đầy đủ và biết trước tổng chi phí.
 
+**Phòng khám có nhận BHYT không?**
+
+Phòng khám không áp dụng BHYT. Bạn thanh toán theo giá ghi trên trang, xét nghiệm ngoài gói được báo giá trước khi làm.
+
 **Có cần nhịn ăn trước khi đi khám không?**
 
 Khám thường thì không cần. Một số gói có xét nghiệm máu hoặc tinh dịch đồ cần chuẩn bị riêng, phòng khám sẽ dặn khi gọi xác nhận lịch.
@@ -164,7 +168,7 @@ Rối loạn cương, xuất tinh sớm, giảm ham muốn. Nguyên nhân có th
 
 ### Bao quy đầu, tinh hoàn và thừng tinh
 
-Bao quy đầu dài hoặc hẹp khiến cặn bẩn dễ đọng lại, viêm đỏ, ngứa, có mùi, có khi đau hoặc rách da khi quan hệ. Cắt bao quy đầu là một tiểu phẫu gây tê tại chỗ, cắt bằng dao điện, khâu bằng chỉ tự tiêu, chú trọng đường khâu gọn đẹp. Bạn về nhà trong ngày, kiêng quan hệ khoảng 4 đến 6 tuần theo hướng dẫn của bác sĩ.
+Bao quy đầu dài hoặc hẹp khiến cặn bẩn dễ đọng lại, viêm đỏ, ngứa, có mùi, có khi đau hoặc rách da khi quan hệ. Cắt bao quy đầu là một tiểu phẫu gây tê tại chỗ, cắt bằng dao điện hoặc vi phẫu, khâu bằng chỉ tự tiêu, chú trọng đường khâu gọn đẹp. Bạn về nhà trong ngày, kiêng quan hệ khoảng 4 đến 6 tuần theo hướng dẫn của bác sĩ.
 
 Ở trẻ nhỏ, bao quy đầu chưa tuột được thường là bình thường. Phụ huynh nên cho bé đi khám để biết có cần can thiệp hay chỉ cần theo dõi.
 
@@ -227,6 +231,8 @@ Nhiều người chần chừ đi khám vì không biết sẽ bị chỉ địn
 Chi tiết từng gói nằm trong tệp goi-kham.md cùng thư mục.
 
 ### Chuẩn bị trước khi đến
+
+Phòng khám không áp dụng BHYT, bạn thanh toán theo giá ghi trên trang này.
 
 Gói có tinh dịch đồ cần kiêng xuất tinh từ 2 đến 7 ngày trước khi xét nghiệm. Xét nghiệm nội tiết nên làm vào buổi sáng. Phòng khám sẽ nhắc lại khi gọi xác nhận lịch.
 
