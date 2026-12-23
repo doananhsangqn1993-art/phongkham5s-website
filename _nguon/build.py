@@ -404,6 +404,9 @@ def dv_query(path):
     """Từ bài trong một chuyên khoa bấm Đặt lịch thì biểu mẫu chọn sẵn đúng chuyên khoa đó."""
     if path == "khu-vuc/cat-bao-quy-dau-binh-tan.html":
         return "?dv=1"
+    m = re.match(r"khu-vuc/phong-kham-(nam-khoa|tiet-nieu)-(ten-lua|tinh-lo-10)\.html$", path)
+    if m:
+        return f"?dv={PHAN_KHU[m.group(1)]['dv']}"
     info = PHAN_KHU.get(path.split("/")[0]) if "/" in path else None
     return f"?dv={info['dv']}" if info else ""
 
