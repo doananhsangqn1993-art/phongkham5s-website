@@ -542,6 +542,41 @@ WRITTEN = []
 BR2 = "\n\n"
 
 
+# ---------------------------------------------------------------- video ngắn của bác sĩ
+# Khai báo trong _nguon/noi-dung/video.json. Mỗi video có hai tệp cùng tên trong assets/video: .mp4 và .webp (ảnh bìa).
+
+VIDEOS = json.loads((ND / "video.json").read_text(encoding="utf-8"))
+
+
+def mp4_seconds(f):
+    """Độ dài video, đọc từ khối mvhd trong tệp mp4."""
+    d = f.read_bytes()
+    i = d.index(b"mvhd") + 4
+    at, size = (i + 20, 8) if d[i] == 1 else (i + 12, 4)
+    return round(int.from_bytes(d[at + 4:at + 4 + size], "big") / int.from_bytes(d[at:at + 4], "big"))
+
+
+def video_card(v, r, level=3):
+    """Chưa bấm xem thì trang chỉ tải ảnh bìa, và ảnh bìa cũng chỉ tải khi khách cuộn tới gần."""
+    src = f"{r}assets/video/{v['ma']}"
+    return (f'<figure class="video-card"><div class="video-box"><video controls playsinline preload="none" width="720" height="1280" '
+            f'data-poster="{src}.webp" aria-label="Video: {html.escape(v["ten"])}"><source src="{src}.mp4" type="video/mp4"></video></div>'
+            f'<figcaption><h{level}>{html.escape(v["ten"])}</h{level}>{"".join(f"<p>{html.escape(p)}</p>" for p in v["loi"])}</figcaption></figure>')
+
+
+def article_videos(path):
+    return [v for v in VIDEOS if path in v["trang"]]
+
+
+def video_schema(v):
+    dom = CFG.get("ten_mien", "").strip().rstrip("/")
+    f = f"{dom}/assets/video/{v['ma']}"
+    return {"@context": "https://schema.org", "@type": "VideoObject", "name": v["ten"], "description": " ".join(v["loi"]),
+            "thumbnailUrl": f + ".webp", "contentUrl": f + ".mp4", "uploadDate": v["ngay"] + "T08:00:00+07:00",
+            "duration": f"PT{mp4_seconds(ROOT / 'assets/video' / (v['ma'] + '.mp4'))}S", "inLanguage": "vi",
+            "publisher": {"@type": "MedicalClinic", "name": CLINIC}}
+
+
 # ---------------------------------------------------------------- bài theo bệnh
 
 def parse_tab(md):
@@ -615,7 +650,7 @@ def article_schema(key, info, a, desc, body):
     qa = faq_pairs(body)
     if qa:
         out.append(faq_schema(qa))
-    return out
+    return out + [video_schema(v) for v in article_videos(f"{key}/{a['slug']}")]
 
 
 # Trang dịch vụ cần thấy giá, người khám và nút đặt lịch ngay màn hình đầu: (dòng giá, giải thích, chữ trên nút)
@@ -676,6 +711,7 @@ def article_pages(md, key, info, overview):
 <div class="article-grid">
 <div class="prose">
 <div class="lead">{lead}</div>
+{"".join(video_card(v, r, 2) for v in article_videos(f"{key}/{a['slug']}"))}
 {main}
 <p class="review-note">{review}</p>
 </div>
@@ -1170,11 +1206,15 @@ def hoi_dap(chung):
     body = f"""
 <section class="wrap page-hero">
 <h1 class="display-2">Hỏi đáp cùng bác sĩ</h1>
-<p class="page-intro">Câu trả lời ngắn cho những điều người bệnh hay hỏi. Nếu chưa thấy câu của mình, bạn <a class="link-strong" href="#hoi-an-danh">gửi câu hỏi ẩn danh</a> hoặc nhắn Zalo {inline(TEL_SHOW)}, không cần xưng tên.</p>
+<p class="page-intro">Câu trả lời ngắn cho những điều người bệnh hay hỏi. Nếu chưa thấy câu của mình, bạn <a class="link-strong" href="#hoi-an-danh">gửi câu hỏi ẩn danh</a> hoặc nhắn Zalo {inline(TEL_SHOW)}, không cần xưng tên. Bạn cũng có thể <a class="link-strong" href="#video">xem video bác sĩ trả lời</a>.</p>
 </section>
 <section class="wrap qa-wrap">
 <div class="chips" role="group" aria-label="Lọc theo chuyên khoa">{chips}</div>
 <div class="qa-list" data-qa>{"".join(items)}</div>
+</section>
+<section class="wrap block video-block" id="video">
+<div class="row-head"><h2 class="h2">Bác sĩ trả lời qua video</h2><p>Video ngắn từ 14 đến 31 giây, có tiếng.</p></div>
+<div class="video-row" tabindex="0" role="region" aria-label="Danh sách video">{"".join(video_card(v, "") for v in VIDEOS)}</div>
 </section>
 {ask_form()}
 <section class="wrap block faq-block">
@@ -1182,7 +1222,8 @@ def hoi_dap(chung):
 <div class="faq-list" data-accordion>{"".join(faqs)}</div>
 </section>
 """
-    page("hoi-dap.html", rep(seo[0]), rep(seo[1]), body, active="hoi-dap", schema=faq_schema(pairs))
+    page("hoi-dap.html", rep(seo[0]), rep(seo[1]), body, active="hoi-dap",
+         schema=[faq_schema(pairs)] + [video_schema(v) for v in VIDEOS])
 
 
 # ---------------------------------------------------------------- liên hệ
