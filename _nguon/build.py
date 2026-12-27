@@ -559,13 +559,15 @@ def mp4_seconds(f):
 def video_card(v, r, level=3):
     """Chưa bấm xem thì trang chỉ tải ảnh bìa, và ảnh bìa cũng chỉ tải khi khách cuộn tới gần."""
     src = f"{r}assets/video/{v['ma']}"
+    ver = {x: asset_v(f"assets/video/{v['ma']}.{x}") for x in ("mp4", "webp")}
     return (f'<figure class="video-card"><div class="video-box"><video controls playsinline preload="none" width="720" height="1280" '
-            f'data-poster="{src}.webp" aria-label="Video: {html.escape(v["ten"])}"><source src="{src}.mp4" type="video/mp4"></video></div>'
+            f'data-poster="{src}.webp?v={ver["webp"]}" aria-label="Video: {html.escape(v["ten"])}"><source src="{src}.mp4?v={ver["mp4"]}" type="video/mp4"></video></div>'
             f'<figcaption><h{level}>{html.escape(v["ten"])}</h{level}>{"".join(f"<p>{html.escape(p)}</p>" for p in v["loi"])}</figcaption></figure>')
 
 
-def article_videos(path):
-    return [v for v in VIDEOS if path in v["trang"]]
+def article_videos(path, vi_tri=None):
+    """Video của một bài. vi_tri: "dau" (sau đoạn mở đầu, mặc định) hoặc "cuoi" (cuối bài)."""
+    return [v for v in VIDEOS if path in v["trang"] and vi_tri in (None, v.get("vi_tri", "dau"))]
 
 
 def video_schema(v):
@@ -711,8 +713,9 @@ def article_pages(md, key, info, overview):
 <div class="article-grid">
 <div class="prose">
 <div class="lead">{lead}</div>
-{"".join(video_card(v, r, 2) for v in article_videos(f"{key}/{a['slug']}"))}
+{"".join(video_card(v, r, 2) for v in article_videos(f"{key}/{a['slug']}", "dau"))}
 {main}
+{"".join(video_card(v, r, 2) for v in article_videos(f"{key}/{a['slug']}", "cuoi"))}
 <p class="review-note">{review}</p>
 </div>
 <aside class="article-aside">{aside}</aside>
@@ -1213,7 +1216,7 @@ def hoi_dap(chung):
 <div class="qa-list" data-qa>{"".join(items)}</div>
 </section>
 <section class="wrap block video-block" id="video">
-<div class="row-head"><h2 class="h2">Bác sĩ trả lời qua video</h2><p>Video ngắn từ 14 đến 31 giây, có tiếng.</p></div>
+<div class="row-head"><h2 class="h2">Bác sĩ trả lời qua video</h2><p>Video ngắn, mỗi video chừng nửa phút trở lại, có tiếng.</p></div>
 <div class="video-row" tabindex="0" role="region" aria-label="Danh sách video">{"".join(video_card(v, "") for v in VIDEOS)}</div>
 </section>
 {ask_form()}
