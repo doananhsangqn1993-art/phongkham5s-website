@@ -74,6 +74,14 @@ Muốn sửa câu chữ trong bài, sửa các tệp `.md` trong `_nguon/noi-dun
 
 Vài chỗ có nhiều nghĩa như `[số]` (số giấy phép, số ngày kiêng xuất tinh...) cần sửa từng chỗ. Tìm chữ `[` trong toàn bộ thư mục để rà lần cuối.
 
+## Video
+
+Video ngắn của bác sĩ khai báo trong `_nguon/noi-dung/video.json`. Mỗi video cần hai tệp cùng tên (`ma`) trong `assets/video/`: `.mp4` đã nén còn 720x1280 (khoảng 1 đến 2,5 MB) và `.webp` làm ảnh bìa. Ô `trang` ghi các bài sẽ gắn video, ví dụ `nam-khoa/giam-ham-muon`; để trống thì video chỉ hiện ở trang Hỏi đáp. Lệnh nén:
+
+```
+ffmpeg -i goc.mp4 -vf scale=720:-2 -c:v libx264 -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart assets/video/ten.mp4
+```
+
 ## Ảnh
 
 Trang chủ được thiết kế để đẹp sẵn khi chưa có ảnh. Chỉ cần ảnh bác sĩ:

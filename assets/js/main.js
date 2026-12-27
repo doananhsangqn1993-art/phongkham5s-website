@@ -67,6 +67,30 @@
     else if (/dat-lich\.html/.test(h)) track("bam_dat_lich");
   });
 
+  /* Video: tải ảnh bìa khi cuộn tới gần, mỗi lúc chỉ phát một video, đếm lượt bấm xem đầu tiên */
+  var videos = document.querySelectorAll("video[data-poster]");
+  var showPoster = function (v) { v.poster = v.getAttribute("data-poster"); };
+  var seen = "IntersectionObserver" in window && new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { showPoster(e.target); seen.unobserve(e.target); } });
+  }, { rootMargin: "600px" });
+  videos.forEach(function (v) {
+    if (seen) seen.observe(v); else showPoster(v);
+    /* Nút phát lớn; thanh điều khiển của trình duyệt chỉ hiện sau khi bấm */
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "video-play";
+    b.setAttribute("aria-label", "Phát " + v.getAttribute("aria-label"));
+    v.controls = false;
+    v.parentNode.appendChild(b);
+    b.addEventListener("click", function () {
+      b.remove(); v.controls = true; v.focus();
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+    v.addEventListener("play", function () {
+      videos.forEach(function (o) { if (o !== v) o.pause(); });
+      if (!v.counted) { v.counted = true; track("xem_video"); }
+    });
+  });
+
   function legacyCopy(t) {
     var ta = document.createElement("textarea");
     ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
