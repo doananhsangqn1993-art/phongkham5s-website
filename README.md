@@ -76,7 +76,7 @@ Vài chỗ có nhiều nghĩa như `[số]` (số giấy phép, số ngày kiên
 
 ## Video
 
-Video ngắn của bác sĩ khai báo trong `_nguon/noi-dung/video.json`. Mỗi video cần hai tệp cùng tên (`ma`) trong `assets/video/`: `.mp4` đã nén còn 720x1280 (khoảng 1 đến 2,5 MB) và `.webp` làm ảnh bìa. Ô `trang` ghi các bài sẽ gắn video, ví dụ `nam-khoa/giam-ham-muon`; để trống thì video chỉ hiện ở trang Hỏi đáp. Thêm `"vi_tri": "cuoi"` nếu muốn video nằm cuối bài thay vì sau đoạn mở đầu. Muốn tạm ẩn một video: thêm `"an": true` và chuyển hai tệp của nó từ `assets/video/` sang `_nguon/video-an/`; làm ngược lại để hiện lại. Lệnh nén:
+Video ngắn của bác sĩ khai báo trong `_nguon/noi-dung/video.json`. Mỗi video cần hai tệp cùng tên (`ma`) trong `assets/video/`: `.mp4` đã nén còn 720x1280 (khoảng 1 đến 2,5 MB) và `.webp` làm ảnh bìa. Ô `trang` ghi các bài sẽ gắn video, ví dụ `nam-khoa/giam-ham-muon`; để trống thì video chỉ hiện ở trang Hỏi đáp. Thêm `"vi_tri": "cuoi"` nếu muốn video nằm cuối bài thay vì sau đoạn mở đầu. Muốn tạm ẩn một video: thêm `"an": true` và lấy hai tệp của nó ra khỏi `assets/video/`, cất ở ngoài repo (repo công khai). Bỏ `"an"` và chép hai tệp vào lại để hiện lại. Lệnh nén:
 
 ```
 ffmpeg -i goc.mp4 -vf scale=720:-2 -c:v libx264 -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart assets/video/ten.mp4
