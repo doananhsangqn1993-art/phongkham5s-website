@@ -545,7 +545,7 @@ BR2 = "\n\n"
 # ---------------------------------------------------------------- video ngắn của bác sĩ
 # Khai báo trong _nguon/noi-dung/video.json. Mỗi video có hai tệp cùng tên trong assets/video: .mp4 và .webp (ảnh bìa).
 
-# Video có "an": true thì không hiện trên web; tệp của nó để trong _nguon/video-an (máy chủ chặn thư mục này).
+# Video có "an": true thì không hiện trên web; tệp của nó không được để trong repo, vì repo công khai.
 VIDEOS = [v for v in json.loads((ND / "video.json").read_text(encoding="utf-8")) if not v.get("an")]
 
 
