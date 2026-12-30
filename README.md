@@ -14,6 +14,7 @@ Website tĩnh viết bằng HTML, CSS và JavaScript thuần. Không cần máy 
 | `lien-he.html` | Địa chỉ, giờ khám, bản đồ |
 | `tiet-nieu/`, `nam-khoa/`, `nieu-nu/`, `benh-lay-qua-duong-tinh-duc/` | Trang giới thiệu từng phân khu và một trang cho mỗi bệnh (22 bài) |
 | `assets/css/style.css` | Toàn bộ giao diện. Màu sắc, phông chữ, bo góc đặt ở đầu tệp |
+| `assets/css/trang-chu.css`, `assets/js/trang-chu.js` | Giao diện và chuyển động riêng của trang chủ (nền nước, hình hệ tiết niệu ở `_nguon/noi-dung/he-tiet-nieu.svg`) |
 | `assets/js/main.js` | Menu điện thoại, hỏi đáp, đặt lịch |
 | `assets/img/` | Nơi để ảnh |
 | `_nguon/` | Nội dung gốc dạng văn bản và công cụ dựng lại trang |

@@ -312,10 +312,8 @@ ICON_CHAT = _svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a
 ICON_PHONE = _svg('<path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.1A1.5 1.5 0 0 1 5 3.5z"/>')
 ICON_CHECK = _svg('<path d="M4.5 12.5l4.5 4.5L19.5 6.5"/>', 18, 2.4)
 ICON_CAL = _svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')
-ICON_GO = _svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 20, 2.2)
 ICON_SEND = _svg('<path d="M4 12l16-8-6 16-2.5-6.5z"/>')
 ICON_LOCK = _svg('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>', 18, 2.2)
-ICON_MOON = _svg('<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>', 18, 2.2)
 ICON_STETH = ('<svg class="steth" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="10" '
               'stroke-linecap="round" aria-hidden="true"><path d="M50 20v50a40 40 0 0 0 80 0V20"/>'
               '<path d="M90 110v30a35 35 0 0 0 70 0v-20"/><circle cx="160" cy="105" r="16"/></svg>')
@@ -411,7 +409,8 @@ def dv_query(path):
     return f"?dv={info['dv']}" if info else ""
 
 
-def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None):
+def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None, them=""):
+    """them: tên tệp css và js riêng của trang (assets/css/<them>.css, assets/js/<them>.js)."""
     depth = path.count("/")
     r = "../" * depth
     dom0 = CFG.get("ten_mien", "").strip().rstrip("/")
@@ -440,6 +439,11 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
                f'<i>{ICON_CHAT}</i><span>Hỏi kín qua Zalo<small>Zalo chính thức</small></span></a>')
     if bar:
         body_cls = (body_cls + " has-bar").strip()
+    # Trang đặt lịch: nút đầu trang là Zalo, vì khách đang ở sẵn trong biểu mẫu
+    nut_dau = (f'<a class="btn btn-zalo btn-sm" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}<span>Zalo</span></a>' if path == "dat-lich.html"
+               else f'<a class="btn btn-primary btn-sm" href="{r}dat-lich.html{dv_query(path)}">Đặt lịch khám</a>')
+    them_css = f'\n<link rel="stylesheet" href="{r}assets/css/{them}.css?v={asset_v(f"assets/css/{them}.css")}">' if them else ""
+    them_js = f'\n<script src="{r}assets/js/{them}.js?v={asset_v(f"assets/js/{them}.js")}"></script>' if them else ""
     full_title = f"{title}" if CLINIC in title else f"{title} | {CLINIC}"
     doc = f"""<!doctype html>
 <html lang="vi">
@@ -456,14 +460,14 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 {f'<meta property="og:url" content="{dom0}/{path.replace("index.html", "")}">' if dom0 and path != "404.html" else ''}
 {f'<meta property="og:image" content="{dom0}/assets/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if dom0 else ''}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2E4824">
+<meta name="theme-color" content="#FFFFFF">
 {canon}
 <link rel="icon" href="{r}assets/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/css/style.css?v={asset_v("assets/css/style.css")}">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{r}assets/css/style.css?v={asset_v("assets/css/style.css")}">{them_css}
 {ld_json(schema)}{analytics_head()}
 </head>
 <body class="{body_cls}">
@@ -474,7 +478,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 <nav class="main-nav" aria-label="Điều hướng chính">{nav_html}</nav>
 <div class="header-actions">
 <a class="header-tel" href="{TEL_HREF}">{ICON_PHONE}{html.escape(TEL_SHOW)}</a>
-<a class="btn btn-zalo btn-sm" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}<span>Zalo</span></a>
+{nut_dau}
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Mở menu</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
 </div>
 </div>
@@ -518,7 +522,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None)
 </footer>
 {bottom}
 <script src="{r}assets/js/config.js?v={asset_v("assets/js/config.js")}"></script>
-<script src="{r}assets/js/main.js?v={asset_v("assets/js/main.js")}"></script>{crm_widget()}
+<script src="{r}assets/js/main.js?v={asset_v("assets/js/main.js")}"></script>{them_js}{crm_widget()}
 </body>
 </html>
 """
@@ -810,12 +814,6 @@ WORK_PHOTOS = [
 ]
 
 
-CLINIC_PHOTOS = [
-    ("pk-mat-tien-dem.jpg", 900, 1583, "Mặt tiền buổi tối, biển đèn xanh dễ nhận ra từ xa"),
-    ("pk-le-tan.jpg", 960, 1200, "Quầy tiếp đón"),
-    ("pk-phong-cho.jpg", 960, 1200, "Khu chờ sạch, thoáng"),
-    ("pk-sieu-am.jpg", 960, 1200, "Phòng siêu âm riêng"),
-]
 FACADE_PHOTOS = [
     ("pk-mat-tien.jpg", 1000, 1095, "Ban ngày: số 128 Đường số 29, ngay cạnh một nhà thuốc"),
     ("pk-mat-tien-dem.jpg", 900, 1583, "Buổi tối: biển đèn xanh Thận, Tiết niệu, Nam khoa"),
@@ -848,49 +846,56 @@ def map_iframe():
             f'title="Bản đồ đường đến {html.escape(CLINIC)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>')
 
 
+# Video hiện ở trang chủ, theo thứ tự (mã trong video.json). Video đang ẩn thì tự bỏ qua.
+HOME_VIDEOS = ["cat-bao-quy-dau-tam", "sua-dau-nanh", "tieu-kho-sau-xuat-tinh", "giam-ham-muon", "tinh-dich-vang-duc", "thuc-pham-yeu-sinh-ly"]
+
+
 def home(chung):
-    r = ""
     zx = NEWTAB
     tel_show = html.escape(TEL_SHOW)
-    doc_name = rep("[Học vị] [Tên bác sĩ]")
+    doc_name = inline(rep("[Học vị] [Tên bác sĩ]"))
+    clinic = inline("[Tên phòng khám]")
+    cta = (f'<div class="btn-row"><a class="btn btn-primary btn-lg" href="dat-lich.html">{ICON_CAL}Đặt lịch khám</a>'
+           f'<a class="btn btn-soft btn-lg" href="{ZALO_HREF}"{zx}>{ICON_CHAT}Hỏi kín qua Zalo</a></div>')
 
-    def img_path(key):
-        for ext in ("webp", "jpg", "jpeg", "png"):
-            if (ROOT / "assets" / "img" / f"{key}.{ext}").exists():
-                return f"assets/img/{key}.{ext}"
-        return ""
+    def anh(name, w, h, alt, cls="", lazy=True):
+        tai = 'loading="lazy"' if lazy else 'fetchpriority="high"'
+        lop = f' class="{cls}"' if cls else ""
+        return f'<img src="assets/img/{name}" width="{w}" height="{h}" alt="{html.escape(alt)}"{lop} {tai}>'
 
-    hero_img = img_path("bac-si-2") or img_path("bac-si")
-    split_img = img_path("bac-si") or hero_img
-    hero_photo = (f'<img src="{hero_img}" alt="{html.escape(doc_name)} tại phòng khám" width="1000" height="1250">'
-                  if hero_img else '')
-    split_photo = (f'<img src="{split_img}" alt="Chân dung {html.escape(doc_name)}" width="1000" height="1250" loading="lazy">'
-                   if split_img else '')
-
-    # Gói rẻ nhất để hiện trên thẻ giá ở đầu trang
-    base = PKG_BY_ID.get("nam-khoa-co-ban") or PKGS[0]
-
+    # Hành trình dọc hệ tiết niệu. Thứ tự phải khớp với các điểm dừng K trong assets/js/trang-chu.js
     areas = [
-        ("tiet-nieu", "Tiết niệu", "Tiểu buốt, tiểu máu, sỏi thận, tiểu khó ở nam giới lớn tuổi", ["Tiểu buốt", "Tiểu đêm", "Sỏi thận", "Tuyến tiền liệt"]),
-        ("nam-khoa", "Nam khoa", "Chuyện chăn gối, bao quy đầu, mong con, giảm ham muốn khi có tuổi", ["Rối loạn cương", "Xuất tinh sớm", "Hiếm muộn", "Bao quy đầu"]),
-        ("nieu-nu", "Niệu nữ", "Són tiểu, tiểu gấp, viêm đường tiểu hay tái lại, sa nặng vùng kín", ["Són tiểu", "Tiểu gấp", "Sa tạng chậu", "Viêm tái phát"]),
-        ("benh-lay-qua-duong-tinh-duc", "Bệnh lây qua đường tình dục", "Tiểu ra mủ, nốt lạ, vết loét, lo lắng sau quan hệ không an toàn", ["Lậu", "Giang mai", "Sùi mào gà", "Xét nghiệm kín"]),
+        ("tiet-nieu", "Tiết niệu", "Thận và niệu quản", "Tiểu buốt, tiểu máu, sỏi thận, tiểu khó ở nam giới lớn tuổi", ["Tiểu buốt", "Tiểu đêm", "Sỏi thận", "Tuyến tiền liệt"]),
+        ("nieu-nu", "Niệu nữ", "Bàng quang và sàn chậu", "Són tiểu, tiểu gấp, viêm đường tiểu hay tái lại, sa nặng vùng kín", ["Són tiểu", "Tiểu gấp", "Sa tạng chậu", "Viêm tái phát"]),
+        ("nam-khoa", "Nam khoa", "Tuyến tiền liệt", "Chuyện chăn gối, bao quy đầu, mong con, giảm ham muốn khi có tuổi", ["Rối loạn cương", "Xuất tinh sớm", "Hiếm muộn", "Bao quy đầu"]),
+        ("benh-lay-qua-duong-tinh-duc", "Bệnh lây qua đường tình dục", "Niệu đạo", "Tiểu ra mủ, nốt lạ, vết loét, lo lắng sau quan hệ không an toàn", ["Lậu", "Giang mai", "Sùi mào gà", "Xét nghiệm kín"]),
     ]
     areas_html = "".join(
-        f'<a class="sp" href="{k}/"><div class="sp-top"><span class="sp-name">{n}</span><span class="sp-plus">{ICON_GO}</span></div>'
-        f'<p class="sp-text">{t}</p><div class="sp-tags">{"".join(f"<span>{x}</span>" for x in tags)}</div></a>'
-        for k, n, t, tags in areas)
+        f'<article><p class="vi-tri">{v}</p><h3>{n}</h3><p>{t}</p><ul>{"".join(f"<li>{x}</li>" for x in tags)}</ul>'
+        f'<a class="btn btn-white" href="{k}/">Xem {n[0].lower() + n[1:]}</a></article>' for k, n, v, t, tags in areas)
+    dots = "".join(f'<button type="button" aria-label="{n}"></button>' for _, n, *_ in areas)
+    hinh = (ND / "he-tiet-nieu.svg").read_text(encoding="utf-8").strip()
 
+    statement = "Một bác sĩ chuyên khoa đi cùng bạn từ lúc đặt lịch đến khi ra về, chi phí rõ ràng và thông tin được giữ kín."
     promises = [
         ("Chỉ có bác sĩ và bạn trong phòng", "Bạn nói chuyện riêng với bác sĩ, không có ai khác nghe."),
         ("Đến đúng giờ là được khám", "Đặt theo khung giờ, có cả buổi tối và cuối tuần. Không ngồi chờ giữa đông người."),
-        ("Bác sĩ chuyên khoa khám trực tiếp", "Phó Trưởng khoa Ngoại Tiết niệu, Bệnh viện Nguyễn Trãi. Không qua tư vấn viên."),
-        ("Biết trước chi phí", "Gói khám có giá trọn gói. Phần làm thêm được báo giá trước, bạn đồng ý mới làm."),
         ("Chị em có nơi khám riêng", "Chuyện tiểu tiện và sàn chậu được khám ở một nơi, không phải đi vòng nhiều chuyên khoa."),
     ]
-    pr_html = "".join(f'<div class="pr"><i>{ICON_CHECK}</i><b>{inline(a)}</b><p>{inline(b)}</p></div>' for a, b in promises)
+    pr_html = "".join(f"<li><b>{inline(a)}</b><p>{inline(b)}</p></li>" for a, b in promises)
 
-    pk_cards, seen = [], set()
+    steps = [
+        ("pk-le-tan.jpg", 960, 1200, "Quầy tiếp đón", "Đặt lịch hoặc nhắn Zalo", "Chọn khung giờ, để lại số điện thoại. Dùng tên gọi khác cũng được."),
+        ("bac-si-2.jpg", 1000, 1250, "Bác sĩ Đoàn Anh Sang tại bàn khám", "Gặp bác sĩ, khám riêng", "Trong phòng chỉ có bác sĩ và bạn. Không qua tư vấn viên."),
+        ("pk-sieu-am.jpg", 960, 1200, "Phòng siêu âm riêng", "Xét nghiệm, siêu âm tại chỗ", "Phần làm thêm được báo giá trước, bạn đồng ý mới làm."),
+        ("pk-phong-cho.jpg", 960, 1200, "Khu chờ sạch, thoáng", "Hiểu rõ bệnh rồi ra về", "Còn thắc mắc thì hỏi lại qua Zalo. Tin nhắn xác nhận không ghi tên bệnh."),
+    ]
+    steps_html = "".join(f"<li><div><h3>{t}</h3><p>{p}</p></div>{anh(i, w, h, c)}</li>" for i, w, h, c, t, p in steps)
+
+    by_id = {v["ma"]: v for v in VIDEOS}
+    vids = "".join(video_card({**by_id[m], "loi": by_id[m]["loi"][:1]}, "") for m in HOME_VIDEOS if m in by_id)
+
+    pk_rows, seen = [], set()
     for p in PKGS:
         if p["group"] in GROUPS:
             if p["group"] in seen:
@@ -901,13 +906,9 @@ def home(chung):
             who = "Kiểm tra định kỳ, sinh lý và nội tiết, hiếm muộn. Ba mức để chọn." if p["group"] == "nam-khoa" else p["who"]
         else:
             pid, name, who = p["id"], p["name"], p["who"]
-        pk_cards.append(
-            f'<a class="pk" href="goi-kham.html#{pid}"><span class="pk-name">{inline(name)}</span><span class="pk-who">{inline(who)}</span>'
-            f'<span class="pk-bottom"><span class="pk-price">{inline(price(pid))}</span><span class="sp-plus">{ICON_GO}</span></span></a>')
-    pk_cards.append(
-        f'<a class="pk pk-dark" href="{ZALO_HREF}"{zx}><span class="pk-name">Chưa biết chọn gói nào?</span>'
-        f'<span class="pk-who">Kể sơ qua tình trạng qua Zalo, phòng khám gợi ý gói phù hợp. Không cần xưng tên.</span>'
-        f'<span class="pk-bottom" style="border-color:rgba(255,255,255,.15)"><span class="pk-price" style="font-size:17px">Nhắn Zalo phòng khám</span><span class="sp-plus" style="border-color:rgba(255,255,255,.3)">{ICON_CHAT}</span></span></a>')
+        pk_rows.append(f'<a href="goi-kham.html#{pid}"><b>{inline(name)}</b><span>{inline(who)}</span><strong>{inline(price(pid))}</strong></a>')
+
+    quizzes = "".join(f'<li><a href="tu-kiem-tra/{q["slug"]}.html"><b>{q["short"]}</b><span>{len(q["qs"])} câu, khoảng 2 phút</span></a></li>' for q in QUIZZES)
 
     qa = [
         ("Tôi ngại, có thể hỏi trước mà không xưng tên không?", f"Có. Bạn nhắn Zalo hoặc gọi {TEL_SHOW}, kể sơ qua tình trạng. Phòng khám sẽ cho biết nên khám chuyên khoa nào và cần chuẩn bị gì."),
@@ -924,147 +925,84 @@ def home(chung):
     hours_short = HOURS[0][1].split(" đến ")[-1] if HOURS and " đến " in HOURS[0][1] else "[giờ]"
     seo = SEO.get("Trang chủ", ("[Tên phòng khám]: Tiết niệu, Nam khoa, Niệu nữ", ""))
     body = f"""
-<section class="hx">
-<div class="wrap">
-<div class="hx-grid">
-<div class="hx-text">
-<span class="chip-tag on-dark" style="width:max-content">{ICON_CHECK}Bác sĩ chuyên khoa khám trực tiếp</span>
-<h1>Khó nói không có nghĩa là phải chịu đựng.</h1>
-<p class="hx-sub">Phòng khám chuyên Tiết niệu, Nam khoa và Niệu nữ tại phường An Lạc (Bình Tân cũ), TP.HCM. Mỗi lượt khám chỉ có bác sĩ và bạn trong phòng. Đặt theo khung giờ, đến là được khám.</p>
-<div class="hx-cta">
-<a class="btn btn-primary btn-lg" href="dat-lich.html">{ICON_CAL}Đặt lịch khám</a>
-<a class="btn btn-soft btn-lg" style="color:#fff;border-color:rgba(255,255,255,.3)" href="{TEL_HREF}">{ICON_PHONE}Gọi {tel_show}</a>
+<section class="dau"><canvas id="nuoc" aria-hidden="true"></canvas>
+<div class="w">
+<div class="dau-chu">
+<h1><span><i>Khó nói không</i></span> <span><i>có nghĩa là phải</i></span> <span><i>chịu đựng.</i></span></h1>
+<p>Phòng khám chuyên Tiết niệu, Nam khoa và Niệu nữ tại phường An Lạc (Bình Tân cũ), TP.HCM. Mỗi lượt khám chỉ có bác sĩ và bạn trong phòng. Đặt theo khung giờ, đến là được khám.</p>
+{cta}
 </div>
-<div class="hx-ask"><span><small>Ngại nói trực tiếp?</small>Hỏi kín qua Zalo, không cần xưng tên</span><a class="btn btn-white btn-sm" href="{ZALO_HREF}"{zx}><span style="color:var(--zalo);display:inline-flex">{ICON_CHAT}</span>Nhắn Zalo</a></div>
-<div class="hx-doc">{f'<img src="{img_path("bac-si-2-nho") or hero_img}" alt="" width="44" height="44">' if hero_img else ''}<div><b>{inline(doc_name)}</b><span>Phó Trưởng khoa Ngoại Tiết niệu, Bệnh viện Nguyễn Trãi</span></div></div>
-</div>
-<div class="hx-visual">
-<figure class="hx-photo" style="margin:0">{hero_photo}<figcaption>{inline("[Tên phòng khám]")}, {inline("[quận]")}</figcaption></figure>
-<div class="hx-side">
-<a class="hx-price" href="dat-lich.html"><small>Gói khám phổ biến</small><b>{html.escape(POPULAR.get("ten", ""))}</b><strong>{html.escape(POPULAR.get("gia", ""))}</strong><span class="go">Đặt lịch {ICON_GO}</span></a>
-<ul class="hx-checks">
-<li>{ICON_CHECK}Một bác sĩ, một người bệnh</li>
-<li>{ICON_MOON}Mở cửa đến {inline(hours_short)}</li>
-<li>{ICON_LOCK}Đặt lịch bằng tên gọi khác được</li>
-<li>{ICON_CHECK}Giá trọn gói, báo trước</li>
-</ul>
+<div class="bs">{anh("bs-khoanh-tay.webp", *(840, 1255), f"{rep('[Học vị] [Tên bác sĩ]')}, {rep('[Tên phòng khám]')}", lazy=False)}
+<div class="nhan n1"><b>{doc_name}</b>Phó Trưởng khoa Ngoại Tiết niệu, Bệnh viện Nguyễn Trãi</div>
+<div class="nhan n2" id="gio-mo"><b>Giờ khám</b>Ngày thường mở đến {inline(hours_short)}</div>
+<a class="nhan n3" href="dat-lich.html">{html.escape(POPULAR.get("ten", ""))}<b>{html.escape(POPULAR.get("gia", ""))}</b></a>
 </div>
 </div>
-</div>
-<div class="hx-cards">
-<div class="hc hc-dark"><small>Giờ khám</small><p class="big">Mở đến {inline(hours_short)}</p><p>{HOURS_LINES}</p></div>
+</section>
+<div class="w ve">
 <aside class="ticket" data-ticket aria-labelledby="t-title">
-<div class="t-top"><p class="t-title" id="t-title">Chọn giờ bạn muốn đến</p><p class="t-sub">Bấm một giờ, để lại số điện thoại là xong.</p></div>
+<h2 class="t-title" id="t-title">Chọn giờ bạn muốn đến</h2>
 <div class="t-days" role="group" aria-label="Chọn ngày"></div>
 <div class="t-slots"><a class="t-slot" style="grid-column:1/-1" href="dat-lich.html">Xem các khung giờ khám</a></div>
-<p class="t-foot">Phòng khám gọi lại xác nhận trước giờ khám. Cần gấp, gọi <a href="{TEL_HREF}">{tel_show}</a>.</p>
+<p class="t-foot">Bấm một giờ, để lại số điện thoại là xong. Phòng khám gọi lại xác nhận. Cần gấp, gọi <a href="{TEL_HREF}">{tel_show}</a>.</p>
 </aside>
-<div class="hc hc-flow"><p class="hc-title">Một buổi khám</p>
-<ol><li><i>1</i>Đặt lịch hoặc nhắn Zalo</li><li><i>2</i>Gặp bác sĩ, khám riêng</li><li><i>3</i>Xét nghiệm, siêu âm tại chỗ</li><li><i>4</i>Hiểu rõ bệnh, hỏi lại qua Zalo</li></ol></div>
 </div>
-</div>
-</section>
 
-<section class="sec sec-mist" id="bac-si">
-<div class="wrap">
-<div class="split">
-<div class="split-photo">{split_photo}</div>
-<div class="split-text">
-<span class="chip-tag" style="width:max-content">{ICON_CHECK}Người khám cho bạn</span>
-<h2>{inline(doc_name)}</h2>
-<p class="role">Phó Trưởng khoa Ngoại Tiết niệu, Bệnh viện Nguyễn Trãi</p>
-<ul class="checks">
-<li>{ICON_CHECK}<span>Thạc sĩ Ngoại tiết niệu, Đại học Y Dược TP.HCM. Bác sĩ chuyên khoa II Ngoại tiết niệu - nam học, Đại học Y khoa Phạm Ngọc Thạch</span></li>
-<li>{ICON_CHECK}<span>Đề tài chuyên khoa II về phục hồi kiểm soát đi tiểu sau phẫu thuật nội soi cắt tuyến tiền liệt tận gốc</span></li>
-<li>{ICON_CHECK}<span>Chứng chỉ hành nghề số 056029/HCM-CCHN</span></li>
-</ul>
-<blockquote class="doctor-quote">"Nhiều người bệnh đến gặp tôi sau vài năm chịu đựng vì ngại. Tôi muốn ai ra về cũng biết rõ mình bị gì và có những lựa chọn nào."</blockquote>
-<div class="btn-row"><a class="btn btn-dark" href="dat-lich.html">Đặt lịch với bác sĩ</a><a class="btn btn-soft" href="bac-si.html">Xem hồ sơ bác sĩ</a></div>
-</div>
-</div>
-<div class="work">
-<div class="row-head"><h2 class="h3">Bác sĩ trực tiếp phẫu thuật, không chỉ khám</h2><p>Ảnh thật của bác sĩ trong phòng mổ. Phần người bệnh đã được cắt bỏ để giữ riêng tư.</p></div>
-{work_gallery("")}
-</div>
-</div>
-</section>
+<section class="cau"><div class="w">
+<p class="cau-lon" data-chu>{" ".join(f"<span>{x}</span>" for x in statement.split())}</p>
+<ul>{pr_html}</ul>
+</div></section>
 
-<section class="sec">
-<div class="wrap statement">
-<span class="chip-tag">{ICON_CHECK}Cách phòng khám làm việc</span>
-<p class="big">Một bác sĩ chuyên khoa <span class="dim">đi cùng bạn</span> từ lúc đặt lịch <span class="dim">đến khi ra về,</span> chi phí rõ ràng <span class="dim">và</span> thông tin được giữ kín.</p>
-<div class="ask"><i>{ICON_CHAT}</i><span><b>Ngại kể với ai?</b> Nhắn Zalo cho phòng khám, không cần xưng tên.</span><a class="btn btn-dark btn-sm" href="{ZALO_HREF}"{zx}>Nhắn Zalo</a></div>
-</div>
-</section>
+<section class="hanh" id="chuyen-khoa"><div class="dinh">
+<div class="hinh">{hinh}<small>Hình minh họa, không theo tỉ lệ</small></div>
+<div class="w">
+<div class="mo-dau"><h2>Bạn đang gặp chuyện gì?</h2><p>Những vấn đề này rất hay gặp và nhiều trường hợp cải thiện được, nhất là khi khám sớm. Cuộn xuống để đi dọc hệ tiết niệu, dừng ở chỗ giống bạn nhất.</p></div>
+<div class="khoa">{areas_html}</div>
+<div class="cham" role="group" aria-label="Chọn chuyên khoa">{dots}</div>
+</div></div></section>
 
-<section class="sec sec-mist" id="chuyen-khoa">
-<div class="wrap">
-<div class="row-head"><h2 class="h2">Bạn đang gặp chuyện gì?</h2><p>Những vấn đề này rất hay gặp và nhiều trường hợp cải thiện được, nhất là khi khám sớm.</p></div>
-<div class="cards4">{areas_html}</div>
-</div>
-</section>
+<section class="mo" id="bac-si"><div class="dinh">
+{anh("bs-vi-phau-rong.webp", *(1200, 1120), "Bác sĩ Đoàn Anh Sang vi phẫu dưới kính hiển vi phẫu thuật")}
+<div class="w"><div><h2>Bác sĩ trực tiếp phẫu thuật, không chỉ khám</h2><p class="mo-ghi">Ảnh thật trong phòng mổ. Phần người bệnh đã được cắt bỏ để giữ riêng tư.</p></div>
+<div class="mo-hs"><ul>
+<li>Thạc sĩ Ngoại tiết niệu, Đại học Y Dược TP.HCM</li>
+<li>Bác sĩ chuyên khoa II Ngoại tiết niệu - nam học, Đại học Y khoa Phạm Ngọc Thạch</li>
+<li>Đề tài chuyên khoa II về phục hồi kiểm soát đi tiểu sau phẫu thuật nội soi cắt tuyến tiền liệt tận gốc</li>
+<li>Chứng chỉ hành nghề số 056029/HCM-CCHN</li>
+</ul><a class="btn btn-soft" href="bac-si.html">Xem hồ sơ bác sĩ</a></div></div>
+</div></section>
 
-{quiz_band_home()}
-<section class="sec">
-<div class="wrap">
-<div class="row-head"><h2 class="h2">Khám ở đây khác gì</h2><p>Năm điều phòng khám cam kết với mỗi người bệnh.</p></div>
-<div class="cards3">{pr_html}
-<div class="pr pr-dark"><b>Còn băn khoăn điều gì?</b><p>Hỏi trước qua Zalo, không cần xưng tên. Phòng khám trả lời riêng cho bạn.</p><a class="btn btn-primary btn-sm" href="{ZALO_HREF}"{zx}>{ICON_CHAT}Nhắn Zalo</a></div>
-</div>
-</div>
-</section>
+<section class="phim"><div class="w phim-dau"><h2>Bác sĩ trả lời qua video</h2><div class="mui"><button type="button" data-d="-1" aria-label="Video trước">‹</button><button type="button" data-d="1" aria-label="Video sau">›</button></div></div>
+<div class="phim-hang" tabindex="0" role="group" aria-label="Video của bác sĩ">{vids}</div></section>
 
-<section class="sec" id="phong-kham">
-<div class="wrap">
-<div class="row-head"><h2 class="h2">Phòng khám của chúng tôi</h2><p>Ảnh chụp thật tại {inline("[Tên phòng khám]")}, {inline("[địa chỉ]")}. Mỗi lượt khám chỉ có bác sĩ và bạn trong phòng.</p></div>
-{photo_grid("", CLINIC_PHOTOS, "clinic-grid")}
-<p class="pk-note"><a class="link-strong" href="lien-he.html">Xem bản đồ và cách nhận biết phòng khám</a></p>
-</div>
-</section>
+<section class="buoi" id="phong-kham"><div class="w"><h2>Một buổi khám diễn ra thế nào</h2><ol>{steps_html}</ol></div></section>
 
-<section class="sec sec-mist" id="goi-kham">
-<div class="wrap">
-<div class="row-head"><h2 class="h2">Gói khám, giá trọn gói</h2><p>Chưa biết nên làm xét nghiệm gì thì chọn một gói. Mỗi gói ghi rõ từng mục và tổng chi phí.</p></div>
-<div class="cards3">{"".join(pk_cards)}</div>
-<p class="pk-note"><b>Chỉ muốn gặp bác sĩ trước?</b> Không bắt buộc mua gói. Khám lẻ {inline("[số tiền]")}, khám kèm siêu âm {html.escape(POPULAR.get("gia", ""))}. Bác sĩ chỉ cho làm thêm xét nghiệm khi thật sự cần. <a class="link-strong" href="goi-kham.html">Xem các mục trong từng gói</a></p>
-</div>
-</section>
+<section class="gia" id="goi-kham"><div class="w"><h2>Gói khám, giá trọn gói</h2><p class="dan">Chưa biết nên làm xét nghiệm gì thì chọn một gói. Mỗi gói ghi rõ từng mục và tổng chi phí.</p>
+<div class="bang">{"".join(pk_rows)}</div>
+<p class="gia-le"><b>Chỉ muốn gặp bác sĩ trước?</b> Không bắt buộc mua gói. Khám lẻ {inline("[số tiền]")}, khám kèm siêu âm {html.escape(POPULAR.get("gia", ""))}. Bác sĩ chỉ cho làm thêm xét nghiệm khi thật sự cần. <a class="link-strong" href="goi-kham.html">Xem các mục trong từng gói</a></p></div></section>
 
-<section class="sec" id="hoi-dap">
-<div class="wrap faq-block">
-<div class="faq-side">
-<h2 class="h2">Những điều người bệnh hay hỏi</h2>
-<p>Chưa thấy câu của bạn? Nhắn Zalo, phòng khám trả lời riêng.</p>
-<div class="btn-row"><a class="btn btn-zalo" href="{ZALO_HREF}"{zx}>{ICON_CHAT}Hỏi qua Zalo</a></div>
-</div>
+<section class="tu-kt" id="tu-kiem-tra"><div class="w"><h2>Chưa chắc có nên đi khám?</h2><p class="dan">Trả lời vài câu hỏi bác sĩ vẫn dùng khi khám, biết ngay mình đang ở mức nào. Không cần để lại tên, câu trả lời không gửi đi đâu.</p><ul>{quizzes}</ul></div></section>
+
+<section class="hoi" id="hoi-dap"><div class="w"><div><h2>Những điều người bệnh hay hỏi</h2><p class="dan">Chưa thấy câu của bạn? Nhắn Zalo, phòng khám trả lời riêng, không cần xưng tên.</p><a class="btn btn-zalo" href="{ZALO_HREF}"{zx}>{ICON_CHAT}Hỏi qua Zalo</a></div>
 <div class="faq-list" data-accordion>
 {faq_html}
 <a class="link-strong" href="hoi-dap.html">Đọc thêm bài hỏi đáp cùng bác sĩ</a>
-</div>
-</div>
-</section>
+</div></div></section>
 
-<section class="fx">
-<div class="wrap fx-grid">
-<div>
-<h2>Bạn đã chờ đủ lâu rồi.</h2>
-<p class="lede">Chọn một khung giờ, để lại số điện thoại, phòng khám gọi lại xác nhận. Mất chừng một phút.</p>
-<div class="btn-row"><a class="btn btn-primary btn-lg" href="dat-lich.html">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-soft btn-lg" href="{ZALO_HREF}"{zx}>{ICON_CHAT}Hỏi kín qua Zalo</a></div>
-</div>
-<div class="visit">
+<section class="den"><div class="dinh"><div class="w">
+<div><h2>Tan làm rồi ghé, phòng khám vẫn sáng đèn.</h2><p class="dong-ho" aria-hidden="true">16:30</p>
+{cta}
 <dl>
 <div><dt>Địa chỉ</dt><dd>{inline("[địa chỉ]")}{LANDMARK_HTML}</dd></div>
 <div><dt>Giờ khám</dt><dd>{HOURS_LINES}</dd></div>
 <div><dt>Điện thoại và Zalo</dt><dd><a href="{TEL_HREF}">{tel_show}</a></dd></div>
 <div><dt>Giấy phép hoạt động</dt><dd>Số {inline(LICENSE)}, Sở Y tế {inline("[tỉnh/thành]")} cấp</dd></div>
 </dl>
-<a class="link-strong" href="https://www.google.com/maps/dir/?api=1&amp;destination={quote(rep("[địa chỉ]"))}" target="_blank" rel="noopener">Chỉ đường từ chỗ bạn</a>
-</div>
-</div>
-<div class="wrap fx-map">{map_iframe()}</div>
-</section>
+<p class="duong"><a class="link-strong" href="https://www.google.com/maps/dir/?api=1&amp;destination={quote(rep("[địa chỉ]"))}" target="_blank" rel="noopener">Chỉ đường từ chỗ bạn</a><a class="link-strong" href="lien-he.html">Xem bản đồ và cách nhận biết phòng khám</a></p></div>
+<div class="mat-tien">{anh("pk-ngay.webp", *(900, 1155), "Mặt tiền phòng khám ban ngày, số 128 Đường số 29")}{anh("pk-dem.webp", *(900, 1155), "Mặt tiền phòng khám buổi tối, biển đèn xanh Thận, Tiết niệu, Nam khoa", cls="dem")}</div>
+</div></div></section>
 """
-    page("index.html", rep(seo[0]), rep(seo[1]), body, body_cls="home", schema=clinic_schema())
+    page("index.html", rep(seo[0]), rep(seo[1]), body, body_cls="home", schema=clinic_schema(), them="trang-chu")
 
 
 # ---------------------------------------------------------------- gói khám
@@ -1838,20 +1776,6 @@ def quiz_pages():
     page("tu-kiem-tra/index.html", "Tự kiểm tra sức khỏe tiết niệu, nam khoa",
          "Bộ câu hỏi tự đánh giá tiểu đêm, tiểu khó (IPSS), khả năng cương (IIEF-5), xuất tinh sớm (PEDT), són tiểu (ICIQ). Ẩn danh, có kết quả ngay.",
          body, active="tu-kiem-tra")
-
-
-def quiz_band_home():
-    cards = "".join(f'<a class="quiz-card" href="tu-kiem-tra/{q["slug"]}.html"><span class="qc-scale">{q["scale"]}</span>'
-                    f'<span class="qc-name">{q["short"]}</span><span class="qc-meta">{len(q["qs"])} câu, khoảng 2 phút</span></a>'
-                    for q in QUIZZES)
-    return f"""
-<section class="sec" id="tu-kiem-tra">
-<div class="wrap">
-<div class="row-head"><h2 class="h2">Chưa chắc có nên đi khám?</h2><p>Trả lời vài câu hỏi bác sĩ vẫn dùng khi khám, biết ngay mình đang ở mức nào. Không cần để lại tên, câu trả lời không gửi đi đâu.</p></div>
-<div class="quiz-cards">{cards}</div>
-</div>
-</section>
-"""
 
 
 # ---------------------------------------------------------------- khu vực phục vụ

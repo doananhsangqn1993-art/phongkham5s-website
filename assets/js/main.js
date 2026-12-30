@@ -248,7 +248,7 @@
     var toMin = function (t) { var x = t.split(":"); return Number(x[0]) * 60 + Number(x[1]); };
     var wdT = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
     var opts = [];
-    for (var k2 = 0; k2 < 14 && opts.length < 2; k2++) {
+    for (var k2 = 0; k2 < 14 && opts.length < 3; k2++) {
       var dd = new Date(); dd.setDate(dd.getDate() + k2);
       if (closedT.indexOf(dd.getDay()) !== -1 || (SITE.closedDates || []).indexOf(iso(dd)) !== -1) continue;
       var free = slotsFor(dd).filter(function (t) { return k2 > 0 || toMin(t) > nowMin(); });
