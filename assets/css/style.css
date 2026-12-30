@@ -171,14 +171,14 @@ svg { flex-shrink: 0; }
 @media (max-width: 900px) {
   body.has-bar { padding-bottom: 76px; }
   .quickbar {
-    display: grid; grid-template-columns: 1fr 1.2fr 1.5fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: grid; grid-template-columns: 1fr 1.25fr 1fr 1.9fr; gap: 6px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line);
     box-shadow: 0 -10px 30px -18px rgba(4,26,61,.35);
   }
-  .qb { display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 7px; min-height: 52px; border-radius: var(--r-s); text-decoration: none; font-weight: 600; font-size: 15px; color: var(--navy); border: 1.5px solid var(--line); }
+  .qb { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 54px; white-space: nowrap; border-radius: var(--r-s); text-decoration: none; font-weight: 600; font-size: 13px; line-height: 1.2; color: var(--navy); border: 1.5px solid var(--line); }
   .qb-zalo { background: var(--zalo); border-color: var(--zalo); color: #fff; }
   .qb-zalo:hover { color: #fff; }
-  .qb-main { background: var(--cta); border-color: var(--cta); color: var(--navy); }
+  .qb-main { flex-direction: row; gap: 7px; font-size: 16px; background: var(--cta); border-color: var(--cta); color: var(--navy); }
 }
 /* Máy tính: nút Zalo nổi góc phải */
 .zalo-float {
@@ -299,7 +299,7 @@ tr:last-child td { border-bottom: 0; }
 .doc-role { font-size: 19px; color: var(--ink-2); }
 .doc-license { font-size: 15px; color: var(--muted); }
 .doc-head .doctor-quote { margin: 18px 0; }
-@media (max-width: 760px) { .doc-hero { grid-template-columns: 1fr; } .doc-hero .portrait { max-width: 300px; } }
+@media (max-width: 760px) { .doc-hero { grid-template-columns: 1fr; } .doc-hero .portrait { max-width: 460px; aspect-ratio: 1 / 1; margin-inline: auto; } }
 
 /* Thư viện hỏi đáp */
 .qa-wrap { padding-bottom: clamp(48px, 6vw, 72px); }
@@ -693,3 +693,32 @@ a.quiz-aside:hover { color: var(--navy); background: var(--cta-2); }
 body:not(.home) main { background: radial-gradient(620px 360px at 92% -90px, rgba(79,211,238,.42), transparent 72%), radial-gradient(460px 300px at 66% -150px, rgba(102,198,83,.3), transparent 72%), radial-gradient(520px 340px at 108% 160px, rgba(15,95,196,.2), transparent 72%) no-repeat; }
 
 .page-intro + .btn-row { margin-top: 24px; }
+
+/* Địa chỉ bấm được, mở hồ sơ phòng khám trên Google Maps */
+.dc { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.contact-list .dc, .site-footer p .dc { display: inline-block; padding: 6px 0; }
+.dc-lon { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%; min-height: 56px; padding: 9px 20px 9px 9px; border-radius: 18px; background: #fff; border: 1.5px solid #9DB9D8; color: var(--navy); text-decoration: none; line-height: 1.35; }
+.dc-lon:hover, .dc-lon:focus-visible { border-color: var(--blue); color: var(--navy); }
+.dc-lon i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--blue); color: #fff; }
+.dc-lon b { display: block; font-size: 16px; font-weight: 600; }
+.dc-lon small { display: block; font-size: 13.5px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.btn-row + .dc-lon { margin-top: 14px; }
+.menu-in .dc-lon { margin: 4px 0 18px; width: 100%; }
+.quiz-doi { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 28px; }
+
+/* Điểm lấy nét theo khuôn mặt cho từng ảnh làm việc (khung 4:3) */
+.work-grid-4 .work-fig img[src*="bs-vi-phau-2."] { object-position: 55% 0; }
+.work-grid-4 .work-fig img[src*="bs-phong-mo."] { object-position: 50% 4%; }
+.work-grid-4 .work-fig img[src*="bs-thu-thuat."] { object-position: 50% 0; }
+.work-grid-4 .work-fig img[src*="bs-vi-phau."] { object-position: 50% 12%; }
+/* Điện thoại: nút chat thu còn biểu tượng để không che ảnh và chữ */
+@media (max-width: 520px) {
+  body .pk5-btn { left: auto; right: 12px; bottom: calc(86px + env(safe-area-inset-bottom)); width: 54px; height: 54px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+}
+
+.quiz-doi .quiz-aside, .quiz-doi .quiz-aside:hover { background: var(--mist); color: var(--navy); }
+@media (max-width: 400px) {
+  .booking-page .header-actions .btn-zalo { width: 44px; padding: 0; justify-content: center; }
+  .booking-page .header-actions .btn-zalo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+.site-footer p .dc { text-decoration: underline; }

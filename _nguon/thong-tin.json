@@ -36,6 +36,9 @@
     "lat": 10.7556444,
     "lng": 106.6097791
   },
+  "_ma_dia_diem": "Mã địa điểm (place id) và tên hồ sơ trên Google Maps, dùng cho nút Chỉ đường. Đổi tên hồ sơ trên Maps thì sửa lại tên ở đây.",
+  "ma_dia_diem": "ChIJY2SxWuMvdTERsC3Zn1WxewI",
+  "ten_tren_ban_do": "Phòng khám Nam Khoa - BS Đoàn Anh Sang",
   "_lien_ket_khac": "Đường dẫn hồ sơ chính thức của phòng khám: Google Maps, Facebook, YouTube, TikTok... Giúp Google nhận ra đây là cùng một phòng khám.",
   "lien_ket_khac": [
     "https://www.google.com/maps?cid=178931591523413424",

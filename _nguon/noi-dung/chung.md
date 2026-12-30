@@ -43,7 +43,8 @@ Những vấn đề này rất hay gặp, và nhiều trường hợp cải thi�
 | Tiết niệu | Tiểu buốt, tiểu máu, sỏi thận, tiểu đêm, tiểu khó ở nam giới lớn tuổi |
 | Nam khoa | Chuyện chăn gối, bao quy đầu, mong con, mệt mỏi và giảm ham muốn khi có tuổi |
 | Niệu nữ | Són tiểu, tiểu gấp, viêm đường tiểu hay tái lại, cảm giác sa nặng vùng kín |
-| Bệnh lây qua đường tình dục | Tiểu buốt ra mủ, nốt lạ hay vết loét vùng kín, lo lắng sau một lần quan hệ không an toàn |
+| Bệnh lây truyền qua đường tình dục | Tiểu buốt ra mủ, nốt lạ hay vết loét vùng kín, lo lắng sau một lần quan hệ không an toàn |
+| Bàng quang chức năng | Tiểu gấp, tiểu nhiều lần, tiểu đêm, són tiểu, ở cả nam và nữ |
 
 ### Gói khám: biết trước sẽ làm gì, hết bao nhiêu
 
@@ -221,6 +222,54 @@ Chị được giải thích trước mỗi bước khám và có thể dừng l
 Gói liên quan: Rối loạn tiểu tiện và sàn chậu nữ
 
 Nút: Đặt lịch khám niệu nữ · Hỏi kín qua Zalo
+
+## Phân khu Bàng quang chức năng
+
+Duyệt: chờ bác sĩ
+
+Tiêu đề: **Tiểu gấp, són tiểu, bí tiểu: khi bàng quang không làm tốt việc của mình**
+
+Bàng quang có hai việc: giữ nước tiểu cho đến khi bạn sẵn sàng, rồi tống ra hết. Khi một trong hai việc này trục trặc, bạn buồn tiểu gấp khó nhịn, đi tiểu nhiều lần, dậy đêm, rỉ nước tiểu, hoặc dòng tiểu yếu, tiểu xong vẫn thấy còn.
+
+Chuyện này gặp ở cả nam và nữ, và tăng dần theo tuổi. Bác sĩ khám để loại trừ nhiễm trùng, sỏi và các bệnh khác trước, rồi mới kết luận bàng quang hoạt động ra sao.
+
+### Bàng quang tăng hoạt
+
+Cơ bàng quang co bóp sớm khi nước tiểu còn ít, gây buồn tiểu gấp, đi tiểu nhiều lần, có khi són tiểu vì không kịp. Điều trị thường bắt đầu bằng tập lại bàng quang và chỉnh giờ uống nước, kết hợp thuốc khi cần.
+
+### Són tiểu, tiểu không tự chủ
+
+Rỉ nước tiểu khi ho, cười, chạy nhảy, khi buồn tiểu quá gấp, hoặc cả hai. Hay gặp ở phụ nữ sau sinh, tiền mãn kinh và ở nam giới sau mổ tuyến tiền liệt. Tập cơ sàn chậu đúng cách giúp nhiều người cải thiện rõ.
+
+### Tiểu đêm nhiều lần
+
+Dậy đi tiểu từ hai lần mỗi đêm trở lên có thể do bàng quang chứa được ít, do cơ thể làm ra nhiều nước tiểu về đêm, hoặc do ngủ không sâu. Mỗi nhóm có cách xử lý khác nhau.
+
+### Tiểu khó, bí tiểu, bàng quang co bóp yếu
+
+Phải rặn, dòng tiểu yếu, tiểu xong vẫn thấy còn. Có thể do đường ra bị cản trở, như tuyến tiền liệt lớn, cũng có thể do cơ bàng quang co bóp yếu. Hai nguyên nhân này điều trị khác nhau nên cần khám để phân biệt.
+
+### Bàng quang thần kinh
+
+Tổn thương thần kinh sau tai biến, chấn thương cột sống, bệnh Parkinson hay tiểu đường lâu năm có thể làm bàng quang mất kiểm soát hoặc không tống hết nước tiểu. Mục tiêu theo dõi là giữ cho thận an toàn, giảm nhiễm trùng và giúp người bệnh sinh hoạt dễ hơn.
+
+### Rối loạn phối hợp bàng quang và cơ thắt
+
+Bình thường cơ thắt giãn ra khi bàng quang co bóp. Nếu cơ thắt hoặc cơ sàn chậu siết lại đúng lúc đang tiểu, dòng tiểu sẽ ngắt quãng và nước tiểu còn đọng lại.
+
+### Hội chứng đau bàng quang
+
+Đau hoặc tức vùng bụng dưới tăng lên khi bàng quang đầy, giảm sau khi tiểu, kéo dài nhiều tuần mà xét nghiệm không thấy nhiễm trùng. Bác sĩ cần loại trừ các bệnh khác trước khi kết luận.
+
+### Bác sĩ đánh giá bàng quang bằng cách nào
+
+Hỏi kỹ thói quen uống nước và đi tiểu, xem nhật ký đi tiểu ba ngày, xét nghiệm nước tiểu, siêu âm đo lượng nước tiểu còn lại và đo tốc độ dòng tiểu khi cần. Nếu cần đo thêm, bác sĩ nói rõ lý do và báo giá trước.
+
+**Cần đi cấp cứu ngay:** nếu không tiểu được, bụng dưới căng đau, hoặc sốt cao kèm tiểu buốt, hãy đến cơ sở cấp cứu gần nhất, không chờ đặt lịch.
+
+Gói liên quan: Rối loạn tiểu tiện và sàn chậu nữ · Tầm soát tuyến tiền liệt
+
+Nút: Đặt lịch khám · Hỏi kín qua Zalo
 
 ## Gói khám và tầm soát
 
@@ -518,7 +567,7 @@ Dòng phụ: Đến đúng giờ là được khám, không phải xếp hàng. 
 
 | Ô nhập | Chữ trong ô |
 | --- | --- |
-| Bạn muốn khám về | Tiết niệu · Nam khoa · Niệu nữ · Bệnh lây qua đường tình dục · Một gói khám (chọn gói) · Chưa rõ, cần tư vấn |
+| Bạn muốn khám về | Tiết niệu · Nam khoa · Niệu nữ · Bệnh lây truyền qua đường tình dục · Bàng quang chức năng · Một gói khám (chọn gói) · Chưa rõ, cần tư vấn |
 | Ngày và khung giờ | Khung giờ ngoài giờ hành chính có nhãn "Buổi tối" hoặc "Cuối tuần" |
 | Họ tên hoặc tên gọi | Có thể dùng tên gọi khác |
 | Số điện thoại | Để phòng khám gọi xác nhận |
@@ -559,11 +608,12 @@ Thông tin trên website để tham khảo, không thay cho việc khám trực 
 
 | Trang | Tiêu đề (dưới 60 ký tự) | Mô tả (dưới 155 ký tự) |
 | --- | --- | --- |
-| Trang chủ | Phòng khám Tiết niệu, Nam khoa An Lạc, Bình Tân – \[Tên phòng khám\] | Một bác sĩ, một người bệnh. Đặt theo khung giờ, có buổi tối. Gói khám giá trọn gói, hỏi kín qua Zalo. |
+| Trang chủ | Phòng khám Tiết niệu, Nam khoa An Lạc, Bình Tân – \[Tên phòng khám\] | Khám tiết niệu, nam khoa, niệu nữ, bệnh lây truyền qua đường tình dục, bàng quang chức năng. Riêng với bác sĩ, có buổi tối, giá trọn gói. |
 | Tiết niệu | Khám sỏi thận, tiểu buốt, tuyến tiền liệt tại An Lạc, Bình Tân | Tiểu buốt, tiểu đêm, sỏi thận, tiểu khó. Khám để biết đúng nguyên nhân, theo dõi sau tán sỏi, tầm soát PSA. |
 | Nam khoa | Khám nam khoa kín đáo, có buổi tối tại An Lạc, Bình Tân | Rối loạn cương, xuất tinh sớm, bao quy đầu, hiếm muộn, mãn dục nam. Khám riêng với bác sĩ chuyên khoa. |
 | Niệu nữ | Khám són tiểu, tiểu gấp ở phụ nữ tại An Lạc, Bình Tân | Són tiểu sau sinh, bàng quang tăng hoạt, viêm đường tiểu tái phát, sa tạng chậu nhẹ. Khám nhẹ nhàng, riêng tư. |
 | Gói khám | Bảng giá gói khám nam khoa, tuyến tiền liệt, sỏi thận, niệu nữ | Các gói khám ghi rõ từng mục và giá trọn gói, không bắt buộc mua. Kết quả do bác sĩ chuyên khoa đọc và giải thích. |
 | Hồ sơ bác sĩ | \[Học vị\] \[Tên bác sĩ\], bác sĩ Tiết niệu, Nam khoa | Quá trình đào tạo, công tác, thế mạnh chuyên môn và nghiên cứu của \[Tên bác sĩ\]. |
 | Hỏi đáp | Hỏi đáp tiết niệu, nam khoa, niệu nữ | Câu trả lời ngắn, dễ hiểu từ bác sĩ chuyên khoa cho những thắc mắc hay gặp về tiểu tiện và sinh lý. |
+| Bàng quang chức năng | Khám bàng quang chức năng: tiểu gấp, són tiểu ở Bình Tân | Bàng quang tăng hoạt, són tiểu, tiểu đêm, bí tiểu, bàng quang thần kinh ở nam và nữ. Nhật ký đi tiểu, siêu âm, đo dòng tiểu để tìm đúng nguyên nhân. |
 | Bệnh lây qua đường tình dục | Xét nghiệm bệnh xã hội kín đáo tại An Lạc, Bình Tân | Lậu, giang mai, sùi mào gà, chlamydia, HIV. Xét nghiệm đúng thời điểm, kết quả giữ kín, bác sĩ chuyên khoa tư vấn. |

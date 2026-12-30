@@ -154,7 +154,7 @@ Nếu có tên miền như `phongkham.vn`: vào Settings > Pages, mục **Custom
 - **Khu vực phục vụ** (`khu-vuc.html`): nội dung sửa trong `AREAS` ở `build.py`.
 - **Dữ liệu có cấu trúc** (schema.org): MedicalClinic ở trang chủ, Liên hệ và Khu vực; Physician ở trang Bác sĩ; FAQPage ở trang Hỏi đáp. Kiểm tra tại search.google.com/test/rich-results.
 - **Đồng ý xử lý dữ liệu** ở form đặt lịch và trang `chinh-sach-bao-mat.html`, theo Nghị định 13/2023/NĐ-CP.
-- **Google Analytics 4**: điền `ga4_id` (dạng G-XXXXXXXXXX) rồi chạy lại `build.py`. Website đếm các sự kiện `bam_goi`, `bam_zalo`, `bam_dat_lich`, `dat_lich_xong`, `lam_xong_tu_kiem_tra`, `gui_cau_hoi`, và không gửi tên, số điện thoại hay điểm tự kiểm tra.
+- **Google Analytics 4**: điền `ga4_id` (dạng G-XXXXXXXXXX) rồi chạy lại `build.py`. Website đếm các sự kiện `bam_goi`, `bam_zalo`, `bam_ban_do`, `bam_dat_lich`, `dat_lich_xong`, `lam_xong_tu_kiem_tra`, `gui_cau_hoi`, và không gửi tên, số điện thoại hay điểm tự kiểm tra.
 - **Google Tag Manager**: điền `gtm_id` (dạng GTM-XXXXXXX). Mỗi sự kiện ở trên cũng được đẩy vào `dataLayer`, trong GTM tạo trình kích hoạt "Sự kiện tùy chỉnh" đúng tên sự kiện. Nếu đã gắn GA4 bằng `ga4_id` thì đừng gắn thêm thẻ GA4 trong GTM, kẻo đếm đôi.
 - **Google Ads**: điền `google_ads_id` (AW-XXXXXXXXX) và `google_ads_nhan_dat_lich` (nhãn của chuyển đổi Đặt lịch). Mỗi lượt đặt lịch thành công được báo về Google Ads là một chuyển đổi.
 - **SEO địa phương**: điền `toa_do` (vĩ độ, kinh độ lấy từ Google Maps) và `lien_ket_khac` (link Google Maps, Facebook, YouTube... của phòng khám) để dữ liệu có cấu trúc đầy đủ hơn. Sitemap tự ghi ngày sửa của từng trang, lưu trong `_nguon/lastmod.json`.
@@ -178,4 +178,9 @@ Chuỗi ảnh trong `assets/img/giai-phau/` được dựng bằng Blender từ 
 - Nam: BodyParts3D © The Database Center for Life Science, CC BY 4.0 (qua gói npm `@dagno/anatomy-model`).
 - Nữ: BodyParts3D và Human Reference Atlas 3D Reference Organs (HuBMAP), chỉnh bởi [open-anatomy-3d](https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0.
 - Phần đã chỉnh: tô màu lại, làm mịn, bỏ bớt xương và mạch máu để thấy cơ quan bên trong, cắt ngắn niệu đạo nam. Ở mô hình nữ, tử cung và buồng trứng được dời lên phía trên và ra sau bàng quang, bàng quang và âm đạo được thu nhỏ cho đúng tương quan. Bác sĩ cần duyệt trước khi dùng.
-- Tên tệp: `a` là tiết niệu, `b` là niệu nữ, `c` là nam khoa và niệu đạo; đuôi `-l` là ảnh nét ở điểm dừng.
+- Hình bàng quang chức năng (`d`): mô hình nam cắt dọc ngang bàng quang; thành bàng quang được dựng dày lên, nước tiểu và cơ thắt niệu đạo là phần vẽ thêm để minh họa. Bác sĩ cần duyệt.
+- Tên tệp: `a` là tiết niệu, `b` là niệu nữ, `c` là nam khoa và niệu đạo, `d` là bàng quang chức năng; đuôi `-l` là ảnh nét ở điểm dừng; `o-*` là ảnh nhỏ trong mục 5 chuyên ngành.
+
+## Địa chỉ và bản đồ
+
+`build.py` tự gắn liên kết Google Maps vào mọi chỗ ghi địa chỉ trong thân trang (hàm `noi_dia_chi`), nên khi viết bài chỉ cần gõ địa chỉ bình thường. Nút Chỉ đường dùng `ma_dia_diem` và `ten_tren_ban_do` trong `thong-tin.json`. Lượt bấm được đếm bằng sự kiện `bam_ban_do`.
