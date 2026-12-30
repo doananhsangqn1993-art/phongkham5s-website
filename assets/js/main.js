@@ -64,6 +64,7 @@
     var h = a.getAttribute("href") || "";
     if (h.indexOf("tel:") === 0) track("bam_goi");
     else if (h.indexOf("zalo.me") !== -1) track("bam_zalo");
+    else if (h.indexOf("google.com/maps") !== -1) track("bam_ban_do");
     else if (/dat-lich\.html/.test(h)) track("bam_dat_lich");
   });
 
@@ -460,7 +461,7 @@
   var dv = params.get("dv");
   var goi = params.get("goi");
   if (goi) {
-    radios[4].checked = true;
+    radios.forEach(function (x) { if (x.value === "Một gói khám") x.checked = true; });
     form.goi.value = goi;
   } else if (dv !== null && radios[Number(dv)]) {
     radios[Number(dv)].checked = true;

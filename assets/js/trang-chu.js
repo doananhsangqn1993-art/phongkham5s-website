@@ -26,14 +26,14 @@ const co=()=>{const s=Math.min(.7,820/cv.clientWidth);cv.width=cv.clientWidth*s;
 const doc=$('.bs'),ve=(t,mot)=>{ch=0;mx+=(tx-mx)*.06;my+=(ty-my)*.06;doc.style.setProperty('--mx',mx.toFixed(3));doc.style.setProperty('--my',my.toFixed(3));gl.uniform2f(ur,cv.width,cv.height);gl.uniform2f(um,mx,-my);gl.uniform1f(ut,t/1000+20);gl.uniform1f(uh,hep()?1:0);gl.drawArrays(gl.TRIANGLES,0,3);if(hien&&!em&&!mot)ch=requestAnimationFrame(ve)};
 new IntersectionObserver(e=>{hien=e[0].isIntersecting;if(hien&&!ch)ch=requestAnimationFrame(ve)}).observe(cv);
 if(!em&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true})}else cv.style.background='#dff3fa'}
-// Hình giải phẫu 3D: ba chuỗi ảnh a (tiết niệu), b (niệu nữ), c (nam khoa, niệu đạo), vẽ lên canvas theo vị trí cuộn
+// Hình giải phẫu 3D: bốn chuỗi ảnh a (tiết niệu), c (nam khoa rồi niệu đạo), b (niệu nữ), d (bàng quang chức năng), vẽ lên canvas theo vị trí cuộn
 const H=$('.hanh'),hinh=$('.hinh'),o3=$('canvas',hinh),c3=o3.getContext('2d'),gc=$$('b',hinh),pn=$$('.khoa article'),nc=$$('.cham button'),muot=x=>x*x*(3-2*x);
-const SO={a:26,b:18,c:33},NET=['a00','a25','b17','c16','c32'],anh3={},nap=n=>{const i=new Image;i.onload=()=>{anh3[n]=i;goi()};i.src='assets/img/giai-phau/'+n+'.webp'},ten=(s,i)=>s+String(i).padStart(2,'0');
+const SO={a:26,b:18,c:33,d:18},NET=['a00','a25','c16','b17','c32','d17'],anh3={},nap=n=>{const i=new Image;i.onload=()=>{anh3[n]=i;goi()};i.src='assets/img/giai-phau/'+n+'.webp'},ten=(s,i)=>s+String(i).padStart(2,'0');
 new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();NET.forEach(n=>nap(n+'-l'));if(!em)for(const s in SO)for(let i=0;i<SO[s];i+=hep()?2:1)nap(ten(s,i))},{rootMargin:'120% 0px'}).observe(H);
 // Ảnh gần khung f nhất đã tải xong; đứng yên ở điểm dừng thì lấy ảnh nét (-l)
 const lay=(s,f)=>{const i=Math.round(f),n=ten(s,i);if(Math.abs(f-i)<.02&&anh3[n+'-l'])return anh3[n+'-l'];for(let d=0;d<SO[s];d++)for(const j of [i-d,i+d])if(anh3[ten(s,j)])return anh3[ten(s,j)];return NET.filter(x=>x[0]===s&&anh3[x+'-l']).map(x=>anh3[x+'-l'])[0]};
-let cu='';const ve3=(p,k)=>{const w=hinh.clientWidth,h=hinh.clientHeight,r=Math.min(2,devicePixelRatio||1),u=(a,d)=>em?+(p>=a+d/2):muot(kep((p-a)/d)),b=u(1.62,.2),c=u(2.62,.2);
-const L=[['a',25*u(.05,1),1-b],['b',17*u(1.62,.6),b*(1-c)],['c',16*u(2.62,.6)+16*u(3.62,.5),c]].filter(x=>x[2]>0).map(([s,f,m])=>[lay(s,f),m,f]),S=Math.max(w/900,h/800),W=900*S,G=800*S,X=(w-W)/2,Y=(h-G)/2,yen=k>=0&&L.length===1&&L[0][2]===[25,17,16,32][k];
+let cu='';const ve3=(p,k)=>{const w=hinh.clientWidth,h=hinh.clientHeight,r=Math.min(2,devicePixelRatio||1),u=(a,d)=>em?+(p>=a+d/2):muot(kep((p-a)/d)),m=[1,2,3,4].map(i=>u(i+.62,.2));
+const L=[['a',25*u(.05,1),1-m[0]],['c',16*u(1.62,.6),m[0]*(1-m[1])],['b',17*u(2.62,.6),m[1]*(1-m[2])],['c',16+16*u(3.62,.6),m[2]*(1-m[3])],['d',17*u(4.62,.75),m[3]]].filter(x=>x[2]>0).map(([s,f,m])=>[lay(s,f),m,f]),S=Math.max(w/900,h/800),W=900*S,G=800*S,X=(w-W)/2,Y=(h-G)/2,yen=k>=0&&L.length===1&&L[0][2]===[25,16,17,32,17][k];
 gc.forEach(e=>{e.classList.toggle('on',yen&&+e.dataset.k===k);e.style.left=X+W*e.dataset.x/100+'px';e.style.top=Y+G*e.dataset.y/100+'px'});
 if(L.some(x=>!x[0]))return;const kh=[w,h,...L.map(x=>x[0].src+x[1])].join();if(kh===cu)return;cu=kh;
 const cw=Math.round(w*r),chh=Math.round(h*r);if(o3.width!==cw||o3.height!==chh){o3.width=cw;o3.height=chh}
@@ -41,12 +41,12 @@ c3.setTransform(r,0,0,r,0,0);c3.clearRect(0,0,w,h);c3.imageSmoothingQuality='hig
 const pos=el=>kep(-el.getBoundingClientRect().top/(el.offsetHeight-innerHeight));
 const M=$('.mo'),den=$('.den'),nh=$('.mat-tien'),dh=$('.dong-ho'),chu=$$('[data-chu] span'),row=$('.phim-hang'),vid=$$('.phim-hang .video-card');
 const khung=()=>{dang=0;const vh=innerHeight;
-{const p=pos(H)*4.7,k=p<.72?-1:Math.min(3,Math.floor(p-.72));H.classList.toggle('b',k>=0);pn.forEach((e,j)=>{e.classList.toggle('on',j===k);e.classList.toggle('qua',j<k)});nc.forEach((e,j)=>e.classList.toggle('on',j===k));ve3(p,k)}
+{const p=pos(H)*5.7,k=p<.72?-1:Math.min(4,Math.floor(p-.72));H.classList.toggle('b',k>=0);pn.forEach((e,j)=>{e.classList.toggle('on',j===k);e.classList.toggle('qua',j<k)});nc.forEach((e,j)=>e.classList.toggle('on',j===k));ve3(p,k)}
 {const p=pos(M);M.style.setProperty('--q',muot(kep(p/.55)));M.style.setProperty('--t',kep((p-.5)/.25))}
 {const p=hep()?kep((vh*.75-nh.getBoundingClientRect().top)/(vh*.6)):pos(den),d=muot(kep((p-.12)/.6)),g=990+Math.round(kep(p/.85)*9)*30;den.style.setProperty('--d',d);dh.textContent=(g/60|0)+':'+(g%60?'30':'00')}
 {const n=chu.length;chu.forEach((e,i)=>e.classList.toggle('on',e.getBoundingClientRect().top<vh*(.82-.16*(i%7)/7)))}
 };let dang=0;const goi=()=>{if(!dang)dang=requestAnimationFrame(khung)};addEventListener('scroll',goi,{passive:true});addEventListener('resize',goi);khung();
 const cr=()=>{const c=innerWidth/2;vid.forEach(v=>{const x=v.offsetLeft-row.scrollLeft+v.offsetWidth/2;v.style.setProperty('--l',em?0:kep((x-c)/c,-1,1).toFixed(3))})};row.addEventListener('scroll',cr,{passive:true});addEventListener('resize',cr);cr();
-nc.forEach((b,i)=>b.onclick=()=>scrollTo({top:scrollY+H.getBoundingClientRect().top+(H.offsetHeight-innerHeight)*(i+1.2)/4.7,behavior:em?'auto':'smooth'}))
+nc.forEach((b,i)=>b.onclick=()=>scrollTo({top:scrollY+H.getBoundingClientRect().top+(H.offsetHeight-innerHeight)*(i+(i>3?1.5:1.42))/5.7,behavior:em?'auto':'smooth'}))
 $$('.mui button').forEach(b=>b.onclick=()=>row.scrollBy({left:b.dataset.d*284,behavior:em?'auto':'smooth'}));
 }

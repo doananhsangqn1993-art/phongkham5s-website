@@ -60,7 +60,8 @@ window.SITE = {
     "Tiết niệu",
     "Nam khoa",
     "Niệu nữ",
-    "Bệnh lây qua đường tình dục",
+    "Bệnh lây truyền qua đường tình dục",
+    "Bàng quang chức năng",
     "Một gói khám",
     "Chưa rõ, cần tư vấn"
   ]

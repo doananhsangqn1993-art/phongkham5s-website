@@ -147,7 +147,7 @@ LICENSE = CFG.get("giay_phep", "").strip() or "[số]"
 HOURS_LINES = "<br>".join(f"{inline(a)}: {inline(b)}" for a, b in HOURS)
 HOURS_TEXT = ". ".join(f"{inline(a)} {inline(b)}" for a, b in HOURS)
 
-SERVICES = ["Tiết niệu", "Nam khoa", "Niệu nữ", "Bệnh lây qua đường tình dục", "Một gói khám", "Chưa rõ, cần tư vấn"]
+SERVICES = ["Tiết niệu", "Nam khoa", "Niệu nữ", "Bệnh lây truyền qua đường tình dục", "Bàng quang chức năng", "Một gói khám", "Chưa rõ, cần tư vấn"]
 
 PHAN_KHU = {
     "tiet-nieu": dict(name="Tiết niệu", sec="Phân khu Tiết niệu tổng quát", file="tiet-nieu.md", dv=0, seo="Tiết niệu",
@@ -164,12 +164,18 @@ PHAN_KHU = {
     "nieu-nu": dict(name="Niệu nữ", sec="Phân khu Niệu nữ", file="nieu-nu.md", dv=2, seo="Niệu nữ",
                     slugs=["tieu-khong-tu-chu", "bang-quang-tang-hoat", "viem-duong-tieu-tai-phat", "sa-tang-chau",
                            "son-tieu-sau-sinh"]),
-    "benh-lay-qua-duong-tinh-duc": dict(name="Bệnh lây qua đường tình dục", sec=None,
+    "benh-lay-qua-duong-tinh-duc": dict(name="Bệnh lây truyền qua đường tình dục", sec=None,
                                         file="benh-lay-qua-duong-tinh-duc.md", dv=3,
                                         seo="Bệnh lây qua đường tình dục",
                                         slugs=["benh-lau", "giang-mai", "sui-mao-ga", "benh-xa-hoi-khac",
                                                "hat-ngoc-duong-vat", "xet-nghiem-benh-xa-hoi",
                                                "phoi-nhiem-hiv-72-gio"]),
+    # Chuyên khoa này chưa có tệp bài riêng: trang tổng quan dẫn tới các bài sẵn có ở chuyên khoa khác ("bai").
+    "bang-quang-chuc-nang": dict(name="Bàng quang chức năng", sec="Phân khu Bàng quang chức năng", file=None, dv=4,
+                                 seo="Bàng quang chức năng", slugs=[], draft=True,
+                                 bai=["nieu-nu/bang-quang-tang-hoat", "tiet-nieu/tieu-dem", "nieu-nu/tieu-khong-tu-chu",
+                                      "nieu-nu/son-tieu-sau-sinh", "tiet-nieu/son-tieu-sau-mo-tuyen-tien-liet",
+                                      "tiet-nieu/phi-dai-tuyen-tien-liet"], quiz=["son-tieu", "tuyen-tien-liet"]),
 }
 
 PACKAGES = [  # (mã gói, từ khóa nhận diện trong câu "Gói liên quan"). Thứ tự quan trọng: cụ thể trước.
@@ -374,6 +380,48 @@ def gtm_body():
             'style="display:none;visibility:hidden"></iframe></noscript>\n')
 
 
+MAPS_URL = next((u for u in CFG.get("lien_ket_khac", []) if "google.com/maps" in u),
+                "https://www.google.com/maps/search/?api=1&query=" + quote(rep("[địa chỉ]")))
+ICON_PIN = _svg('<path d="M12 21.5s7-6.4 7-11.8a7 7 0 1 0-14 0c0 5.4 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.5"/>')
+
+
+def chi_duong(origin=""):
+    """Mở Google Maps chỉ đường tới đúng hồ sơ phòng khám (ma_dia_diem trong thong-tin.json), không chỉ tìm theo địa chỉ."""
+    pid = CFG.get("ma_dia_diem", "").strip()
+    u = "https://www.google.com/maps/dir/?api=1&destination=" + quote(CFG.get("ten_tren_ban_do", "") if pid else rep("[địa chỉ]"))
+    if pid:
+        u += "&destination_place_id=" + pid
+    if origin:
+        u += "&origin=" + quote(origin + ", TP Hồ Chí Minh")
+    return html.escape(u)
+
+
+DIA_CHI_RE = re.compile("(?:" + re.escape(html.escape(rep("[địa chỉ]"), quote=False)) +
+                        r"|(?:số )?128 đường (?:số )?29(?:, phường An Lạc)?)", re.I)
+
+
+def noi_dia_chi(doc):
+    """Mọi chỗ ghi địa chỉ trong thân trang đều bấm được, mở hồ sơ phòng khám trên Google Maps.
+    Bỏ qua chữ đã nằm trong liên kết, nút, tiêu đề gập và mã lệnh."""
+    dau, than = doc.split("<body", 1)
+    out, giu = [], 0
+    for x in re.split(r"(<[^>]+>)", than):
+        if x.startswith("<"):
+            m = re.match(r"<(/?)(a|button|summary|script|option|h1)\b", x)
+            if m:
+                giu += -1 if m.group(1) else 1
+        elif not giu:
+            x = DIA_CHI_RE.sub(lambda m: f'<a class="dc" href="{html.escape(MAPS_URL)}"{NEWTAB} title="Mở Google Maps">{m.group(0)}</a>', x)
+        out.append(x)
+    return dau + "<body" + "".join(out)
+
+
+def dong_dia_chi(cls=""):
+    """Khối địa chỉ lớn, dễ bấm: cả khối mở hồ sơ trên Google Maps."""
+    return (f'<a class="dc-lon {cls}" href="{html.escape(MAPS_URL)}"{NEWTAB}><i>{ICON_PIN}</i><span><b>{html.escape(rep("[địa chỉ]"))}</b>'
+            f'<small>Cách đường Tên Lửa 50m. Bấm để mở Google Maps</small></span></a>')
+
+
 def home_href(r):
     """Đường dẫn về trang chủ, trỏ thẳng vào thư mục gốc cho khớp với canonical."""
     if r.startswith("http"):
@@ -433,6 +481,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None,
     if bar:
         bottom = (f'<nav class="quickbar" aria-label="Liên hệ nhanh">'
                   f'<a class="qb" href="{TEL_HREF}">{ICON_PHONE}Gọi</a>'
+                  f'<a class="qb" href="{chi_duong()}"{NEWTAB}>{ICON_PIN}Chỉ đường</a>'
                   f'<a class="qb qb-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Zalo</a>'
                   f'<a class="qb qb-main" href="{r}dat-lich.html{dv_query(path)}">{ICON_CAL}Đặt lịch</a></nav>')
     bottom += (f'<a class="zalo-float" href="{ZALO_HREF}"{NEWTAB} aria-label="Nhắn Zalo chính thức của phòng khám">'
@@ -485,6 +534,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None,
 <div class="menu-sheet" id="menu" hidden>
 <div class="wrap menu-in">
 <div class="menu-cta"><a class="btn btn-primary btn-lg" href="{r}dat-lich.html">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-soft" href="{TEL_HREF}">{ICON_PHONE}Gọi {html.escape(TEL_SHOW)}</a></div>
+{dong_dia_chi()}
 <p class="menu-label">Chuyên khoa</p>
 <div class="menu-links">{menu_pk}</div>
 <div class="menu-links">{"".join(f'<a href="{h}">{t}</a>' for t, h, k in nav[1:])}</div>
@@ -499,11 +549,11 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None,
 <div class="f-col f-main">
 <img class="f-logo" src="{r}assets/img/logo.jpg" width="120" height="120" alt="Logo {html.escape(CLINIC)}" loading="lazy">
 <p class="f-name">{inline("[Tên phòng khám]")}</p>
-<p>{inline("[Địa chỉ]")}.{f" {html.escape(LANDMARK)}" if LANDMARK else ""}</p>
+<p>{inline("[Địa chỉ]")}{f"<br>{html.escape(LANDMARK)}" if LANDMARK else ""}</p>
 <p>{HOURS_TEXT}.</p>
 <p>Điện thoại và Zalo: <a href="{TEL_HREF}">{inline(TEL_SHOW)}</a></p>
 {f"<p>Fanpage: {FB_LINK}</p>" if FB_LINK else ""}
-<div class="f-contact"><a class="btn btn-primary btn-sm" href="{r}dat-lich.html">Đặt lịch khám</a><a class="btn btn-zalo btn-sm" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Nhắn Zalo</a></div>
+<div class="f-contact"><a class="btn btn-primary btn-sm" href="{r}dat-lich.html">Đặt lịch khám</a><a class="btn btn-zalo btn-sm" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Nhắn Zalo</a><a class="btn btn-soft btn-sm" href="{chi_duong()}"{NEWTAB}>{ICON_PIN}Chỉ đường</a></div>
 </div>
 <div class="f-col">
 <p class="f-head">Chuyên khoa</p>
@@ -526,7 +576,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None,
 </body>
 </html>
 """
-    doc = use_webp(doc)
+    doc = noi_dia_chi(use_webp(doc))
     out = ROOT / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(re.sub(r"\n{3,}", "\n\n", doc), encoding="utf-8")
@@ -667,9 +717,6 @@ QUICK = {
     "benh-lay-qua-duong-tinh-duc/benh-lau": ("Khám " + CFG["thay_the"]["[số tiền]"],
                                              "Xét nghiệm lậu cơ bản 400.000đ, chuyên sâu 1.000.000đ. Bạn đồng ý mới làm", "Đặt lịch khám kín"),
 }
-MAPS_URL = next((u for u in CFG.get("lien_ket_khac", []) if "google.com/maps" in u), "")
-
-
 def quick_box(key, a, r, dv):
     q = QUICK.get(f"{key}/{a['slug']}")
     if not q:
@@ -698,7 +745,7 @@ def article_pages(md, key, info, overview):
             f'<li><a href="{o["slug"]}.html">{inline(o["name"])}</a></li>' for o in arts if o is not a)
         aside = (f'<div class="aside-card"><p class="aside-title">Muốn bác sĩ xem trực tiếp?</p>'
                  f'<p class="aside-text">Chọn một khung giờ, phòng khám gọi lại xác nhận. Bạn có thể đặt bằng tên gọi khác.</p>'
-                 f'{buttons(a["btns"] or ["Đặt lịch khám"], r, info["dv"])}</div>')
+                 f'{buttons(a["btns"] or ["Đặt lịch khám"], r, info["dv"])}{dong_dia_chi()}</div>')
         if a["pkg"]:
             aside += pkg_card(a["pkg"], r)
         qz = QUIZ_FOR_ARTICLE.get(f"{key}/{a['slug']}")
@@ -743,11 +790,11 @@ def overview_page(key, info, chung, arts):
     r = "../"
     if info["sec"]:
         sec = section(chung, info["sec"])
-        bl = blocks(sec)
+        bl = [b for b in blocks(sec) if not b.startswith("Duyệt:")]
         h1 = clean(bl[0].split(":", 1)[1]).strip().strip("*")
         rest = bl[1:]
     else:
-        h1 = "Khám và xét nghiệm bệnh lây qua đường tình dục, kín đáo và đúng thời điểm"
+        h1 = "Khám và xét nghiệm bệnh lây truyền qua đường tình dục, kín đáo và đúng thời điểm"
         rest = [
             "Tiểu buốt ra mủ, nốt lạ hay vết loét vùng kín, hoặc chỉ là nỗi lo sau một lần quan hệ không an toàn. Nhiều bệnh lây qua đường tình dục không gây triệu chứng trong thời gian dài, chỉ xét nghiệm mới phát hiện.",
             "Bạn không cần kể hết ngay từ đầu. Bác sĩ hỏi từng câu, xét nghiệm đúng thời điểm, giải thích kết quả và hướng dẫn cả việc báo cho bạn tình khi cần.",
@@ -774,7 +821,7 @@ def overview_page(key, info, chung, arts):
     grp_html = "".join(
         f'<div class="topic"><h2 class="h3">{inline(t)}</h2>{render(BR2.join(body))}</div>' for t, body in groups)
     cards = "".join(
-        f'<a class="art-card" href="{a["slug"]}.html"><span class="art-name">{inline(a["name"])}</span>'
+        f'<a class="art-card" href="{a.get("url") or a["slug"] + ".html"}"><span class="art-name">{inline(a["name"])}</span>'
         f'<span class="art-deck">{inline(a["headline"])}</span><span class="art-more">Đọc bài</span></a>'
         for a in arts)
     urgent_html = f'<div class="urgent">{render(urgent)}</div>' if urgent else ""
@@ -784,6 +831,8 @@ def overview_page(key, info, chung, arts):
             f'<a class="pkg-chip" href="{r}goi-kham.html#{pkg_id(p)}">{inline(p)}<span>{inline(price(pkg_id(p)))}</span></a>'
             for p in pkgs)
         pk_html = f'<div class="pkg-chips"><p class="pkg-label">Gói khám liên quan</p>{links}</div>'
+    quiz_html = ('<div class="quiz-doi">' + "".join(quiz_aside(q, r) for q in info["quiz"]) + "</div>") if info.get("quiz") else ""
+    note = '<p class="review-note">Nội dung để tham khảo, không thay cho việc khám trực tiếp.</p>' if info.get("draft") else ""
     seo = SEO.get(info["seo"], (f"{info['name']}", ""))
     body = f"""
 <section class="wrap pk-hero pk-{key}">
@@ -797,7 +846,7 @@ def overview_page(key, info, chung, arts):
 <div class="art-grid">{cards}</div>
 </section>
 {f'<section class="wrap pk-topics"><div class="topic-grid">{grp_html}</div></section>' if grp_html else ""}
-<section class="wrap pk-foot">{urgent_html}{pk_html}</section>
+<section class="wrap pk-foot">{urgent_html}{pk_html}{quiz_html}{note}</section>
 """
     page(f"{key}/index.html", rep(seo[0]), rep(seo[1]) or first_sentences(" ".join(intro)), body,
          active="chuyen-khoa")
@@ -865,21 +914,29 @@ def home(chung):
 
     # Hành trình dọc hệ tiết niệu. Thứ tự phải khớp với các điểm dừng K trong assets/js/trang-chu.js
     areas = [
-        ("tiet-nieu", "Tiết niệu", "Thận và niệu quản", "Tiểu buốt, tiểu máu, sỏi thận, tiểu khó ở nam giới lớn tuổi", ["Tiểu buốt", "Tiểu đêm", "Sỏi thận", "Tuyến tiền liệt"]),
-        ("nieu-nu", "Niệu nữ", "Bàng quang và sàn chậu", "Són tiểu, tiểu gấp, viêm đường tiểu hay tái lại, sa nặng vùng kín", ["Són tiểu", "Tiểu gấp", "Sa tạng chậu", "Viêm tái phát"]),
-        ("nam-khoa", "Nam khoa", "Tuyến tiền liệt", "Chuyện chăn gối, bao quy đầu, mong con, giảm ham muốn khi có tuổi", ["Rối loạn cương", "Xuất tinh sớm", "Hiếm muộn", "Bao quy đầu"]),
-        ("benh-lay-qua-duong-tinh-duc", "Bệnh lây qua đường tình dục", "Niệu đạo", "Tiểu ra mủ, nốt lạ, vết loét, lo lắng sau quan hệ không an toàn", ["Lậu", "Giang mai", "Sùi mào gà", "Xét nghiệm kín"]),
+        ("tiet-nieu", "Thận và niệu quản", "Tiểu buốt, tiểu máu, sỏi thận, tuyến tiền liệt ở nam giới lớn tuổi", ["Tiểu buốt", "Sỏi thận", "Tiểu ra máu", "Tuyến tiền liệt"], "a25"),
+        ("nam-khoa", "Tuyến tiền liệt", "Chuyện chăn gối, bao quy đầu, mong con, giảm ham muốn khi có tuổi", ["Rối loạn cương", "Xuất tinh sớm", "Hiếm muộn", "Bao quy đầu"], "c16"),
+        ("nieu-nu", "Bàng quang và sàn chậu", "Són tiểu sau sinh, viêm đường tiểu hay tái lại, sa nặng vùng kín", ["Són tiểu", "Sau sinh", "Sa tạng chậu", "Viêm tái phát"], "b17"),
+        ("benh-lay-qua-duong-tinh-duc", "Niệu đạo", "Tiểu ra mủ, nốt lạ, vết loét, lo lắng sau quan hệ không an toàn", ["Lậu", "Giang mai", "Sùi mào gà", "Xét nghiệm kín"], "c32"),
+        ("bang-quang-chuc-nang", "Cơ bàng quang và cơ thắt", "Tiểu gấp, tiểu đêm, són tiểu, tiểu khó, ở cả nam và nữ", ["Bàng quang tăng hoạt", "Són tiểu", "Bí tiểu", "Bàng quang thần kinh"], "d17"),
     ]
+    areas = [(k, PHAN_KHU[k]["name"], *x) for k, *x in areas]
+    assert [k for k, *_ in areas] == list(PHAN_KHU)
+    ten = [n if i == 0 else n[0].lower() + n[1:] for i, (_, n, *_) in enumerate(areas)]
+    ten5 = ", ".join(ten[:-1]) + " và " + ten[-1]
+    nam5 = "".join(f'<li><a href="{k}/"><img src="assets/img/giai-phau/o-{h}.webp" width="480" height="400" alt="" loading="lazy"><b>{n}</b><span>{t}</span></a></li>'
+                   for k, n, _, t, _, h in areas)
     areas_html = "".join(
         f'<article><p class="vi-tri">{v}</p><h3>{n}</h3><p>{t}</p><ul>{"".join(f"<li>{x}</li>" for x in tags)}</ul>'
-        f'<a class="btn btn-soft" href="{k}/">Xem {n[0].lower() + n[1:]}</a></article>' for k, n, v, t, tags in areas)
+        f'<a class="btn btn-soft" href="{k}/">Xem {n[0].lower() + n[1:]}</a></article>' for k, n, v, t, tags, _ in areas)
     dots = "".join(f'<button type="button" aria-label="{n}"></button>' for _, n, *_ in areas)
-    # Ghi chú trên hình 3D: điểm dừng (0 đến 3), tên, vị trí trên hình tính theo phần trăm, "t" là chữ nằm bên trái
+    # Ghi chú trên hình 3D: điểm dừng (0 đến 4), tên, vị trí trên hình tính theo phần trăm, "t" là chữ nằm bên trái
     marks = [
         (0, "Thận", 58.8, 40, ""), (0, "Niệu quản", 34.8, 73, ""),
-        (1, "Tử cung", 51, 41, ""), (1, "Bàng quang", 40, 54, "t"), (1, "Cơ sàn chậu", 60, 67, "t"),
-        (2, "Bàng quang", 52, 41, "t"), (2, "Tuyến tiền liệt", 58, 57, ""),
+        (1, "Bàng quang", 52, 41, "t"), (1, "Tuyến tiền liệt", 58, 57, ""),
+        (2, "Tử cung", 51, 41, ""), (2, "Bàng quang", 40, 54, "t"), (2, "Cơ sàn chậu", 60, 67, "t"),
         (3, "Tuyến tiền liệt", 62, 50, ""), (3, "Niệu đạo", 44, 63, "t"),
+(4, "Cơ bàng quang", 50, 26, ""), (4, "Cơ thắt niệu đạo", 54.5, 80, ""), (4, "Cơ sàn chậu", 64, 66, ""),
     ]
     marks_html = "".join(f'<b class="{c}" data-k="{k}" data-x="{x}" data-y="{y}">{n}</b>' for k, n, x, y, c in marks)
 
@@ -936,8 +993,9 @@ def home(chung):
 <div class="w">
 <div class="dau-chu">
 <h1><span><i>Khó nói không</i></span> <span><i>có nghĩa là phải</i></span> <span><i>chịu đựng.</i></span></h1>
-<p>Phòng khám chuyên Tiết niệu, Nam khoa và Niệu nữ tại phường An Lạc (Bình Tân cũ), TP.HCM. Mỗi lượt khám chỉ có bác sĩ và bạn trong phòng. Đặt theo khung giờ, đến là được khám.</p>
+<p>Phòng khám chuyên {ten5} tại phường An Lạc (Bình Tân cũ), TP.HCM. Mỗi lượt khám chỉ có bác sĩ và bạn trong phòng.</p>
 {cta}
+{dong_dia_chi()}
 </div>
 <div class="bs">{anh("bs-khoanh-tay.webp", *(840, 1255), f"{rep('[Học vị] [Tên bác sĩ]')}, {rep('[Tên phòng khám]')}", lazy=False)}
 <div class="nhan n1"><b>{doc_name}</b>Phó Trưởng khoa Ngoại Tiết niệu, Bệnh viện Nguyễn Trãi</div>
@@ -955,13 +1013,15 @@ def home(chung):
 </aside>
 </div>
 
+<section class="nam5" id="chuyen-khoa"><div class="w"><h2>5 chuyên ngành chính</h2><ul>{nam5}</ul></div></section>
+
 <section class="cau"><div class="w">
 <p class="cau-lon" data-chu>{" ".join(f"<span>{x}</span>" for x in statement.split())}</p>
 <ul>{pr_html}</ul>
 </div></section>
 
-<section class="hanh" id="chuyen-khoa"><div class="dinh">
-<div class="hinh" role="img" aria-label="Hình giải phẫu 3D hệ tiết niệu: thận, niệu quản, bàng quang, tử cung, sàn chậu, tuyến tiền liệt, niệu đạo"><img src="assets/img/giai-phau/a00-l.webp" width="1575" height="1400" alt="" loading="lazy"><canvas></canvas>{marks_html}</div>
+<section class="hanh" id="hanh-trinh"><div class="dinh">
+<div class="hinh" role="img" aria-label="Hình giải phẫu 3D hệ tiết niệu: thận, niệu quản, bàng quang, tử cung, sàn chậu, tuyến tiền liệt, niệu đạo, bàng quang cắt dọc thấy bên trong"><img src="assets/img/giai-phau/a00-l.webp" width="1575" height="1400" alt="" loading="lazy"><canvas></canvas>{marks_html}</div>
 <small class="nguon">Hình 3D minh họa. <a href="#nguon-hinh">Nguồn hình</a></small>
 <div class="w">
 <div class="mo-dau"><h2>Bạn đang gặp chuyện gì?</h2><p>Những vấn đề này rất hay gặp và nhiều trường hợp cải thiện được, nhất là khi khám sớm. Cuộn xuống để đi dọc hệ tiết niệu, dừng ở chỗ giống bạn nhất.</p></div>
@@ -1006,7 +1066,7 @@ def home(chung):
 <div><dt>Điện thoại và Zalo</dt><dd><a href="{TEL_HREF}">{tel_show}</a></dd></div>
 <div><dt>Giấy phép hoạt động</dt><dd>Số {inline(LICENSE)}, Sở Y tế {inline("[tỉnh/thành]")} cấp</dd></div>
 </dl>
-<p class="duong"><a class="link-strong" href="https://www.google.com/maps/dir/?api=1&amp;destination={quote(rep("[địa chỉ]"))}" target="_blank" rel="noopener">Chỉ đường từ chỗ bạn</a><a class="link-strong" href="lien-he.html">Xem bản đồ và cách nhận biết phòng khám</a></p></div>
+<p class="duong"><a class="link-strong" href="{chi_duong()}"{NEWTAB}>Chỉ đường từ chỗ bạn</a><a class="link-strong" href="lien-he.html">Xem bản đồ và cách nhận biết phòng khám</a></p></div>
 <div class="mat-tien">{anh("pk-ngay.webp", *(900, 1155), "Mặt tiền phòng khám ban ngày, số 128 Đường số 29")}{anh("pk-dem.webp", *(900, 1155), "Mặt tiền phòng khám buổi tối, biển đèn xanh Thận, Tiết niệu, Nam khoa", cls="dem")}</div>
 </div></div></section>
 <p class="w nguon-hinh" id="nguon-hinh">Hình giải phẫu 3D: BodyParts3D © The Database Center for Life Science; Human Reference Atlas 3D Reference Organs, HuBMAP; mô hình nữ chỉnh bởi <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>. Giấy phép <a href="https://creativecommons.org/licenses/by/4.0/deed.vi" target="_blank" rel="noopener">CC BY 4.0</a>. Phòng khám đã dựng lại màu, ánh sáng và lược bớt chi tiết để dễ nhìn.</p>
@@ -1122,7 +1182,7 @@ def bac_si(chung):
 
 # ---------------------------------------------------------------- hỏi đáp
 
-QA_GROUP = {1: "tiet-nieu", 2: "nieu-nu", 3: "tiet-nieu", 4: "benh-lay-qua-duong-tinh-duc",
+QA_GROUP = {1: "bang-quang-chuc-nang", 2: "nieu-nu", 3: "tiet-nieu", 4: "benh-lay-qua-duong-tinh-duc",
             5: "benh-lay-qua-duong-tinh-duc", 6: "benh-lay-qua-duong-tinh-duc", 7: "benh-lay-qua-duong-tinh-duc",
             8: "benh-lay-qua-duong-tinh-duc"}
 
@@ -1182,7 +1242,6 @@ def hoi_dap(chung):
 def lien_he(chung):
     iframe = CFG.get("ban_do_iframe", "").strip()
     addr = rep("[địa chỉ]")
-    maps = "https://www.google.com/maps/search/?api=1&query=" + re.sub(r"\s+", "+", addr)
     if not iframe:
         iframe = map_iframe()
     map_html = f'<div class="map">{iframe}</div>'
@@ -1197,7 +1256,7 @@ def lien_he(chung):
 <div><dt>Zalo chính thức</dt><dd><a href="{ZALO_HREF}"{NEWTAB}>Nhắn Zalo phòng khám</a></dd></div>
 {f"<div><dt>Fanpage Facebook</dt><dd>{FB_LINK}</dd></div>" if FB_LINK else ""}
 </dl>
-<div class="btn-row"><a class="btn btn-primary" href="{html.escape(maps)}" target="_blank" rel="noopener">Chỉ đường</a><a class="btn btn-soft" href="{TEL_HREF}">Gọi ngay</a></div>
+<div class="btn-row"><a class="btn btn-primary" href="{chi_duong()}"{NEWTAB}>{ICON_PIN}Chỉ đường</a><a class="btn btn-soft" href="{html.escape(MAPS_URL)}"{NEWTAB}>Mở Google Maps</a><a class="btn btn-soft" href="{TEL_HREF}">Gọi ngay</a></div>
 <p class="muted">Ở Bình Tân, Quận 6, Quận 8 hay Bình Chánh? <a class="link-strong" href="khu-vuc.html">Xem khu vực phục vụ</a></p>
 <p class="note">Tư vấn qua Zalo để hướng dẫn bạn đi khám đúng chuyên khoa. Bác sĩ không chẩn đoán hay kê đơn qua tin nhắn. Nếu bạn đang đau dữ dội, sốt cao hoặc không tiểu được, hãy đến cấp cứu ngay.</p>
 </div>
@@ -1226,7 +1285,7 @@ def dat_lich():
 <h1 class="display-2">Giữ một khung giờ</h1>
 <p class="muted">Đến đúng giờ là được khám, không phải xếp hàng. Có khung giờ buổi tối và cuối tuần.</p>
 <div class="booking-alt"><p>Muốn hỏi trước khi đặt, hoặc thích nói chuyện trực tiếp?</p>
-<div class="btn-row"><a class="btn btn-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Nhắn Zalo</a><a class="btn btn-soft" href="{TEL_HREF}">{ICON_PHONE}Gọi {html.escape(TEL_SHOW)}</a></div></div>
+<div class="btn-row"><a class="btn btn-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Nhắn Zalo</a><a class="btn btn-soft" href="{TEL_HREF}">{ICON_PHONE}Gọi {html.escape(TEL_SHOW)}</a></div>{dong_dia_chi()}</div>
 </div>
 <form class="booking-card" id="booking" novalidate>
 <div class="b-step" id="b-form">
@@ -1253,7 +1312,7 @@ def dat_lich():
 <p class="err" id="err-phone" hidden>Nhập số điện thoại để phòng khám gọi xác nhận.</p>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="b-check"><input type="checkbox" name="tin_nhan_kin" value="co" checked>Tin nhắn xác nhận không ghi tên bệnh hay dịch vụ</label>
-<label class="b-check"><input type="checkbox" name="dong_y" value="co" required>Tôi đồng ý để phòng khám dùng tên gọi và số điện thoại này để liên hệ về lịch khám. <a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a></label>
+<label class="b-check"><input type="checkbox" name="dong_y" value="co" required><span>Tôi đồng ý để phòng khám dùng tên gọi và số điện thoại này để liên hệ về lịch khám. <a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a></span></label>
 <p class="err" id="err-consent" hidden>Bạn đánh dấu đồng ý để phòng khám được gọi xác nhận lịch.</p>
 </fieldset>
 <div class="b-foot">
@@ -1359,7 +1418,7 @@ def clinic_schema():
         "medicalSpecialty": ["Urologic"],
         "availableService": [{"@type": "MedicalProcedure", "name": v["name"]} for v in PHAN_KHU.values()],
         "currenciesAccepted": "VND",
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=" + re.sub(r"\s+", "+", rep("[địa chỉ]")),
+        "hasMap": MAPS_URL,
     }
     if prices:
         o["priceRange"] = f"{lo:,}đ – {prices[-1]:,}đ".replace(",", ".")
@@ -1803,7 +1862,7 @@ AREAS = [
 
 def khu_vuc():
     addr = rep("[địa chỉ]")
-    dirs = "https://www.google.com/maps/dir/?api=1&destination=" + quote(addr)
+    dirs = chi_duong()
     secs = "".join(f'<div class="area"><h2 class="h3">{html.escape(n)}</h2><p class="area-sub">{html.escape(s)}</p><p>{html.escape(t)}</p></div>'
                    for n, s, t in AREAS)
     names = ", ".join(n for n, _, _ in AREAS if "công nghiệp" not in n)
@@ -1813,7 +1872,7 @@ def khu_vuc():
 <section class="wrap page-hero">
 <h1 class="display-2">Khám tiết niệu, nam khoa gần Bình Tân</h1>
 <p class="page-intro">{CLINIC} ở {html.escape(addr)}, {html.escape(LANDMARK[0].lower() + LANDMARK[1:]) if LANDMARK else ""} Gần cho người ở {names}. Khám buổi tối đến 21 giờ và cả ngày cuối tuần.</p>
-<div class="btn-row"><a class="btn btn-primary" href="dat-lich.html">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-soft" href="{html.escape(dirs)}" target="_blank" rel="noopener">Chỉ đường từ chỗ bạn</a></div>
+<div class="btn-row"><a class="btn btn-primary" href="dat-lich.html">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-soft" href="{dirs}"{NEWTAB}>{ICON_PIN}Chỉ đường từ chỗ bạn</a></div>
 </section>
 <section class="wrap work facade" style="margin-top:0">{photo_grid("", FACADE_PHOTOS, "facade-grid")}</section>
 <section class="wrap areas">{secs}</section>
@@ -1866,8 +1925,7 @@ def area_pages():
     r = "../"
     for a in AREA_PAGES:
         origin = a["ten_ngan"] if a["loai"] == "khu-vuc" else ""
-        dirs = "https://www.google.com/maps/dir/?api=1&destination=" + quote(addr) + (
-            "&origin=" + quote(origin + ", TP Hồ Chí Minh") if origin else "")
+        dirs = chi_duong(origin)
         why = "".join(f"<li>{inline(x)}</li>" for x in a["ly_do"])
         faq = "".join(f'<details class="faq"><summary>{html.escape(q)}</summary><p>{inline(t)}</p></details>'
                       for q, t in a["hoi_dap"])
@@ -1883,7 +1941,7 @@ def area_pages():
 <section class="wrap page-hero">
 <h1 class="display-2">{html.escape(a["h1"])}</h1>
 <p class="page-intro">{inline(a["intro"])}</p>
-<div class="btn-row"><a class="btn btn-primary" href="{r}dat-lich.html{dv_query("khu-vuc/" + a["slug"] + ".html")}">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Hỏi kín qua Zalo</a><a class="btn btn-soft" href="{html.escape(dirs)}" target="_blank" rel="noopener">Chỉ đường</a></div>
+<div class="btn-row"><a class="btn btn-primary" href="{r}dat-lich.html{dv_query("khu-vuc/" + a["slug"] + ".html")}">{ICON_CAL}Đặt lịch khám</a><a class="btn btn-zalo" href="{ZALO_HREF}"{NEWTAB}>{ICON_CHAT}Hỏi kín qua Zalo</a><a class="btn btn-soft" href="{dirs}"{NEWTAB}>{ICON_PIN}Chỉ đường</a></div>
 </section>
 <section class="wrap block area-facts">
 <dl class="contact-list">
@@ -1983,9 +2041,14 @@ def bao_mat():
 def main():
     chung = "\n" + (ND / "chung.md").read_text(encoding="utf-8")
     seo_table(chung)
+    bai = {}
     for key, info in PHAN_KHU.items():
+        if not info["file"]:
+            overview_page(key, info, chung, [{**bai[b], "url": f"../{b}.html"} for b in info["bai"]])
+            continue
         md = (ND / info["file"]).read_text(encoding="utf-8")
         arts = article_pages(md, key, info, chung)
+        bai.update({f"{key}/{a['slug']}": a for a in arts})
         overview_page(key, info, chung, arts)
     home(chung)
     goi_kham(chung)
