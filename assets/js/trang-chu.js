@@ -47,6 +47,6 @@ const khung=()=>{dang=0;const vh=innerHeight;
 {const n=chu.length;chu.forEach((e,i)=>e.classList.toggle('on',e.getBoundingClientRect().top<vh*(.82-.16*(i%7)/7)))}
 };let dang=0;const goi=()=>{if(!dang)dang=requestAnimationFrame(khung)};addEventListener('scroll',goi,{passive:true});addEventListener('resize',goi);khung();
 const cr=()=>{const c=innerWidth/2;vid.forEach(v=>{const x=v.offsetLeft-row.scrollLeft+v.offsetWidth/2;v.style.setProperty('--l',em?0:kep((x-c)/c,-1,1).toFixed(3))})};row.addEventListener('scroll',cr,{passive:true});addEventListener('resize',cr);cr();
-nc.forEach((b,i)=>b.onclick=()=>scrollTo({top:scrollY+H.getBoundingClientRect().top+(H.offsetHeight-innerHeight)*(i+(i>3?1.5:1.2))/5.7,behavior:em?'auto':'smooth'}))
+nc.forEach((b,i)=>b.onclick=()=>scrollTo({top:scrollY+H.getBoundingClientRect().top+(H.offsetHeight-innerHeight)*(i+(i>3?1.5:1.42))/5.7,behavior:em?'auto':'smooth'}))
 $$('.mui button').forEach(b=>b.onclick=()=>row.scrollBy({left:b.dataset.d*284,behavior:em?'auto':'smooth'}));
 }

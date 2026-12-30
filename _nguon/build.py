@@ -936,7 +936,7 @@ def home(chung):
         (1, "Bàng quang", 52, 41, "t"), (1, "Tuyến tiền liệt", 58, 57, ""),
         (2, "Tử cung", 51, 41, ""), (2, "Bàng quang", 40, 54, "t"), (2, "Cơ sàn chậu", 60, 67, "t"),
         (3, "Tuyến tiền liệt", 62, 50, ""), (3, "Niệu đạo", 44, 63, "t"),
-(4, "Cơ bàng quang", 70, 48, ""), (4, "Cơ thắt niệu đạo", 54.5, 80, ""), (4, "Cơ sàn chậu", 64, 66, ""),
+(4, "Cơ bàng quang", 50, 26, ""), (4, "Cơ thắt niệu đạo", 54.5, 80, ""), (4, "Cơ sàn chậu", 64, 66, ""),
     ]
     marks_html = "".join(f'<b class="{c}" data-k="{k}" data-x="{x}" data-y="{y}">{n}</b>' for k, n, x, y, c in marks)
 
