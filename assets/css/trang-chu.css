@@ -89,6 +89,80 @@
 .cham button { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
 .cham button::before { content: ""; width: 10px; height: 10px; border-radius: 9px; background: #8FAACB; transition: height .3s, background .3s; }
 .cham .on::before { height: 32px; background: var(--blue); }
+
+/* Ảnh phòng mổ mở rộng dần */
+.home main .mo { position: relative; padding: 0; height: 230vh; }
+.home .mo .dinh > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 62%; clip-path: inset(calc((1 - var(--q,1)) * 22%) calc((1 - var(--q,1)) * 30%) round calc((1 - var(--q,1)) * 44px)); transform: scale(calc(1.18 - var(--q,1) * .18)); }
+.mo .dinh::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(4,26,61,.92) 72%); opacity: var(--t,1); }
+.mo .w { position: absolute; inset: auto 0 0; z-index: 2; color: #fff; padding-bottom: 96px; opacity: var(--t,1); transform: translateY(calc((1 - var(--t,1)) * 50px)); display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: end; }
+.mo-ghi { margin-top: 14px; font-size: 15px; }
+.mo-hs li { padding: 9px 0; border-top: 1px solid rgba(255,255,255,.35); font-size: 16px; line-height: 1.5; }
+.mo-hs .btn { margin-top: 14px; }
+.mo .btn-soft, .den .btn-soft { color: #fff; border: 2px solid #fff; }
+
+/* Hàng video */
+.phim-dau { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+.mui { display: flex; gap: 8px; }
+.mui button { width: 48px; height: 48px; padding: 0; border: 2px solid var(--navy); border-radius: 50%; background: none; color: var(--navy); font: 400 26px/1 var(--font); cursor: pointer; }
+.phim-hang { display: flex; gap: 20px; margin-top: 10px; padding: 20px max(20px, (100vw - 1240px) / 2) 30px; scroll-padding-inline: max(20px, (100vw - 1240px) / 2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; perspective: 1200px; }
+.phim-hang .video-card { flex: none; width: 264px; scroll-snap-align: start; transform: rotateY(calc(var(--l,0) * -16deg)) scale(calc(1 - max(var(--l,0), -1 * var(--l,0)) * .1)); }
+.phim-hang .video-card video, .phim-hang .video-play { border-radius: 26px; }
+.phim-hang .video-play::before { top: 50%; bottom: auto; width: 68px; height: 68px; margin: -34px 0 0 -34px; transition: transform .2s; }
+.phim-hang .video-play::after { top: 50%; bottom: auto; margin: -12px 0 0 -7px; border-width: 12px 0 12px 20px; }
+.phim-hang .video-play:hover::before { transform: scale(1.12); }
+.phim-hang figcaption { margin-top: 14px; gap: 6px; font-size: 15.5px; line-height: 1.55; }
+.phim-hang h3 { font-size: 18px; line-height: 1.35; letter-spacing: -.015em; color: var(--navy); }
+
+/* Một buổi khám: thẻ chồng lên nhau khi cuộn */
+.home main .buoi { background: #E4F5FB; }
+.home .buoi ol { margin-top: 40px; }
+.buoi li { position: sticky; top: 96px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 34px; overflow: hidden; min-height: 440px; margin-bottom: 26px; background: #fff; }
+.buoi li:nth-child(2) { background: var(--blue); color: #fff; top: 112px; }
+.buoi li:nth-child(3) { background: var(--leaf); top: 128px; }
+.buoi li:nth-child(4) { background: var(--navy-2); color: #fff; top: 144px; }
+.buoi li > div { padding: 44px; align-self: center; }
+.home .buoi li img { width: 100%; height: 440px; object-fit: cover; object-position: 50% 25%; }
+.home .buoi li:nth-child(3) img { object-position: 50% 65%; }
+.buoi h3 { font-size: clamp(28px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -.035em; }
+.buoi p { margin-top: 14px; font-size: 19px; max-width: 32ch; }
+
+/* Bảng giá gói khám */
+.bang { margin-top: 30px; }
+.bang a { display: grid; grid-template-columns: 1.1fr 1.5fr auto; gap: 28px; align-items: center; padding: 22px 0; border-top: 2px solid var(--line); text-decoration: none; position: relative; isolation: isolate; transition: color .3s, padding .4s cubic-bezier(.16,1,.3,1); }
+.bang a::before { content: ""; position: absolute; inset: -2px 0 0; background: var(--blue); border-radius: 20px; transform: scaleY(0); transform-origin: 50% 100%; transition: transform .4s cubic-bezier(.16,1,.3,1); z-index: -1; }
+.bang b { font-size: 20px; line-height: 1.3; }
+.bang strong { font-size: 30px; letter-spacing: -.04em; white-space: nowrap; min-width: 190px; text-align: right; }
+@media (hover: hover) { .bang a:hover { color: #fff; padding-inline: 26px; } .bang a:hover::before { transform: none; } }
+.gia-le { margin-top: 26px; max-width: 80ch; }
+
+/* Tự kiểm tra */
+.home main .tu-kt, .home main .hoi { padding-top: 0; }
+.home .tu-kt ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.tu-kt a { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; height: 100%; min-height: 150px; padding: 22px; border-radius: 26px; background: #E4F5FB; text-decoration: none; transition: background .3s, color .3s, border-radius .4s; }
+.tu-kt b { font-size: 21px; line-height: 1.25; }
+.tu-kt a:hover { background: var(--blue); color: #fff; border-radius: 26px 26px 26px 70px; }
+
+/* Hỏi đáp */
+.hoi .w { display: grid; grid-template-columns: 1fr 1.6fr; gap: 50px; align-items: start; }
+.hoi .btn { margin-top: 22px; }
+.home .faq-list { border-top: 2px solid var(--line); }
+.home .faq { border-bottom: 2px solid var(--line); }
+.home .faq summary { font-size: 18px; }
+
+/* Mặt tiền chuyển từ ngày sang đêm */
+.home main .den { position: relative; padding: 0; height: 210vh; background: var(--navy-2); color: #fff; }
+.den .dinh { background: #041A3D; background: color-mix(in srgb, #041A3D calc(var(--d,1) * 100%), #0F5FC4); }
+.den .w { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; height: 100%; align-items: center; padding-top: var(--header-h); }
+.home .den h2 { font-size: clamp(30px, 3.7vw, 52px); }
+.dong-ho { font-size: clamp(50px, 6vw, 88px); line-height: 1; font-weight: 600; letter-spacing: -.05em; color: var(--leaf); margin-top: 18px; font-variant-numeric: tabular-nums; }
+.den .btn-row { margin: 20px 0 24px; }
+.den dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; font-size: 15.5px; line-height: 1.5; }
+.den dt { font-size: 14.5px; color: var(--navy-soft); }
+.den dd { font-weight: 600; }
+.den a:not(.btn), .den .link-strong { color: #fff; }
+.duong { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 10px; font-size: 15.5px; }
+.mat-tien { position: relative; border-radius: 34px; overflow: hidden; height: min(720px, 78svh); }
+.home .mat-tien img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 3%; }
 .mat-tien .dem { opacity: var(--d,1); }
 
 @media (max-width: 980px) {
