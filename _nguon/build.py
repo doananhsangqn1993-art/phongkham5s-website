@@ -872,9 +872,16 @@ def home(chung):
     ]
     areas_html = "".join(
         f'<article><p class="vi-tri">{v}</p><h3>{n}</h3><p>{t}</p><ul>{"".join(f"<li>{x}</li>" for x in tags)}</ul>'
-        f'<a class="btn btn-white" href="{k}/">Xem {n[0].lower() + n[1:]}</a></article>' for k, n, v, t, tags in areas)
+        f'<a class="btn btn-soft" href="{k}/">Xem {n[0].lower() + n[1:]}</a></article>' for k, n, v, t, tags in areas)
     dots = "".join(f'<button type="button" aria-label="{n}"></button>' for _, n, *_ in areas)
-    hinh = (ND / "he-tiet-nieu.svg").read_text(encoding="utf-8").strip()
+    # Ghi chú trên hình 3D: điểm dừng (0 đến 3), tên, vị trí trên hình tính theo phần trăm, "t" là chữ nằm bên trái
+    marks = [
+        (0, "Thận", 58.8, 40, ""), (0, "Niệu quản", 34.8, 73, ""),
+        (1, "Tử cung", 51, 41, ""), (1, "Bàng quang", 40, 54, "t"), (1, "Cơ sàn chậu", 60, 67, "t"),
+        (2, "Bàng quang", 52, 41, "t"), (2, "Tuyến tiền liệt", 58, 57, ""),
+        (3, "Tuyến tiền liệt", 62, 50, ""), (3, "Niệu đạo", 44, 63, "t"),
+    ]
+    marks_html = "".join(f'<b class="{c}" data-k="{k}" data-x="{x}" data-y="{y}">{n}</b>' for k, n, x, y, c in marks)
 
     statement = "Một bác sĩ chuyên khoa đi cùng bạn từ lúc đặt lịch đến khi ra về, chi phí rõ ràng và thông tin được giữ kín."
     promises = [
@@ -954,7 +961,8 @@ def home(chung):
 </div></section>
 
 <section class="hanh" id="chuyen-khoa"><div class="dinh">
-<div class="hinh">{hinh}<small>Hình minh họa, không theo tỉ lệ</small></div>
+<div class="hinh" role="img" aria-label="Hình giải phẫu 3D hệ tiết niệu: thận, niệu quản, bàng quang, tử cung, sàn chậu, tuyến tiền liệt, niệu đạo"><img src="assets/img/giai-phau/a00-l.webp" width="1575" height="1400" alt="" loading="lazy"><canvas></canvas>{marks_html}</div>
+<small class="nguon">Hình 3D minh họa. <a href="#nguon-hinh">Nguồn hình</a></small>
 <div class="w">
 <div class="mo-dau"><h2>Bạn đang gặp chuyện gì?</h2><p>Những vấn đề này rất hay gặp và nhiều trường hợp cải thiện được, nhất là khi khám sớm. Cuộn xuống để đi dọc hệ tiết niệu, dừng ở chỗ giống bạn nhất.</p></div>
 <div class="khoa">{areas_html}</div>
@@ -1001,6 +1009,7 @@ def home(chung):
 <p class="duong"><a class="link-strong" href="https://www.google.com/maps/dir/?api=1&amp;destination={quote(rep("[địa chỉ]"))}" target="_blank" rel="noopener">Chỉ đường từ chỗ bạn</a><a class="link-strong" href="lien-he.html">Xem bản đồ và cách nhận biết phòng khám</a></p></div>
 <div class="mat-tien">{anh("pk-ngay.webp", *(900, 1155), "Mặt tiền phòng khám ban ngày, số 128 Đường số 29")}{anh("pk-dem.webp", *(900, 1155), "Mặt tiền phòng khám buổi tối, biển đèn xanh Thận, Tiết niệu, Nam khoa", cls="dem")}</div>
 </div></div></section>
+<p class="w nguon-hinh" id="nguon-hinh">Hình giải phẫu 3D: BodyParts3D © The Database Center for Life Science; Human Reference Atlas 3D Reference Organs, HuBMAP; mô hình nữ chỉnh bởi <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>. Giấy phép <a href="https://creativecommons.org/licenses/by/4.0/deed.vi" target="_blank" rel="noopener">CC BY 4.0</a>. Phòng khám đã dựng lại màu, ánh sáng và lược bớt chi tiết để dễ nhìn.</p>
 """
     page("index.html", rep(seo[0]), rep(seo[1]), body, body_cls="home", schema=clinic_schema(), them="trang-chu")
 

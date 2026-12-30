@@ -14,7 +14,7 @@ Website tĩnh viết bằng HTML, CSS và JavaScript thuần. Không cần máy 
 | `lien-he.html` | Địa chỉ, giờ khám, bản đồ |
 | `tiet-nieu/`, `nam-khoa/`, `nieu-nu/`, `benh-lay-qua-duong-tinh-duc/` | Trang giới thiệu từng phân khu và một trang cho mỗi bệnh (22 bài) |
 | `assets/css/style.css` | Toàn bộ giao diện. Màu sắc, phông chữ, bo góc đặt ở đầu tệp |
-| `assets/css/trang-chu.css`, `assets/js/trang-chu.js` | Giao diện và chuyển động riêng của trang chủ (nền nước, hình hệ tiết niệu ở `_nguon/noi-dung/he-tiet-nieu.svg`) |
+| `assets/css/trang-chu.css`, `assets/js/trang-chu.js` | Giao diện và chuyển động riêng của trang chủ (nền nước, chuỗi hình giải phẫu 3D ở `assets/img/giai-phau/`) |
 | `assets/js/main.js` | Menu điện thoại, hỏi đáp, đặt lịch |
 | `assets/img/` | Nơi để ảnh |
 | `_nguon/` | Nội dung gốc dạng văn bản và công cụ dựng lại trang |
@@ -170,3 +170,12 @@ Mỗi bài trong `_nguon/noi-dung/*.md` có thể thêm các dòng sau, ngay dư
 - Mục `### Câu hỏi thường gặp`, với câu hỏi in đậm `**...?**` và câu trả lời ở đoạn ngay sau, sẽ tự tạo dữ liệu FAQ cho Google.
 
 Muốn thêm bài mới: viết thêm một mục `## Tên bài` ở cuối tệp chuyên khoa, rồi thêm đường dẫn (slug) vào cuối danh sách `slugs` của chuyên khoa đó trong `PHAN_KHU` ở `build.py`. Thứ tự slug phải đúng thứ tự bài trong tệp.
+
+## Hình giải phẫu 3D ở trang chủ
+
+Chuỗi ảnh trong `assets/img/giai-phau/` được dựng bằng Blender từ mô hình giải phẫu có giấy phép dùng thương mại. Giấy phép yêu cầu ghi nguồn, nên **không xóa dòng "Nguồn hình" cuối trang chủ**.
+
+- Nam: BodyParts3D © The Database Center for Life Science, CC BY 4.0 (qua gói npm `@dagno/anatomy-model`).
+- Nữ: BodyParts3D và Human Reference Atlas 3D Reference Organs (HuBMAP), chỉnh bởi [open-anatomy-3d](https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0.
+- Phần đã chỉnh: tô màu lại, làm mịn, bỏ bớt xương và mạch máu để thấy cơ quan bên trong, cắt ngắn niệu đạo nam. Ở mô hình nữ, tử cung và buồng trứng được dời lên phía trên và ra sau bàng quang, bàng quang và âm đạo được thu nhỏ cho đúng tương quan. Bác sĩ cần duyệt trước khi dùng.
+- Tên tệp: `a` là tiết niệu, `b` là niệu nữ, `c` là nam khoa và niệu đạo; đuôi `-l` là ảnh nét ở điểm dừng.
