@@ -311,3 +311,62 @@
   .mo-dau h2 { font-size: 27px; }
   .mo-dau p { margin-top: 10px; font-size: 16.5px; line-height: 1.5; }
 }
+
+/* Điện thoại: ít chữ, chữ to. Phần chữ ngắn thay chữ dài nằm ở build.py, hàm dn() */
+.nam5 a > .c-ngan { display: none; }
+@media (max-width: 760px) {
+  .home h1 { font-size: clamp(42px, 11.6vw, 52px); }
+  .home h2, .home .den h2 { font-size: clamp(34px, 9.4vw, 42px); }
+  .dan { font-size: 19px; line-height: 1.5; }
+  .dau-chu > p { font-size: 21px; line-height: 1.45; }
+  .nhan { font-size: 15px; }
+  .nhan b { font-size: 17px; }
+  .n3 b { font-size: 23px; }
+  .home .t-title { font-size: 25px; }
+  .t-day { font-size: 17px; }
+  .t-slot { font-size: 18.5px; min-height: 50px; }
+  .t-foot { font-size: 17px; }
+  .nam5 a > .c-dai { display: none; }
+  .nam5 a > .c-ngan { display: block; font-size: 17px; line-height: 1.4; }
+  .nam5 b { font-size: 21px; }
+  .cau li p, .mo-ghi, .bang a > span, .phim-hang figcaption p, .khoa .vi-tri, .home .khoa ul, .nguon { display: none; }
+  .cau li b { font-size: 21px; }
+  .cau-lon { font-size: clamp(31px, 8.4vw, 38px); }
+  .mo-hs li { font-size: 17px; }
+  .mo-hs li:nth-child(3) { display: none; }
+  .phim-hang h3 { font-size: 20px; }
+  .buoi h3 { font-size: 29px; }
+  .buoi p { font-size: 20px; line-height: 1.45; }
+  .bang a { padding: 20px 0; }
+  .bang b { font-size: 20px; }
+  .bang strong { font-size: 23px; }
+  .gia-le { font-size: 19px; }
+  .tu-kt a { min-height: 112px; }
+  .tu-kt b { font-size: 20px; }
+  .home .faq summary { font-size: 20px; }
+  .home .faq:nth-of-type(3), .home .faq:nth-of-type(5) { display: none; }
+  .den dl { font-size: 18px; }
+  .den dt { font-size: 16.5px; }
+  .duong { font-size: 18px; }
+  .nguon-hinh { font-size: 14px; }
+  /* Đoạn hình 3D: hình chiếm nửa trên, chữ nằm ngay dưới hình */
+  .hinh { inset: var(--header-h) 0 auto; height: calc(56svh - var(--header-h)); }
+  .hinh b { font-size: 16px; }
+  .mo-dau, .khoa article, .khoa article.on, .khoa article.qua { top: calc(56svh + 6px); bottom: auto; }
+  .khoa article, .khoa article.on, .khoa article.qua { width: calc(100% - 40px); }
+  .mo-dau p, .khoa article > p { margin-top: 8px; font-size: 20px; line-height: 1.4; }
+  .khoa h3 { margin: 0; font-size: clamp(31px, 8.6vw, 37px); }
+  .khoa .btn { margin-top: 16px; min-height: 52px; }
+  .cham { top: calc(56svh - 6px); bottom: auto; }
+  .cham button { height: 38px; }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .hinh { height: calc(50svh - var(--header-h)); }
+  .mo-dau, .khoa article, .khoa article.on, .khoa article.qua { top: calc(50svh + 4px); }
+  .khoa h3 { font-size: 28px; }
+  .mo-dau p, .khoa article > p { font-size: 18.5px; }
+  .khoa .btn { margin-top: 12px; min-height: 48px; }
+  .cham { top: calc(50svh - 6px); }
+  .cham button { height: 34px; }
+}
+@media (max-width: 760px) { .mo-dau p, .khoa article > p, .buoi p, .dan, .nam5 a > .c-ngan { text-wrap: balance; } }
