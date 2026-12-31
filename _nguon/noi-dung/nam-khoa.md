@@ -142,7 +142,7 @@ Hãy đến cấp cứu ngay nếu bao quy đầu đã tuột xuống mà không
 
 Bác sĩ khám trước để đảm bảo không có viêm cấp hay bệnh kèm theo cần xử trí trước. Thủ thuật làm dưới gây tê tại chỗ, bạn tỉnh táo suốt quá trình. Phòng khám cắt bằng dao điện hoặc vi phẫu và khâu bằng chỉ tự tiêu nên không phải cắt chỉ, chú trọng đường cắt đều và đường khâu gọn để vết mổ lành đẹp. Bác sĩ tư vấn cách làm phù hợp khi khám. Thời gian thủ thuật khoảng 30 phút, bạn nghỉ một lúc rồi về nhà trong ngày.
 
-Vài ngày đầu sẽ ê đau và hơi sưng, thuốc giảm đau theo đơn giúp dễ chịu. Đa số có thể đi làm việc văn phòng sau 2 đến 3 ngày. Bạn cần kiêng quan hệ khoảng 4 đến 6 tuần cho đến khi bác sĩ báo đã lành. Quay lại ngay nếu chảy máu không cầm, sưng tăng dần, sốt hay không tiểu được.
+Vài ngày đầu sẽ ê đau và hơi sưng, thuốc giảm đau theo đơn giúp dễ chịu. Đa số có thể đi làm việc văn phòng sau 2 đến 3 ngày. Bạn cần kiêng quan hệ khoảng 3 tuần cho đến khi bác sĩ báo đã lành. Quay lại ngay nếu chảy máu không cầm, sưng tăng dần, sốt hay không tiểu được.
 
 ### Điều bạn nhận được
 
@@ -172,7 +172,7 @@ Trong lúc làm bạn được gây tê tại chỗ nên chỉ thấy đau lúc 
 
 **Bao lâu thì đi làm và quan hệ lại được?**
 
-Đa số đi làm việc văn phòng sau 2 đến 3 ngày. Nên kiêng quan hệ và thủ dâm khoảng 4 đến 6 tuần, đến khi bác sĩ kiểm tra và báo vết mổ đã lành.
+Đa số đi làm việc văn phòng sau 2 đến 3 ngày. Nên kiêng quan hệ và thủ dâm khoảng 3 tuần, đến khi bác sĩ kiểm tra và báo vết mổ đã lành.
 
 **Người lớn tuổi mới cắt có muộn không?**
 

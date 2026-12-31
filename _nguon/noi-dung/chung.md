@@ -169,7 +169,7 @@ Rối loạn cương, xuất tinh sớm, giảm ham muốn. Nguyên nhân có th
 
 ### Bao quy đầu, tinh hoàn và thừng tinh
 
-Bao quy đầu dài hoặc hẹp khiến cặn bẩn dễ đọng lại, viêm đỏ, ngứa, có mùi, có khi đau hoặc rách da khi quan hệ. Cắt bao quy đầu là một tiểu phẫu gây tê tại chỗ, cắt bằng dao điện hoặc vi phẫu, khâu bằng chỉ tự tiêu, chú trọng đường khâu gọn đẹp. Bạn về nhà trong ngày, kiêng quan hệ khoảng 4 đến 6 tuần theo hướng dẫn của bác sĩ.
+Bao quy đầu dài hoặc hẹp khiến cặn bẩn dễ đọng lại, viêm đỏ, ngứa, có mùi, có khi đau hoặc rách da khi quan hệ. Cắt bao quy đầu là một tiểu phẫu gây tê tại chỗ, cắt bằng dao điện hoặc vi phẫu, khâu bằng chỉ tự tiêu, chú trọng đường khâu gọn đẹp. Bạn về nhà trong ngày, kiêng quan hệ khoảng 3 tuần theo hướng dẫn của bác sĩ.
 
 Ở trẻ nhỏ, bao quy đầu chưa tuột được thường là bình thường. Phụ huynh nên cho bé đi khám để biết có cần can thiệp hay chỉ cần theo dõi.
 
