@@ -722,3 +722,24 @@ body:not(.home) main { background: radial-gradient(620px 360px at 92% -90px, rgb
   .booking-page .header-actions .btn-zalo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 .site-footer p .dc { text-decoration: underline; }
+
+/* Chữ dài cho máy tính, chữ ngắn cho điện thoại: hàm dn() trong build.py */
+.c-ngan { display: none; }
+@media (max-width: 760px) { .c-dai { display: none; } .c-ngan { display: inline; } }
+
+/* Điện thoại: chữ to hơn trên mọi trang */
+@media (max-width: 640px) {
+  body { font-size: 18.5px; line-height: 1.6; }
+  .logo-name { font-size: 19px; }
+  .deck, .page-intro { font-size: 20px; line-height: 1.5; }
+  .btn { font-size: 18px; }
+  .btn-sm { font-size: 16.5px; }
+  .qb { font-size: 15px; }
+  .menu-label, .crumbs, .art-deck, .aside-text, .more-list a, .pf-who span, .pf-gom span, .pf-note, .doc-license, .contact-list dt, .note, .booking-alt p, .slot-group, .hint, .b-check, .err, .b-summary, .pkg-jump a, .pkg-label, .tier-short, .tier-who, .pf-label, .tier-body ul, .pf-gom ul, .pf-extra ul, .pf-ask, .qc-who, .qc-meta, .quiz-private, .q-progress p, .q-n, .q-ends, .qr-label, .qr-note, .area-sub, .quiz-note, .q-pic-opt small, .work-fig figcaption, .addr-note, .video-row figcaption, .review-note, .prose .video-card p, .quick-price span, .quick-doc { font-size: 17px; }
+  .b-select, .b-input { font-size: 17px; }
+  .qa-tag, .qc-scale, .adv-you, .slots-note { font-size: 15px; }
+  .site-footer { font-size: 17px; }
+  .f-legal { font-size: 15px; }
+  .dc-lon b { font-size: 18px; }
+  .dc-lon small { font-size: 16px; }
+}

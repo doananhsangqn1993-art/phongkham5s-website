@@ -380,6 +380,11 @@ def gtm_body():
             'style="display:none;visibility:hidden"></iframe></noscript>\n')
 
 
+def dn(dai, ngan=""):
+    """Chữ dài cho máy tính, chữ ngắn cho điện thoại (bỏ trống thì điện thoại ẩn hẳn). CSS: .c-dai, .c-ngan."""
+    return f'<span class="c-dai">{dai}</span>' + (f'<span class="c-ngan">{ngan}</span>' if ngan else "")
+
+
 # Ảnh hiện khi chia sẻ link (nguồn: _nguon/anh-chia-se.html). Đổi ảnh thì đổi luôn tên tệp.
 OG_IMAGE = "chia-se-bac-si.jpg"
 
@@ -520,6 +525,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None,
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/css/style.css?v={asset_v("assets/css/style.css")}">{them_css}
+<script src="{r}assets/js/khung-dien-thoai.js?v={asset_v("assets/js/khung-dien-thoai.js")}"></script>
 {ld_json(schema)}{analytics_head()}
 </head>
 <body class="{body_cls}">
@@ -917,21 +923,21 @@ def home(chung):
 
     # Hành trình dọc hệ tiết niệu. Thứ tự phải khớp với các điểm dừng K trong assets/js/trang-chu.js
     areas = [
-        ("tiet-nieu", "Thận và niệu quản", "Tiểu buốt, tiểu máu, sỏi thận, tuyến tiền liệt ở nam giới lớn tuổi", ["Tiểu buốt", "Sỏi thận", "Tiểu ra máu", "Tuyến tiền liệt"], "a25"),
-        ("nam-khoa", "Tuyến tiền liệt", "Chuyện chăn gối, bao quy đầu, mong con, giảm ham muốn khi có tuổi", ["Rối loạn cương", "Xuất tinh sớm", "Hiếm muộn", "Bao quy đầu"], "c16"),
-        ("nieu-nu", "Bàng quang và sàn chậu", "Són tiểu sau sinh, viêm đường tiểu hay tái lại, sa nặng vùng kín", ["Són tiểu", "Sau sinh", "Sa tạng chậu", "Viêm tái phát"], "b17"),
-        ("benh-lay-qua-duong-tinh-duc", "Niệu đạo", "Tiểu ra mủ, nốt lạ, vết loét, lo lắng sau quan hệ không an toàn", ["Lậu", "Giang mai", "Sùi mào gà", "Xét nghiệm kín"], "c32"),
-        ("bang-quang-chuc-nang", "Cơ bàng quang và cơ thắt", "Tiểu gấp, tiểu đêm, són tiểu, tiểu khó, ở cả nam và nữ", ["Bàng quang tăng hoạt", "Són tiểu", "Bí tiểu", "Bàng quang thần kinh"], "d17"),
+        ("tiet-nieu", "Thận và niệu quản", "Tiểu buốt, tiểu máu, sỏi thận, tuyến tiền liệt ở nam giới lớn tuổi", "Tiểu buốt, tiểu máu, sỏi thận", ["Tiểu buốt", "Sỏi thận", "Tiểu ra máu", "Tuyến tiền liệt"], "a25"),
+        ("nam-khoa", "Tuyến tiền liệt", "Chuyện chăn gối, bao quy đầu, mong con, giảm ham muốn khi có tuổi", "Rối loạn cương, xuất tinh sớm, bao quy đầu", ["Rối loạn cương", "Xuất tinh sớm", "Hiếm muộn", "Bao quy đầu"], "c16"),
+        ("nieu-nu", "Bàng quang và sàn chậu", "Són tiểu sau sinh, viêm đường tiểu hay tái lại, sa nặng vùng kín", "Són tiểu, viêm đường tiểu, sa tạng chậu", ["Són tiểu", "Sau sinh", "Sa tạng chậu", "Viêm tái phát"], "b17"),
+        ("benh-lay-qua-duong-tinh-duc", "Niệu đạo", "Tiểu ra mủ, nốt lạ, vết loét, lo lắng sau quan hệ không an toàn", "Lậu, giang mai, sùi mào gà", ["Lậu", "Giang mai", "Sùi mào gà", "Xét nghiệm kín"], "c32"),
+        ("bang-quang-chuc-nang", "Cơ bàng quang và cơ thắt", "Tiểu gấp, tiểu đêm, són tiểu, tiểu khó, ở cả nam và nữ", "Tiểu gấp, tiểu đêm, són tiểu, bí tiểu", ["Bàng quang tăng hoạt", "Són tiểu", "Bí tiểu", "Bàng quang thần kinh"], "d17"),
     ]
     areas = [(k, PHAN_KHU[k]["name"], *x) for k, *x in areas]
     assert [k for k, *_ in areas] == list(PHAN_KHU)
     ten = [n if i == 0 else n[0].lower() + n[1:] for i, (_, n, *_) in enumerate(areas)]
     ten5 = ", ".join(ten[:-1]) + " và " + ten[-1]
-    nam5 = "".join(f'<li><a href="{k}/"><img src="assets/img/giai-phau/o-{h}.webp" width="480" height="400" alt="" loading="lazy"><b>{n}</b><span>{t}</span></a></li>'
-                   for k, n, _, t, _, h in areas)
+    nam5 = "".join(f'<li><a href="{k}/"><img src="assets/img/giai-phau/o-{h}.webp" width="480" height="400" alt="" loading="lazy"><b>{n}</b>{dn(t, g)}</a></li>'
+                   for k, n, _, t, g, _, h in areas)
     areas_html = "".join(
-        f'<article><p class="vi-tri">{v}</p><h3>{n}</h3><p>{t}</p><ul>{"".join(f"<li>{x}</li>" for x in tags)}</ul>'
-        f'<a class="btn btn-soft" href="{k}/">Xem {n[0].lower() + n[1:]}</a></article>' for k, n, v, t, tags, _ in areas)
+        f'<article><p class="vi-tri">{v}</p><h3>{n}</h3><p>{dn(t, g)}</p><ul>{"".join(f"<li>{x}</li>" for x in tags)}</ul>'
+        f'<a class="btn btn-soft" href="{k}/">{dn("Xem " + n[0].lower() + n[1:], "Xem chi tiết")}</a></article>' for k, n, v, t, g, tags, _ in areas)
     dots = "".join(f'<button type="button" aria-label="{n}"></button>' for _, n, *_ in areas)
     # Ghi chú trên hình 3D: điểm dừng (0 đến 4), tên, vị trí trên hình tính theo phần trăm, "t" là chữ nằm bên trái
     marks = [
@@ -952,12 +958,12 @@ def home(chung):
     pr_html = "".join(f"<li><b>{inline(a)}</b><p>{inline(b)}</p></li>" for a, b in promises)
 
     steps = [
-        ("pk-le-tan.jpg", 960, 1200, "Quầy tiếp đón", "Đặt lịch hoặc nhắn Zalo", "Chọn khung giờ, để lại số điện thoại. Dùng tên gọi khác cũng được."),
-        ("bac-si-2.jpg", 1000, 1250, "Bác sĩ Đoàn Anh Sang tại bàn khám", "Gặp bác sĩ, khám riêng", "Trong phòng chỉ có bác sĩ và bạn. Không qua tư vấn viên."),
-        ("pk-sieu-am.jpg", 960, 1200, "Phòng siêu âm riêng", "Xét nghiệm, siêu âm tại chỗ", "Phần làm thêm được báo giá trước, bạn đồng ý mới làm."),
-        ("pk-phong-cho.jpg", 960, 1200, "Khu chờ sạch, thoáng", "Hiểu rõ bệnh rồi ra về", "Còn thắc mắc thì hỏi lại qua Zalo. Tin nhắn xác nhận không ghi tên bệnh."),
+        ("pk-le-tan.jpg", 960, 1200, "Quầy tiếp đón", "Đặt lịch hoặc nhắn Zalo", "Chọn khung giờ, để lại số điện thoại. Dùng tên gọi khác cũng được.", "Chọn giờ, để lại số điện thoại."),
+        ("bac-si-2.jpg", 1000, 1250, "Bác sĩ Đoàn Anh Sang tại bàn khám", "Gặp bác sĩ, khám riêng", "Trong phòng chỉ có bác sĩ và bạn. Không qua tư vấn viên.", "Chỉ có bác sĩ và bạn trong phòng."),
+        ("pk-sieu-am.jpg", 960, 1200, "Phòng siêu âm riêng", "Xét nghiệm, siêu âm tại chỗ", "Phần làm thêm được báo giá trước, bạn đồng ý mới làm.", "Báo giá trước, bạn đồng ý mới làm."),
+        ("pk-phong-cho.jpg", 960, 1200, "Khu chờ sạch, thoáng", "Hiểu rõ bệnh rồi ra về", "Còn thắc mắc thì hỏi lại qua Zalo. Tin nhắn xác nhận không ghi tên bệnh.", "Còn thắc mắc thì hỏi lại qua Zalo."),
     ]
-    steps_html = "".join(f"<li><div><h3>{t}</h3><p>{p}</p></div>{anh(i, w, h, c)}</li>" for i, w, h, c, t, p in steps)
+    steps_html = "".join(f"<li><div><h3>{t}</h3><p>{dn(p, g)}</p></div>{anh(i, w, h, c)}</li>" for i, w, h, c, t, p, g in steps)
 
     by_id = {v["ma"]: v for v in VIDEOS}
     vids = "".join(video_card({**by_id[m], "loi": by_id[m]["loi"][:1]}, "") for m in HOME_VIDEOS if m in by_id)
@@ -975,7 +981,7 @@ def home(chung):
             pid, name, who = p["id"], p["name"], p["who"]
         pk_rows.append(f'<a href="goi-kham.html#{pid}"><b>{inline(name)}</b><span>{inline(who)}</span><strong>{inline(price(pid))}</strong></a>')
 
-    quizzes = "".join(f'<li><a href="tu-kiem-tra/{q["slug"]}.html"><b>{q["short"]}</b><span>{len(q["qs"])} câu, khoảng 2 phút</span></a></li>' for q in QUIZZES)
+    quizzes = "".join(f'<li><a href="tu-kiem-tra/{q["slug"]}.html"><b>{q["short"]}</b><span>{len(q["qs"])} câu{dn(", khoảng 2 phút")}</span></a></li>' for q in QUIZZES)
 
     qa = [
         ("Tôi ngại, có thể hỏi trước mà không xưng tên không?", f"Có. Bạn nhắn Zalo hoặc gọi {TEL_SHOW}, kể sơ qua tình trạng. Phòng khám sẽ cho biết nên khám chuyên khoa nào và cần chuẩn bị gì."),
@@ -996,7 +1002,7 @@ def home(chung):
 <div class="w">
 <div class="dau-chu">
 <h1><span><i>Khó nói không</i></span> <span><i>có nghĩa là phải</i></span> <span><i>chịu đựng.</i></span></h1>
-<p>Phòng khám chuyên {ten5} tại phường An Lạc (Bình Tân cũ), TP.HCM. Mỗi lượt khám chỉ có bác sĩ và bạn trong phòng.</p>
+<p>{dn(f"Phòng khám chuyên {ten5} tại phường An Lạc (Bình Tân cũ), TP.HCM. Mỗi lượt khám chỉ có bác sĩ và bạn trong phòng.", "Khám riêng với bác sĩ, có buổi tối và cuối tuần.")}</p>
 {cta}
 {dong_dia_chi()}
 </div>
@@ -1012,7 +1018,7 @@ def home(chung):
 <h2 class="t-title" id="t-title">Chọn giờ bạn muốn đến</h2>
 <div class="t-days" role="group" aria-label="Chọn ngày"></div>
 <div class="t-slots"><a class="t-slot" style="grid-column:1/-1" href="dat-lich.html">Xem các khung giờ khám</a></div>
-<p class="t-foot">Bấm một giờ, để lại số điện thoại là xong. Phòng khám gọi lại xác nhận. Cần gấp, gọi <a href="{TEL_HREF}">{tel_show}</a>.</p>
+<p class="t-foot">{dn("Bấm một giờ, để lại số điện thoại là xong. Phòng khám gọi lại xác nhận. ")}Cần gấp, gọi <a href="{TEL_HREF}">{tel_show}</a>.</p>
 </aside>
 </div>
 
@@ -1027,7 +1033,7 @@ def home(chung):
 <div class="hinh" role="img" aria-label="Hình giải phẫu 3D hệ tiết niệu: thận, niệu quản, bàng quang, tử cung, sàn chậu, tuyến tiền liệt, niệu đạo, bàng quang cắt dọc thấy bên trong"><img src="assets/img/giai-phau/a00-l.webp" width="1575" height="1400" alt="" loading="lazy"><canvas></canvas>{marks_html}</div>
 <small class="nguon">Hình 3D minh họa. <a href="#nguon-hinh">Nguồn hình</a></small>
 <div class="w">
-<div class="mo-dau"><h2>Bạn đang gặp chuyện gì?</h2><p>Những vấn đề này rất hay gặp và nhiều trường hợp cải thiện được, nhất là khi khám sớm. Cuộn xuống để đi dọc hệ tiết niệu, dừng ở chỗ giống bạn nhất.</p></div>
+<div class="mo-dau"><h2>Bạn đang gặp chuyện gì?</h2><p>{dn("Những vấn đề này rất hay gặp và nhiều trường hợp cải thiện được, nhất là khi khám sớm. Cuộn xuống để đi dọc hệ tiết niệu, dừng ở chỗ giống bạn nhất.", "Cuộn xuống, dừng ở chỗ giống bạn nhất.")}</p></div>
 <div class="khoa">{areas_html}</div>
 <div class="cham" role="group" aria-label="Chọn chuyên khoa">{dots}</div>
 </div></div></section>
@@ -1048,13 +1054,13 @@ def home(chung):
 
 <section class="buoi" id="phong-kham"><div class="w"><h2>Một buổi khám diễn ra thế nào</h2><ol>{steps_html}</ol></div></section>
 
-<section class="gia" id="goi-kham"><div class="w"><h2>Gói khám, giá trọn gói</h2><p class="dan">Chưa biết nên làm xét nghiệm gì thì chọn một gói. Mỗi gói ghi rõ từng mục và tổng chi phí.</p>
+<section class="gia" id="goi-kham"><div class="w"><h2>Gói khám, giá trọn gói</h2><p class="dan">{dn("Chưa biết nên làm xét nghiệm gì thì chọn một gói. Mỗi gói ghi rõ từng mục và tổng chi phí.", "Mỗi gói ghi rõ từng mục và tổng chi phí.")}</p>
 <div class="bang">{"".join(pk_rows)}</div>
-<p class="gia-le"><b>Chỉ muốn gặp bác sĩ trước?</b> Không bắt buộc mua gói. Khám lẻ {inline("[số tiền]")}, khám kèm siêu âm {html.escape(POPULAR.get("gia", ""))}. Bác sĩ chỉ cho làm thêm xét nghiệm khi thật sự cần. <a class="link-strong" href="goi-kham.html">Xem các mục trong từng gói</a></p></div></section>
+<p class="gia-le"><b>Chỉ muốn gặp bác sĩ trước?</b> Không bắt buộc mua gói. Khám lẻ {inline("[số tiền]")}, khám kèm siêu âm {html.escape(POPULAR.get("gia", ""))}. {dn("Bác sĩ chỉ cho làm thêm xét nghiệm khi thật sự cần. ")}<a class="link-strong" href="goi-kham.html">Xem các mục trong từng gói</a></p></div></section>
 
-<section class="tu-kt" id="tu-kiem-tra"><div class="w"><h2>Chưa chắc có nên đi khám?</h2><p class="dan">Trả lời vài câu hỏi bác sĩ vẫn dùng khi khám, biết ngay mình đang ở mức nào. Không cần để lại tên, câu trả lời không gửi đi đâu.</p><ul>{quizzes}</ul></div></section>
+<section class="tu-kt" id="tu-kiem-tra"><div class="w"><h2>Chưa chắc có nên đi khám?</h2><p class="dan">{dn("Trả lời vài câu hỏi bác sĩ vẫn dùng khi khám, biết ngay mình đang ở mức nào. Không cần để lại tên, câu trả lời không gửi đi đâu.", "Trả lời vài câu, biết mình ở mức nào. Không cần để lại tên.")}</p><ul>{quizzes}</ul></div></section>
 
-<section class="hoi" id="hoi-dap"><div class="w"><div><h2>Những điều người bệnh hay hỏi</h2><p class="dan">Chưa thấy câu của bạn? Nhắn Zalo, phòng khám trả lời riêng, không cần xưng tên.</p><a class="btn btn-zalo" href="{ZALO_HREF}"{zx}>{ICON_CHAT}Hỏi qua Zalo</a></div>
+<section class="hoi" id="hoi-dap"><div class="w"><div><h2>Những điều người bệnh hay hỏi</h2><p class="dan">{dn("Chưa thấy câu của bạn? Nhắn Zalo, phòng khám trả lời riêng, không cần xưng tên.", "Nhắn Zalo để hỏi riêng, không cần xưng tên.")}</p><a class="btn btn-zalo" href="{ZALO_HREF}"{zx}>{ICON_CHAT}Hỏi qua Zalo</a></div>
 <div class="faq-list" data-accordion>
 {faq_html}
 <a class="link-strong" href="hoi-dap.html">Đọc thêm bài hỏi đáp cùng bác sĩ</a>
