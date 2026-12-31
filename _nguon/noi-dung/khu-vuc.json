@@ -133,7 +133,7 @@
       "hoi_dap": [
         ["Giá 6.500.000đ đã gồm những gì?", "Gồm khám với bác sĩ trước phẫu thuật, xét nghiệm cần thiết, chi phí phẫu thuật, thay băng trong 10 ngày và thuốc uống. Giá này áp dụng cho cả cắt vi phẫu và cắt bằng dao điện, không có khoản phát sinh."],
         ["Có cắt được ngay trong ngày khám không?", "Bác sĩ khám trước. Nếu có viêm cấp hay bệnh kèm theo thì cần xử trí trước. Sau khi khám, bác sĩ thống nhất với bạn ngày làm."],
-        ["Bao lâu thì quan hệ lại được?", "Thường khoảng 4 đến 6 tuần, cho đến khi bác sĩ báo vết mổ đã lành. Quay lại ngay nếu chảy máu không cầm, sưng tăng dần, sốt hay không tiểu được."]
+        ["Bao lâu thì quan hệ lại được?", "Thường khoảng 3 tuần, cho đến khi bác sĩ báo vết mổ đã lành. Quay lại ngay nếu chảy máu không cầm, sưng tăng dần, sốt hay không tiểu được."]
       ],
       "lien_quan": ["nam-khoa/bao-quy-dau.html", "goi-kham.html#cat-bao-quy-dau", "nam-khoa/kham-nam-khoa.html"],
       "duyet": "chờ bác sĩ duyệt"
