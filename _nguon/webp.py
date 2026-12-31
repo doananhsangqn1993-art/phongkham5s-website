@@ -3,7 +3,7 @@ import sys, pathlib
 from PIL import Image
 d = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent) / "assets/img"
 for f in sorted(d.glob("*.jpg")):
-    if f.stem == "og-image":
+    if f.stem in ("og-image", "chia-se-bac-si"):
         continue
     im = Image.open(f).convert("RGB")
     if max(im.size) > 1400:

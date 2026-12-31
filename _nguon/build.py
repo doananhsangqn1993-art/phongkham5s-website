@@ -380,6 +380,9 @@ def gtm_body():
             'style="display:none;visibility:hidden"></iframe></noscript>\n')
 
 
+# Ảnh hiện khi chia sẻ link (nguồn: _nguon/anh-chia-se.html). Đổi ảnh thì đổi luôn tên tệp.
+OG_IMAGE = "chia-se-bac-si.jpg"
+
 MAPS_URL = next((u for u in CFG.get("lien_ket_khac", []) if "google.com/maps" in u),
                 "https://www.google.com/maps/search/?api=1&query=" + quote(rep("[địa chỉ]")))
 ICON_PIN = _svg('<path d="M12 21.5s7-6.4 7-11.8a7 7 0 1 0-14 0c0 5.4 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.5"/>')
@@ -507,7 +510,7 @@ def page(path, title, desc, body, active="", bar=True, body_cls="", schema=None,
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="{html.escape(CLINIC)}">
 {f'<meta property="og:url" content="{dom0}/{path.replace("index.html", "")}">' if dom0 and path != "404.html" else ''}
-{f'<meta property="og:image" content="{dom0}/assets/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if dom0 else ''}
+{f'<meta property="og:image" content="{dom0}/assets/img/{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if dom0 else ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 {canon}
